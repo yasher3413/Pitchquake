@@ -1,0 +1,15 @@
+[package]
+name = "pitchquake-core"
+description = "League table rules, UEFA tiebreakers, and a Monte Carlo league simulator"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+rayon.workspace = true
+
+[[bin]]
+name = "pqsim"
+path = "src/bin/pqsim.rs"

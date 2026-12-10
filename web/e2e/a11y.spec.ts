@@ -2,17 +2,25 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const PAGES = [
-  ["/", "The table"],
-  ["/replay/ucl-2025-26-md8?t=60", "Live table"],
+  ["/", "Who to root for"],
+  ["/replay/ucl-2025-26-md8?t=60", "The table right now"],
+  ["/replay/ucl-2025-26-md8/match/551913", "Every goal's ripple"],
   ["/matchday", "Matchday"],
-  ["/team/ARS", "Where they finish"],
-  ["/quake/ucl-2025-26-md8-60", "Every team it moved"],
+  ["/team/ARS", "Where they could finish"],
+  ["/quake/ucl-2025-26-md8-60", "Every club it moved"],
   ["/how-it-works", "Tiebreakers"],
-  ["/premier-league", "Title, Europe"],
+  ["/premier-league", "Which club do you follow?"],
 ] as const;
 
+for (const scheme of ["light", "dark"] as const)
 for (const [path, ready] of PAGES) {
-  test(`no serious accessibility violations on ${path}`, async ({ page }) => {
+  test(`no serious accessibility violations on ${path} (${scheme})`, async ({ page }) => {
+    // Scan the settled page: with reduced motion, flares and fades end at once.
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    await page.addInitScript(() => {
+      localStorage.setItem("pq.team.ucl", "ARS");
+      localStorage.removeItem("pq.team.epl");
+    });
     await page.goto(path);
     await expect(page.locator("main h1")).toBeVisible();
     await expect(page.getByText(ready).filter({ visible: true }).first()).toBeVisible();

@@ -50,7 +50,7 @@ test("live matchday chaos view", async ({ page, request }, info) => {
   }
   await expect(page.getByText("18 matches")).toBeVisible();
   await page.screenshot({ path: `../docs/screenshots/${info.project.name}-live.png` });
-  if (info.project.name === "phone") await page.getByRole("tab", { name: /Quakes/ }).click();
+  if (info.project.name === "phone") await page.getByRole("tab", { name: /Goals/ }).click();
   await expect(page.getByRole("link", { name: /Schjelderup/ }).first()).toBeVisible();
   expect(errors).toEqual([]);
 });

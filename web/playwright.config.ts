@@ -8,7 +8,7 @@ export default defineConfig({
   workers: 2,
   reporter: [["list"]],
   use: {
-    baseURL: process.env.BASE_URL ?? "http://127.0.0.1:5173",
+    baseURL: process.env.BASE_URL ?? "http://localhost:5173",
     // Use the installed Google Chrome (no browser download). Set PW_CHANNEL=""
     // to use Playwright's own Chromium, e.g. in CI after `playwright install`.
     channel: process.env.PW_CHANNEL ?? "chrome",

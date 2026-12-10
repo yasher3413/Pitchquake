@@ -1,4 +1,4 @@
-"""Fail if any tracked text file contains an em dash (U+2014) or en-dash used as one.
+"""Fail if any tracked text file contains an em dash (U+2014) .
 
 Pitchquake's copy rule: no em dashes anywhere, in code, comments, UI copy,
 docs, or data we write ourselves. Sourced third-party text is normalized on
@@ -11,7 +11,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-EM_DASH = "—"
+EM_DASH = chr(0x2014)
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".ttf", ".woff", ".woff2", ".lock"}
 
 

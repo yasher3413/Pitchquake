@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import { Change, outcomeNow } from "./Change";
+import { Change, chanceNow } from "./Change";
 import type { Quake, Team, Tier } from "../api/types";
-import { direction, goalWhen, keyChange, magnitude } from "../lib/format";
+import { cumChange, direction, goalWhen, magnitude } from "../lib/format";
 import { Chip } from "./TeamChip";
 
 /** One goal in a feed: who scored, its magnitude, and the clubs it moved most. */
@@ -23,10 +23,9 @@ export function QuakeLine({
   /** A club to list first, e.g. the club whose page this is. */
   focus?: number;
 }) {
-  const keys = tiers.map((t) => t.key);
   const scorer = teams.get(q.team);
   const all = q.deltas
-    .map((d) => ({ d, k: keyChange(d.before, d.after, keys) }))
+    .map((d) => ({ d, k: cumChange(d.before, d.after, tiers) }))
     .filter((x) => direction(x.k.change) !== "flat" || x.d.team === focus);
   const mine = all.find((x) => x.d.team === focus);
   const moved = mine ? [mine, ...all.filter((x) => x !== mine).slice(0, movers - 1)] : all.slice(0, movers);
@@ -74,14 +73,15 @@ export function QuakeLine({
         )}
         <ul className="mt-1.5 space-y-0.5 text-[13px]">
           {moved.map(({ d, k }) => {
-            const t = tiers.find((x) => x.key === k.key)!;
             const team = teams.get(d.team);
             return (
-              <li key={d.team} className="flex items-center gap-1.5">
-                {team && <Chip color={team.color} size={9} />}
-                <span className="truncate">{team?.name}</span>
-                <Change change={k.change} good={k.good} />
-                <span className="shrink-0 text-ink-soft">{outcomeNow(t, tiers, d.after[k.key])}</span>
+              <li key={d.team} className="flex flex-wrap items-center gap-x-1.5">
+                <span className="inline-flex items-center gap-1.5">
+                  {team && <Chip color={team.color} size={9} />}
+                  {team?.name}
+                </span>
+                <Change change={k.change} />
+                <span className="text-ink-soft">{chanceNow(k.label, k.now)}</span>
               </li>
             );
           })}

@@ -4,7 +4,7 @@ import { useQuake } from "../api/client";
 import { ErrorState, Loading } from "../components/PageState";
 import { ShareBar } from "../components/ShareBar";
 import { Chip } from "../components/TeamChip";
-import { direction, keyChange, magnitude, pct } from "../lib/format";
+import { cumChange, direction, magnitude, pct } from "../lib/format";
 import { colTitle } from "../lib/league";
 import { teamMap } from "../lib/teams";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -18,18 +18,17 @@ export function QuakePage() {
   if (q.isError) return <ErrorState error={q.error} retry={() => q.refetch()} />;
   const { quake: k, context: ctx } = q.data;
   const teams = teamMap(q.data.teams);
-  const keys = ctx.tiers.map((t) => t.key);
   const home = ctx.fixture ? teams.get(ctx.fixture.home) : undefined;
   const away = ctx.fixture ? teams.get(ctx.fixture.away) : undefined;
   const scorer = teams.get(k.team);
   const movers = k.deltas
-    .map((d) => ({ d, c: keyChange(d.before, d.after, keys) }))
+    .map((d) => ({ d, c: cumChange(d.before, d.after, ctx.tiers) }))
     .filter((x) => direction(x.c.change) !== "flat");
   const side = ctx.fixture && k.team === ctx.fixture.home ? 0 : 2;
   const top = movers[0];
   const shareText = `${k.scorer ?? "Goal"} ${k.label} for ${scorer?.name}: a magnitude ${magnitude(k.magnitude)} quake. ${
     top
-      ? `${teams.get(top.d.team)?.name}: ${top.c.good ? "up" : "down"} ${Math.abs(top.c.change * 100).toFixed(1)} percentage points.`
+      ? `${teams.get(top.d.team)?.name}: ${top.c.label} chance ${pct(top.c.now - top.c.change)} to ${pct(top.c.now)}.`
       : ""
   }`;
   const matchHref =
@@ -73,8 +72,8 @@ export function QuakePage() {
             {top && (
               <>
                 {" "}
-                The club it moved most was {teams.get(top.d.team)?.name}: {colTitle(ctx.tiers.find((t) => t.key === top.c.key)!, ctx.tiers).toLowerCase()}{" "}
-                chance {pct(top.d.before[top.c.key])} before, {pct(top.d.after[top.c.key])} after.
+                The club it moved most was {teams.get(top.d.team)?.name}: {top.c.label} chance {pct(top.c.now - top.c.change)}{" "}
+                before, {pct(top.c.now)} after.
               </>
             )}
           </p>
@@ -125,7 +124,7 @@ export function QuakePage() {
                         </Link>
                       </td>
                       <td className="px-2 text-right text-[14px] sm:hidden">
-                        {colTitle(ctx.tiers.find((x) => x.key === c.key)!, ctx.tiers)} {pct(d.before[c.key])} to {pct(d.after[c.key])}
+                        {c.label} chance {pct(c.now - c.change)} to {pct(c.now)}
                       </td>
                       {ctx.tiers.map((tier) => (
                         <td key={tier.key} className="hidden px-2 text-right text-[14px] sm:table-cell">
@@ -133,7 +132,7 @@ export function QuakePage() {
                         </td>
                       ))}
                       <td className="px-2 text-right">
-                        <Change change={c.change} good={c.good} size={8} />
+                        <Change change={c.change} size={8} />
                       </td>
                     </tr>
                   );

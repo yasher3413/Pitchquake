@@ -56,10 +56,10 @@ export function WinChart({
           const mids = [1 - last[0] / 2, last[2] + last[1] / 2, last[2] / 2];
           const ys = mids.map((m) => y(m));
           for (let i = 1; i < 3; i++) if (ys[i] - ys[i - 1] < 15) ys[i] = ys[i - 1] + 15;
-          const names = [`${home?.name ?? "Home"} win`, "Draw", `${away?.name ?? "Away"} win`];
+          const names = [home?.name ?? "Home", "Draw", away?.name ?? "Away"];
           return names.map((n, i) => (
             <text key={n} x={Wd - padR + 6} y={Math.min(ys[i], H - padB) + 4} fontSize="12" fill="var(--ink)">
-              {n.length > 14 ? `${n.slice(0, 13)}.` : n}
+              {n.length > 15 ? `${n.slice(0, 14)}.` : n}
             </text>
           ));
         })()}

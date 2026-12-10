@@ -102,3 +102,31 @@ export function goalWhen(q: { label: string; scorer: string | null; minute_known
   if (q.minute_known === false) return q.matchday ? `Matchday ${q.matchday}` : "";
   return `about ${q.label}`;
 }
+
+/**
+ * A club's move as a change in a chance that is always good when it rises:
+ * "top 8", "top 24" (staying in), "title", "top 4", or survival. Of the
+ * cumulative chances, the one that moved most is reported.
+ */
+export function cumChange(
+  before: Record<string, number>,
+  after: Record<string, number>,
+  tiers: { key: string; from: number; to: number; short: string }[],
+): { to: number; label: string; change: number; good: boolean; now: number } {
+  let best = { to: tiers[0]?.to ?? 1, label: "", change: 0, good: true, now: 0 };
+  let size = -1;
+  let accB = 0;
+  let accA = 0;
+  tiers.slice(0, -1).forEach((t, i) => {
+    accB += before[t.key] ?? 0;
+    accA += after[t.key] ?? 0;
+    const change = accA - accB;
+    if (Math.abs(change) > size + 1e-9) {
+      size = Math.abs(change);
+      const survive = i === tiers.length - 2 && tiers.length >= 5;
+      const label = survive ? "survival" : t.to === 1 ? "title" : `top ${t.to}`;
+      best = { to: t.to, label, change, good: change >= 0, now: accA };
+    }
+  });
+  return best;
+}

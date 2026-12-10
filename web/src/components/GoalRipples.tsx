@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 import type { Quake, Team, Tier } from "../api/types";
-import { direction, goalWhen, keyChange, magnitude } from "../lib/format";
+import { cumChange, direction, goalWhen, magnitude } from "../lib/format";
 import { Chip } from "./TeamChip";
-import { Change, outcomeNow } from "./Change";
+import { Change, chanceNow } from "./Change";
 
 /** Each goal of a match and the clubs it moved: bars right for good news,
  * left for bad news, longer for bigger moves. */
@@ -19,11 +19,10 @@ export function GoalRipples({
   match: { home: number; away: number };
   movers?: number;
 }) {
-  const keys = tiers.map((t) => t.key);
   const rows = quakes.map((q) => ({
     q,
     moved: q.deltas
-      .map((d) => ({ d, k: keyChange(d.before, d.after, keys) }))
+      .map((d) => ({ d, k: cumChange(d.before, d.after, tiers) }))
       .filter((x) => direction(x.k.change, 0.001) !== "flat")
       .slice(0, movers),
   }));
@@ -55,7 +54,6 @@ export function GoalRipples({
               <ul className="mt-2 space-y-1.5">
                 {moved.map(({ d, k }) => {
                   const t = teams.get(d.team);
-                  const tier = tiers.find((x) => x.key === k.key);
                   const w = (Math.abs(k.change) / scale) * 50;
                   const right = k.good;
                   return (
@@ -79,8 +77,8 @@ export function GoalRipples({
                         />
                       </span>
                       <span className="inline-flex items-center justify-end gap-1.5 whitespace-nowrap text-right">
-                        <Change change={k.change} good={k.good} size={8} />
-                        <span className="text-ink-soft">{outcomeNow(tier, tiers, d.after[k.key])}</span>
+                        <Change change={k.change} size={8} />
+                        <span className="text-ink-soft">{chanceNow(k.label, k.now)}</span>
                       </span>
                     </li>
                   );

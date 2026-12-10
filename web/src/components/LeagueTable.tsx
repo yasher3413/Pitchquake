@@ -115,7 +115,7 @@ export function LeagueTable({
                 </span>
                 <span role="cell" className="flex min-w-0 items-center gap-1.5">
                   <TeamChip team={team} strong={isMine} />
-                  {compact && moved && d && (
+                  {moved && d && (
                     <span
                       key={`${deltaKey ?? ""}-${r.team}`}
                       className={`rise inline-flex shrink-0 items-center gap-0.5 text-[12px] font-semibold ${d.good ? "good" : "bad"}`}
@@ -145,20 +145,9 @@ export function LeagueTable({
                 )}
                 {shown.map((c) => {
                   const v = colProb(r.odds, tiers, c);
-                  const hit =
-                    !compact && moved && d && tiers.find((t) => t.key === d.key)?.from === c.from && tiers.find((t) => t.key === d.key)?.to === c.to;
                   const settled = (v ?? 0) < 0.005 || (v ?? 0) > 0.995;
                   return (
                     <span role="cell" key={c.key} className="relative text-right">
-                      {hit && d && (
-                        <span
-                          key={`${deltaKey ?? ""}-${r.team}`}
-                          className={`rise absolute right-full top-1/2 mr-1 inline-flex -translate-y-1/2 items-center gap-0.5 whitespace-nowrap text-[12px] font-semibold ${d.good ? "good" : "bad"}`}
-                        >
-                          <Tri up={d.good} size={7} />
-                          {pp(d.good ? Math.abs(d.change) : -Math.abs(d.change), Math.abs(d.change) < 0.0095 ? 1 : 0)}
-                        </span>
-                      )}
                       <span className={settled && !isMine ? "text-ink-soft" : ""}>{pct(v)}</span>
                     </span>
                   );

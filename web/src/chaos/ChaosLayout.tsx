@@ -4,7 +4,7 @@ import { LeagueTable, type RowDelta } from "../components/LeagueTable";
 import { MatchRow } from "../components/MatchRow";
 import { QuakeLine } from "../components/QuakeLine";
 import { TierKey } from "../components/OddsBar";
-import { keyChange } from "../lib/format";
+import { cumChange } from "../lib/format";
 import { useMedia, WIDE } from "../lib/useMedia";
 
 type Tab = "matches" | "table" | "quakes";
@@ -47,10 +47,12 @@ export function ChaosLayout({
 }) {
   const [tab, setTab] = useState<Tab>("table");
   const wide = useMedia(WIDE, true);
-  const keys = tiers.map((t) => t.key);
   const deltas = new Map<number, RowDelta>();
   if (latest) {
-    for (const d of latest.deltas) deltas.set(d.team, keyChange(d.before, d.after, keys));
+    for (const d of latest.deltas) {
+      const c = cumChange(d.before, d.after, tiers);
+      deltas.set(d.team, { key: c.label, change: c.change, good: c.good });
+    }
   }
   const hot = new Set<number>();
   const lf = latest ? fixtures.get(latest.fixture) : undefined;

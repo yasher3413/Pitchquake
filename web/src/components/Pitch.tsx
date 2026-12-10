@@ -76,7 +76,6 @@ export function Pitch({
   };
   const font = upright ? 34 : 30;
 
-  const colorOf = (id: number) => (id === home?.id ? home?.color : away?.color) ?? "#ffffff";
 
   /** A ball: white with a dark centre panel, ringed in the scoring club's color. */
   const ball = (x: number, y: number, ring: string, key: string) => (
@@ -89,15 +88,28 @@ export function Pitch({
     </g>
   );
 
-  /** Balls in a net and their labels, stacked from the middle of the goal. */
+  /** Balls in a net and their labels: a header plate naming the club whose
+   * goals these are, then one row per goal, read top to bottom in match order. */
   const netGoals = (list: PitchGoal[], extra: number, right: boolean, scorer: Team | undefined) => {
     const n = list.length + extra;
     const gx = right ? L + 12 : -12;
     const step = Math.min(30, 66 / Math.max(n - 1, 1));
     const rowH = font * 1.55;
-    const top = W / 2 - ((list.length - 1) * rowH) / 2;
     const ring = scorer?.color ?? "#fff";
-    const width = (g: PitchGoal) => (`${g.label} ${g.scorer ?? "Goal"}${g.ownGoal ? " (og)" : g.penalty ? " (pen)" : ""}`.length * font * 0.53) + font * 1.4;
+    const rows: { key: string; text: string; strong?: string; header?: boolean }[] =
+      list.length > 0
+        ? [
+            { key: "h", text: `${scorer?.name ?? ""} goals`, header: true },
+            ...list.map((g) => ({
+              key: g.id,
+              strong: g.label,
+              text: `${g.scorer ?? "Goal"}${g.ownGoal ? " (og)" : g.penalty ? " (pen)" : ""}`,
+            })),
+          ]
+        : [];
+    const chars = Math.max(0, ...rows.map((r) => (r.strong ? r.strong.length + 1 : 0) + r.text.length));
+    const w = chars * font * 0.52 + font * (1.6);
+    const top = W / 2 - ((rows.length - 1) * rowH) / 2;
     return (
       <g>
         {Array.from({ length: n }, (_, i) => {
@@ -105,29 +117,56 @@ export function Pitch({
           const [bx, by] = at(gx, gy);
           return ball(bx, by, ring, `b${i}`);
         })}
-        {list.map((g, i) => {
-          // Wide: a column just outside the six-yard box, first goal on top.
-          // Upright: a column down the middle, read top to bottom in match order.
-          const [tx, ty] = upright
-            ? at(right ? L - 92 - i * rowH : 92 + (list.length - 1 - i) * rowH, W / 2)
-            : at(right ? L - 66 : 66, top + i * rowH);
-          const w = width(g);
-          const x0 = upright ? tx - w / 2 : right ? tx - w : tx;
-          return (
-            <g key={g.id}>
-              <rect x={x0} y={ty - font * 0.72} width={w} height={font * 1.44} rx={8} fill="rgb(10 20 14 / 0.62)" />
-              <rect x={x0 + font * 0.4} y={ty - font * 0.3} width={font * 0.6} height={font * 0.6} rx={3} fill={colorOf(g.team)} stroke="#fff" strokeWidth={1.5} />
-              <text x={x0 + font * 1.2} y={ty} dominantBaseline="central" fontSize={font} fill="#fff">
-                <tspan fontWeight={800}>{g.label}</tspan>
-                {g.label ? " " : ""}
-                <tspan fontWeight={500}>
-                  {g.scorer ?? "Goal"}
-                  {g.ownGoal ? " (og)" : g.penalty ? " (pen)" : ""}
-                </tspan>
-              </text>
-            </g>
-          );
-        })}
+        {rows.length > 0 &&
+          (() => {
+            // Wide: a column just outside the six-yard box. Upright: down the
+            // middle, inside the attacking half.
+            const k = rows.length;
+            const pos = (i: number) =>
+              upright
+                ? at(right ? L - 92 - i * rowH : 92 + (k - 1 - i) * rowH, W / 2)
+                : at(right ? L - 66 : 66, top + i * rowH);
+            const [ax, ay] = pos(0);
+            const [, by2] = pos(k - 1);
+            const y0 = Math.min(ay, by2) - font * 0.75;
+            const x0 = upright ? ax - w / 2 : right ? ax - w : ax;
+            return (
+              <g>
+                <rect x={x0} y={y0} width={w} height={Math.abs(by2 - ay) + font * 1.5} rx={9} fill="rgb(10 20 14 / 0.62)" />
+                {rows.map((r, i) => {
+                  // Rows run down the screen in match order in both layouts.
+                  const yy = Math.min(ay, by2) + i * rowH;
+                  return (
+                    <g key={r.key}>
+                      {r.header && (
+                        <rect
+                          x={x0 + font * 0.45}
+                          y={yy - font * 0.3}
+                          width={font * 0.6}
+                          height={font * 0.6}
+                          rx={3}
+                          fill={ring}
+                          stroke="#fff"
+                          strokeWidth={1.5}
+                        />
+                      )}
+                      <text
+                        x={x0 + (r.header ? font * 1.25 : font * 0.5)}
+                        y={yy}
+                        dominantBaseline="central"
+                        fontSize={r.header ? font * 0.85 : font}
+                        fill={r.header ? "rgb(255 255 255 / 0.85)" : "#fff"}
+                        fontWeight={r.header ? 600 : 500}
+                      >
+                        {r.strong && <tspan fontWeight={800}>{r.strong} </tspan>}
+                        {r.text}
+                      </text>
+                    </g>
+                  );
+                })}
+              </g>
+            );
+          })()}
       </g>
     );
   };
@@ -196,10 +235,17 @@ export function Pitch({
           if (p != null && chances) {
             // Upright, keep clear of the kickoff time and draw chance under the circle.
             // The home block sits below the kickoff lines; the away block above the circle.
-            const along = upright ? ((x as number) < L / 2 ? L / 2 - 268 : L / 2 + 200) : (x as number);
+            const along = upright
+              ? (x as number) < L / 2
+                ? L / 2 - 268
+                : L / 2 + 200
+              : (x as number) < L / 2
+                ? 365
+                : L - 365;
             const [px, py] = at(along, W / 2);
             return (
               <g key={tm.id}>
+                {!upright && <rect x={px - 125} y={py - 100} width={250} height={160} rx={14} fill="rgb(10 20 14 / 0.45)" />}
                 <text x={px} y={py - 10} textAnchor="middle" fontSize={upright ? 90 : 100} fontWeight={800} fill="#fff" style={{ fontStretch: "70%" }}>
                   {Math.round((p as number) * 100)}%
                 </text>
@@ -254,7 +300,7 @@ export function Pitch({
           {status}
         </text>
         {chances && !score && (
-          <text x={cx} y={cy + 91.5 + 80} textAnchor="middle" fontSize={upright ? 30 : 26} fontWeight={600} fill="rgb(255 255 255 / 0.92)">
+          <text x={cx} y={cy + 91.5 + 82} textAnchor="middle" fontSize={32} fontWeight={700} fill="#fff" style={{ paintOrder: "stroke", stroke: "rgb(0 0 0 / 0.25)", strokeWidth: 4 }}>
             Draw {Math.round(chances[1] * 100)}%
           </text>
         )}

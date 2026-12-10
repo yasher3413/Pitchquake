@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
+import { Tri } from "./Tri";
 import type { TableRow, Team, Tier } from "../api/types";
 import { direction, pct, pp } from "../lib/format";
 import { OddsBar, tierColor } from "./OddsBar";
@@ -130,11 +131,11 @@ export function LeagueTable({
                         key={`${deltaKey ?? ""}-${r.team}`}
                         className={`rise display absolute right-full top-1/2 mr-1 inline-flex -translate-y-1/2 items-center gap-0.5 rounded-[3px] bg-night/90 px-1 text-[14px] ${d.good ? "up" : "down"}`}
                       >
-                        {d.change > 0 ? "\u25B2" : "\u25BC"}
+                        <Tri up={d.change > 0} size={7} />
                         {pp(d.change, Math.abs(d.change) < 0.0095 ? 1 : 0)}
                       </span>
                     )}
-                    <span className={(r.odds?.[tierKeys[0]] ?? 0) < 0.005 ? "text-ink-soft/50" : ""}>{pct(r.odds?.[tierKeys[0]])}</span>
+                    <span className={(r.odds?.[tierKeys[0]] ?? 0) < 0.005 ? "text-ink-soft/70" : ""}>{pct(r.odds?.[tierKeys[0]])}</span>
                   </span>
                   <span role="cell" className="text-right tabular-nums">
                     <span className={(survive ?? 0) > 0.995 ? "text-ink-soft" : ""}>{pct(survive)}</span>
@@ -146,7 +147,7 @@ export function LeagueTable({
                     {d && d.key === t.key && direction(d.change) !== "flat" ? (
                       <span className={`font-semibold ${d.good ? "up" : "down"}`}>{pct(r.odds?.[t.key])}</span>
                     ) : (
-                      <span className={(r.odds?.[t.key] ?? 0) < 0.005 ? "text-ink-soft/50" : ""}>{pct(r.odds?.[t.key])}</span>
+                      <span className={(r.odds?.[t.key] ?? 0) < 0.005 ? "text-ink-soft/70" : ""}>{pct(r.odds?.[t.key])}</span>
                     )}
                   </span>
                 ))

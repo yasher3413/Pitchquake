@@ -38,11 +38,11 @@ export function Matchday() {
         header={
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="inline-flex items-center gap-2 text-[13px] text-down">
-                <span className="live-dot inline-block h-2 w-2 rounded-full bg-down" aria-hidden /> Live
+              <h1 className="display text-[38px] md:text-[52px]">Matchday {d.matchday}</h1>
+              <p className="mt-2 inline-flex items-center gap-2 text-[14px] text-down">
+                <span className="live-dot inline-block h-2 w-2 rounded-full bg-down" aria-hidden /> Live now
               </p>
-              <h1 className="display mt-1 text-[38px] md:text-[52px]">Matchday {d.matchday}</h1>
-              <p className="text-ink-soft">Every goal re-simulates the league phase {d.sims.toLocaleString()} times. Updates every 30 seconds.</p>
+              <p className="mt-1 text-ink-soft">Every goal re-simulates the league phase {d.sims.toLocaleString()} times. Updates every 30 seconds.</p>
             </div>
           </div>
         }
@@ -64,10 +64,9 @@ export function Matchday() {
   }
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6 md:px-6 md:pt-10">
-      <p className="text-[13px] text-ink-soft">Nothing is on right now</p>
-      <h1 className="display mt-1 text-[40px] md:text-[60px]">Matchday {d.matchday}</h1>
+      <h1 className="display text-[40px] md:text-[60px]">Matchday {d.matchday}</h1>
       <p className="max-w-2xl text-ink-soft">
-        {d.next_kickoff ? `Next kickoff ${kickoff(d.next_kickoff)}. ` : ""}
+        Nothing is on right now. {d.next_kickoff ? `Next kickoff ${kickoff(d.next_kickoff)}. ` : ""}
         When matches kick off this page becomes the live view: every score, the table as it stands, and each goal's
         quake across all 36 teams. Until then, here is what each result would do.
       </p>

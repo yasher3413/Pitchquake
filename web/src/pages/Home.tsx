@@ -40,12 +40,9 @@ export function Home() {
     <div className="mx-auto max-w-7xl px-4 pt-6 md:px-6 md:pt-10">
       <div className="grid gap-x-10 gap-y-2 lg:grid-cols-[minmax(0,1fr)_380px]">
         <div>
-          <p className="text-[13px] text-ink-soft">
-            {d.league.name}, league phase {d.league.season}
-          </p>
-          <h1 className="display mt-1 text-[40px] md:text-[60px]">{headline(d)}</h1>
+          <h1 className="display text-[40px] md:text-[60px]">{headline(d)}</h1>
           <p className="max-w-2xl text-[15px] text-ink-soft">
-            Thirty-six teams, one table. The top 8 go straight to the round of 16, 9 to 24 play off, 25 to 36 go home.
+            {d.league.name} league phase, {d.league.season}. Thirty-six teams, one table. The top 8 go straight to the round of 16, 9 to 24 play off, 25 to 36 go home.
             Every goal re-runs the rest of the league phase {d.sims.toLocaleString()} times.
             {leader && teams.get(leader.team) ? ` ${teams.get(leader.team)!.name} lead on ${leader.points} points.` : ""}
           </p>

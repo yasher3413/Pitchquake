@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router";
+import { Tri } from "../components/Tri";
 import { useQuake } from "../api/client";
 import { ErrorState, Loading } from "../components/PageState";
 import { ShareBar } from "../components/ShareBar";
@@ -29,18 +30,7 @@ export function QuakePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 md:px-6 md:pt-10">
-      <p className="text-[13px] text-ink-soft">
-        {ctx.title}
-        {ctx.mode === "replay" && ctx.replay && (
-          <>
-            {" "}
-            <Link className="text-amber underline" to={`/replay/${ctx.replay}?t=${Math.max(0, k.t - 0.6)}`}>
-              Watch it in the replay
-            </Link>
-          </>
-        )}
-      </p>
-      <div className="mt-2 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div>
           <h1 className="display text-[44px] leading-[0.95] md:text-[64px]">
             <span className="text-amber">{k.label}</span> {k.scorer ?? "Goal"}
@@ -53,6 +43,17 @@ export function QuakePage() {
               {k.score[1]} {away.name}
             </p>
           )}
+          <p className="mt-1 text-[14px] text-ink-soft">
+            {ctx.title}.
+            {ctx.mode === "replay" && ctx.replay && (
+              <>
+                {" "}
+                <Link className="text-amber underline" to={`/replay/${ctx.replay}?t=${Math.max(0, k.t - 0.6)}`}>
+                  Watch it in the replay
+                </Link>
+              </>
+            )}
+          </p>
           <div className="mt-6 flex items-end gap-4">
             <span className="display text-[96px] leading-[0.8] text-amber md:text-[120px]">{magnitude(k.magnitude)}</span>
             <span className="pb-1 text-[14px] text-ink-soft">
@@ -69,7 +70,7 @@ export function QuakePage() {
           </div>
         </div>
         <img
-          src={`/api/cards/${k.id}.png?format=og`}
+          src={`/api/cards/${k.id}.png?format=og&m=${k.magnitude}`}
           alt={`Share card: ${shareText}`}
           width={1200}
           height={630}
@@ -89,10 +90,11 @@ export function QuakePage() {
               <tr className="text-[12px] text-ink-soft">
                 <th className="py-1 text-left font-normal">Team</th>
                 {ctx.tiers.map((t) => (
-                  <th key={t.key} className="text-right font-normal">
+                  <th key={t.key} className="hidden text-right font-normal sm:table-cell">
                     {t.short}
                   </th>
                 ))}
+                <th className="text-right font-normal sm:hidden">Biggest move</th>
                 <th className="text-right font-normal">Change</th>
               </tr>
             </thead>
@@ -105,16 +107,21 @@ export function QuakePage() {
                       <Link to={`/team/${t?.code}`} className="inline-flex items-center gap-2 hover:text-amber">
                         {t && <Chip color={t.color} size={9} />}
                         <span className="display text-[17px]">{t?.code}</span>
-                        <span className="text-[13px] text-ink-soft">{t?.name}</span>
+                        <span className="hidden text-[13px] text-ink-soft sm:inline">{t?.name}</span>
                       </Link>
                     </td>
+                    <td className="text-right text-[13px] sm:hidden">
+                      {ctx.tiers.find((x) => x.key === c.key)?.short} {pct(d.before[c.key])} to {pct(d.after[c.key])}
+                    </td>
                     {ctx.tiers.map((tier) => (
-                      <td key={tier.key} className="text-right text-[13px]">
+                      <td key={tier.key} className="hidden text-right text-[13px] sm:table-cell">
                         <span className="text-ink-soft">{pct(d.before[tier.key])}</span> to {pct(d.after[tier.key])}
                       </td>
                     ))}
                     <td className={`text-right font-semibold ${c.good ? "up" : "down"}`}>
-                      {c.change > 0 ? "▲" : "▼"} {pp(c.change)}
+                      <span className="inline-flex items-center gap-1">
+                        <Tri up={c.change > 0} size={8} /> {pp(c.change)}
+                      </span>
                     </td>
                   </tr>
                 );

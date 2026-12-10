@@ -25,10 +25,6 @@ export function direction(delta: number, threshold = 0.0005): "up" | "down" | "f
   return "flat";
 }
 
-export function arrow(delta: number): string {
-  const d = direction(delta);
-  return d === "up" ? "▲" : d === "down" ? "▼" : "";
-}
 
 export function magnitude(m: number): string {
   return m < 0.05 ? "<0.1" : m.toFixed(1);

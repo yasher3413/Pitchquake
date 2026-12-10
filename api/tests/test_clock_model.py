@@ -74,3 +74,11 @@ def test_fit_recovers_known_parameters():
     assert abs(fit.c - 0.2) < 0.05
     assert abs(fit.h - 0.25) < 0.05
     assert abs(fit.beta - 0.7) < 0.07
+
+
+def test_live_match_always_has_time_left():
+    m = model.ModelParams()
+    lh, la = model.live_rates(m, 1700, 1700, 110.0)
+    assert lh > 0 and la > 0
+    # Two minutes' worth at most once the nominal clock has run out.
+    assert model.live_rates(m, 1700, 1700, 200.0) == (lh, la)

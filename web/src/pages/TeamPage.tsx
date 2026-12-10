@@ -23,10 +23,7 @@ export function TeamPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 md:px-6 md:pt-10">
-      <Link to="/" className="text-[13px] text-ink-soft hover:text-ink">
-        League table
-      </Link>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex items-center gap-4">
           <Chip color={d.team.color} size={44} />
           <div>
@@ -38,19 +35,7 @@ export function TeamPage() {
         </div>
       </div>
 
-      <dl className="mt-8 grid grid-cols-3 gap-3 md:max-w-2xl">
-        {d.tiers.map((t, i) => (
-          <div key={t.key} className="rounded-[var(--radius)] border border-chalk bg-turf p-3">
-            <dt className="flex items-center gap-1.5 text-[12px] text-ink-soft">
-              <span className="inline-block h-2 w-2 rounded-full" style={{ background: tierColor(i) }} />
-              {t.label}
-            </dt>
-            <dd className="display mt-1 text-[40px] md:text-[52px]" style={{ color: i === 0 ? "var(--amber)" : undefined }}>
-              {pct(odds[t.key])}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <BigOddsBar odds={odds} tiers={d.tiers} />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="hist-h">
@@ -97,6 +82,43 @@ export function TeamPage() {
         </section>
       )}
     </div>
+  );
+}
+
+/** The team's odds as one wide bar, each outcome labeled where it fits. */
+function BigOddsBar({ odds, tiers }: { odds: TierOdds; tiers: Tier[] }) {
+  return (
+    <figure className="mt-8">
+      <div className="flex h-16 w-full overflow-hidden rounded-[var(--radius)] bg-chalk md:h-20" role="img" aria-label={tiers.map((t) => `${t.label} ${pct(odds[t.key])}`).join(", ")}>
+        {tiers.map((t, i) => {
+          const v = odds[t.key] ?? 0;
+          if (v <= 0) return null;
+          const dark = i === 0;
+          return (
+            <div
+              key={t.key}
+              className="flex h-full min-w-0 flex-col justify-center overflow-hidden px-3 transition-[width] duration-700"
+              style={{ width: `${v * 100}%`, background: tierColor(i), color: dark ? "var(--night)" : "var(--ink)" }}
+            >
+              {v >= 0.14 && (
+                <>
+                  <span className="display text-[30px] leading-none md:text-[40px]">{pct(v)}</span>
+                  <span className="truncate text-[12px] font-medium opacity-80">{t.label}</span>
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <figcaption className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink-soft">
+        {tiers.map((t, i) => (
+          <span key={t.key} className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-2 w-2 rounded-full" style={{ background: tierColor(i) }} />
+            {t.label} <span className="font-semibold text-ink">{pct(odds[t.key])}</span>
+          </span>
+        ))}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -153,9 +175,9 @@ function FixtureLine({ f, me, teams, tiers }: { f: Fixture; me: Team; teams: Map
               {result}
             </span>
             <span className="display text-[20px] tabular-nums">
-              {f.score[0]}
+              {home ? f.score[0] : f.score[1]}
               {"–"}
-              {f.score[1]}
+              {home ? f.score[1] : f.score[0]}
             </span>
           </span>
         ) : f.given ? (
@@ -203,7 +225,8 @@ function HistoryChart({ history, tiers }: { history: { label: string; odds: Tier
   const H = 220;
   const padL = 34;
   const padB = 26;
-  const x = (i: number) => padL + (i / (pts.length - 1)) * (W - padL - 8);
+  const padR = 22;
+  const x = (i: number) => padL + (i / (pts.length - 1)) * (W - padL - padR);
   const y = (v: number) => 8 + (1 - v) * (H - padB - 8);
   // Stacked areas, best tier on top.
   const layers = tiers.map((_, ti) => {
@@ -218,7 +241,7 @@ function HistoryChart({ history, tiers }: { history: { label: string; odds: Tier
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Odds after each matchday">
         {[0, 0.5, 1].map((v) => (
           <g key={v}>
-            <line x1={padL} x2={W - 8} y1={y(v)} y2={y(v)} stroke="var(--chalk)" />
+            <line x1={padL} x2={W - padR} y1={y(v)} y2={y(v)} stroke="var(--chalk)" />
             <text x={padL - 6} y={y(v) + 4} textAnchor="end" fontSize="11" fill="var(--ink-soft)">
               {v * 100}%
             </text>
@@ -229,7 +252,7 @@ function HistoryChart({ history, tiers }: { history: { label: string; odds: Tier
         ))}
         {pts.map((p, i) => (
           <text key={p.label} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--ink-soft)">
-            {i === 0 ? "Start" : `MD${i}`}
+            {i === 0 ? "Start" : `MD${p.label.replace(/\D+/g, "")}`}
           </text>
         ))}
       </svg>
@@ -257,7 +280,7 @@ function PositionChart({ positions, tiers }: { positions: number[]; tiers: Tier[
             </rect>
           );
         })}
-        {[1, 8, 9, 24, 25, 36].map((pos) => (
+        {[1, ...tiers.map((t) => t.to)].map((pos) => (
           <text key={pos} x={4 + (pos - 0.5) * bw} y={H - 4} textAnchor="middle" fontSize="11" fill="var(--ink-soft)">
             {pos}
           </text>

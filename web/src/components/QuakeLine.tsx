@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Tri } from "./Tri";
 import type { Quake, Team, Tier } from "../api/types";
 import { direction, keyChange, magnitude, pct, pp } from "../lib/format";
 import { TeamChip } from "./TeamChip";
@@ -66,8 +67,8 @@ export function QuakeLine({
             return (
               <li key={d.team} className="inline-flex items-center gap-1">
                 <TeamChip team={teams.get(d.team)} link={false} size={8} className="[&_.display]:text-[14px]" />
-                <span className={k.good ? "up" : "down"}>
-                  {k.change > 0 ? "▲" : "▼"} {pp(k.change)}
+                <span className={`inline-flex items-center gap-0.5 ${k.good ? "up" : "down"}`}>
+                  <Tri up={k.change > 0} size={7} /> {pp(k.change)}
                 </span>
                 <span className="text-ink-soft">
                   {t.short} {pct(d.after[k.key])}

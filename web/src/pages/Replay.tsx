@@ -74,12 +74,12 @@ export function ReplayPage() {
   const header = (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="min-w-0">
-        <p className="inline-flex items-center gap-2 text-[13px] text-amber">
-          <span className="rounded-[3px] border border-amber/60 px-1.5 py-px text-[11px] font-semibold">Replay</span>
+        <h1 className="display text-[38px] md:text-[52px]">{b.title}</h1>
+        <p className="mt-2 inline-flex items-center gap-2 text-[14px] text-amber">
+          <span className="rounded-[3px] border border-amber/60 px-1.5 py-px text-[12px] font-semibold">Replay</span>
           Recorded {shortDate(b.kickoff_utc)}, not live
         </p>
-        <h1 className="display mt-1 text-[38px] md:text-[52px]">{b.title}</h1>
-        <p className="max-w-2xl text-ink-soft">
+        <p className="mt-1 max-w-2xl text-ink-soft">
           {b.subtitle}. Every goal re-simulates the whole league phase {b.sims.toLocaleString()} times.
           The biggest quake was {biggest.scorer}'s {biggest.label} for {teams.get(biggest.team)?.name} (magnitude{" "}
           {magnitude(biggest.magnitude)}).

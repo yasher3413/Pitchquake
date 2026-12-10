@@ -66,11 +66,17 @@ def remaining_share(minute: float) -> float:
     return max(0.0, (total - _cum_intensity(minute)) / total)
 
 
+# A live match always has a little left: after a goal there is a restart, and
+# stoppage time runs past the timeline's nominal 97 minutes (Benfica scored at
+# 90+8 on the replayed night). Only a finished match has none.
+MIN_REMAINING_MINUTES = 2.0
+
+
 def live_rates(
     params: ModelParams, elo_home: float, elo_away: float, minute: float, neutral: bool = False
 ) -> tuple[float, float]:
     lh, la = params.rates(elo_home, elo_away, neutral)
-    share = remaining_share(minute)
+    share = remaining_share(min(minute, MATCH_MINUTES - MIN_REMAINING_MINUTES))
     return lh * share, la * share
 
 

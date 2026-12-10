@@ -38,9 +38,9 @@ league is ranked with UEFA's tiebreakers and each team's odds are the share of s
 **Quakes.** A goal's quake is the league simulated twice at that moment, without and with the goal, on identical
 random numbers: every draw is keyed by `(seed, simulation, fixture, stream)`, so the two runs differ only in the
 match where the goal happened. Magnitude is `1.25 * log2(1 + shift / 1.5)`, where shift is the percentage points of
-odds that moved across all teams (capped at 10). On the 2025-26 final matchday the median goal was about a 6, and the
-two biggest (Alisson's 90+4 for Sporting that took Real Madrid out of the top 8, Trubin's 90+8 for Benfica that put
-Marseille out) were 8.7 and 8.8.
+odds that moved across all teams (capped at 10). On the 2025-26 final matchday the median goal was a 6.2; the biggest
+were Alisson's 90+4 for Sporting that took Real Madrid out of the top 8 (8.7), João Pedro's 82nd-minute winner for
+Chelsea at Napoli (8.5), and Trubin's 90+8 header for Benfica that put Marseille out (8.3).
 
 **Team strength.** An Elo rating built from about 10,000 football-data.org results since 2023-24: the Champions
 League plus the Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Eredivisie and Primeira Liga. Home advantage 65

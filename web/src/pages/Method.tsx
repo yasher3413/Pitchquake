@@ -60,9 +60,9 @@ export function Method() {
           <p>
             Magnitude adds up how much odds moved across all 36 teams and puts it on a 0 to 10 scale that grows like
             its seismic namesake: roughly, each extra point means double the movement. A goal that nudges a few teams
-            by a point or two is around 1 to 3. On the 2025-26 final matchday the typical goal was a 6, and the two
-            biggest (Sporting's 90+4 winner that pushed Real Madrid out of the top 8, and Trubin's 90+8 header for
-            Benfica that sent Marseille out) were nearly 9.
+            by a point or two is around 1 to 3. On the 2025-26 final matchday the typical goal was a 6, and the biggest
+            (Sporting's 90+4 winner that pushed Real Madrid out of the top 8, Chelsea's 82nd-minute winner at Napoli,
+            and Trubin's 90+8 header for Benfica that sent Marseille out) were all above 8.
           </p>
         </Section>
 

@@ -3,7 +3,8 @@
 Source: every finished match football-data.org's free tier offers for the
 Champions League and the domestic leagues most league phase clubs play in
 (Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Eredivisie, Primeira
-Liga), from the 2023-24 season on. Club Elo (clubelo.com) was the first
+Liga, plus the Championship for promoted Premier League clubs), from the
+2023-24 season on. Club Elo (clubelo.com) was the first
 choice, but its API did not respond from the build machine, and a model that
 needs only the one key the project already has is easier to run anywhere.
 
@@ -32,9 +33,18 @@ from typing import Any
 
 from pitchquake.footballdata import FOREVER, FootballData
 
-DOMESTIC = ("PL", "PD", "BL1", "SA", "FL1", "DED", "PPL")
+DOMESTIC = ("PL", "PD", "BL1", "SA", "FL1", "DED", "PPL", "ELC")
 EUROPE = ("CL",)
-PRIOR = {"PL": 1650, "PD": 1620, "BL1": 1610, "SA": 1610, "FL1": 1570, "PPL": 1540, "DED": 1530}
+PRIOR = {
+    "PL": 1650,
+    "PD": 1620,
+    "BL1": 1610,
+    "SA": 1610,
+    "FL1": 1570,
+    "PPL": 1540,
+    "DED": 1530,
+    "ELC": 1450,
+}
 EUROPE_ONLY_PRIOR = 1500.0
 HOME_ADV = 65.0
 K_DOMESTIC = 20.0

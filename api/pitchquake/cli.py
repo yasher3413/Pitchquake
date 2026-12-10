@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import time
 from datetime import UTC, datetime
 
@@ -39,13 +40,19 @@ async def cmd_ratings() -> None:
 
     rb = ratings.EloBuilder()
     rb.feed(history, until=REPLAY_CUTOFF)
-    ratings.save(rb.snapshot(REPLAY_CUTOFF), out / "elo-2026-01-28.json")
+    replay_path = out / "elo-2026-01-28.json"
+    # The replay's ratings are part of its committed dataset: rebuild them only
+    # on request (PQ_REBUILD_REPLAY_RATINGS=1), so a routine refresh never
+    # changes a published replay.
+    if not replay_path.exists() or os.environ.get("PQ_REBUILD_REPLAY_RATINGS") == "1":
+        ratings.save(rb.snapshot(REPLAY_CUTOFF), replay_path)
 
     # Fit only on European matches played before the replayed matchday, so the
     # replay is an honest out-of-sample demo.
     europe = [m for m in rb.rated if m.competition == "CL"]
     params = model.fit(europe)
-    params.save(out / "model.json")
+    if not (out / "model.json").exists() or os.environ.get("PQ_REBUILD_REPLAY_RATINGS") == "1":
+        params.save(out / "model.json")
     print(f"  model: c={params.c} h={params.h} beta={params.beta} on {params.fitted_on} CL matches")
     print(f"  Elo Brier (all matches, home win=1 draw=0.5): {ratings.brier(b.rated):.4f}")
     top = sorted(b.r.items(), key=lambda kv: -kv[1])[:10]

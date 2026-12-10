@@ -270,6 +270,66 @@
    "code": "SLO",
    "name": "Slovan",
    "color": "#2A6EBB"
+  },
+  "62": {
+   "code": "EVE",
+   "name": "Everton",
+   "color": "#274488"
+  },
+  "63": {
+   "code": "FUL",
+   "name": "Fulham",
+   "color": "#E8E8E8"
+  },
+  "71": {
+   "code": "SUN",
+   "name": "Sunderland",
+   "color": "#EB172B"
+  },
+  "322": {
+   "code": "HUL",
+   "name": "Hull City",
+   "color": "#F5A12D"
+  },
+  "341": {
+   "code": "LEE",
+   "name": "Leeds",
+   "color": "#E8E8E8"
+  },
+  "349": {
+   "code": "IPS",
+   "name": "Ipswich",
+   "color": "#3A64A3"
+  },
+  "351": {
+   "code": "NFO",
+   "name": "Nott'm Forest",
+   "color": "#DD0000"
+  },
+  "354": {
+   "code": "CRY",
+   "name": "Crystal Palace",
+   "color": "#1B458F"
+  },
+  "397": {
+   "code": "BHA",
+   "name": "Brighton",
+   "color": "#0057B8"
+  },
+  "402": {
+   "code": "BRE",
+   "name": "Brentford",
+   "color": "#E30613"
+  },
+  "1044": {
+   "code": "BOU",
+   "name": "Bournemouth",
+   "color": "#DA291C"
+  },
+  "1076": {
+   "code": "COV",
+   "name": "Coventry",
+   "color": "#6CB4EE"
   }
  }
 }

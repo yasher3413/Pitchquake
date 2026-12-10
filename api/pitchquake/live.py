@@ -165,7 +165,7 @@ class LiveService:
         live_rp = s.pq_cache_dir / "ratings" / "elo-live.json"
         if live_rp.exists() and (not rp.exists() or live_rp.stat().st_mtime > rp.stat().st_mtime):
             rp = live_rp
-        cp = s.pq_data_dir / "coefficients" / "ucl-2026-27.json"
+        cp = s.pq_data_dir / "coefficients" / f"{league_key}-2026-27.json"
         coeffs = (
             {int(k): float(v) for k, v in json.loads(cp.read_text())["coefficients"].items()}
             if cp.exists()
@@ -407,7 +407,10 @@ class LiveService:
             {f.matchday for f in st.fixtures if f.status == "FINISHED"}
             - {f.matchday for f in st.fixtures if f.status != "FINISHED"}
         )
-        key = f"{st.fingerprint()}:{done}"
+        # Only finished results and ratings shape the history; live scores do not.
+        finished = [(f.id, f.hg, f.ag) for f in st.fixtures if f.status == "FINISHED"]
+        elos = [round(t.elo, 1) for t in st.teams]
+        key = f"{hash((tuple(finished), tuple(elos)))}:{done}"
         if key == self._history_key:
             return
         self.season_history = await asyncio.to_thread(self._season_history, st, done)

@@ -4,6 +4,7 @@ import type { TableRow, Team, Tier } from "../api/types";
 import { direction, pct, pp } from "../lib/format";
 import { OddsBar, tierColor } from "./OddsBar";
 import { TeamChip } from "./TeamChip";
+import { colProb, headlineCols } from "../lib/league";
 
 export interface RowDelta {
   key: string;
@@ -22,6 +23,7 @@ export function LeagueTable({
   hot,
   deltaKey,
   caption,
+  columns,
 }: {
   rows: TableRow[];
   teams: Map<number, Team>;
@@ -34,18 +36,25 @@ export function LeagueTable({
   /** Changes whenever new deltas arrive, so their animation replays. */
   deltaKey?: string | null;
   caption?: string;
+  /** Cumulative outcomes to show as numbers (a domestic league's title, top
+   * 4, relegation). Defaults to one column per tier. */
+  columns?: Tier[];
 }) {
   const register = useFlip(rows.map((r) => r.team));
   const cuts = new Set(tiers.slice(0, -1).map((t) => t.to));
-  const tierKeys = tiers.map((t) => t.key);
-  const cols = compact
-    ? "grid-cols-[1.5rem_minmax(3.4rem,1fr)_1.9rem_2rem_minmax(3rem,2fr)_2.7rem_2.7rem]"
-    : "grid-cols-[1.8rem_minmax(6rem,1.3fr)_1.6rem_2.2rem_2.4rem_minmax(5rem,2fr)_3.2rem_3.2rem_3.2rem]";
+  const shown = compact ? headlineCols(tiers, columns) : columns?.length ? columns : tiers;
+  const grid = {
+    gridTemplateColumns: compact
+      ? `1.5rem minmax(3.4rem,1fr) 1.9rem 2rem minmax(3rem,2fr) repeat(${shown.length}, 2.7rem)`
+      : `1.8rem minmax(6rem,1.3fr) 1.6rem 2.2rem 2.4rem minmax(5rem,2fr) repeat(${shown.length}, 3.2rem)`,
+  };
+  const cols = "";
+  const tierIndex = (c: Tier) => tiers.findIndex((t) => t.from === c.from && t.to === c.to);
   const head = "text-[11px] font-medium text-ink-soft";
   return (
     <div className="w-full" role="table" aria-label={caption ?? "League table with qualification odds"}>
       <div role="rowgroup">
-        <div role="row" className={`grid ${cols} items-end gap-x-2 border-b border-chalk px-2 pb-1.5`}>
+        <div role="row" style={grid} className={`grid ${cols} items-end gap-x-2 border-b border-chalk px-2 pb-1.5`}>
           <span role="columnheader" className={head}>
             <span className="sr-only">Position</span>#
           </span>
@@ -66,23 +75,17 @@ export function LeagueTable({
           <span role="columnheader" className={head}>
             Odds
           </span>
-          {compact ? (
-            <>
-              <span role="columnheader" className={`${head} text-right`} title={tiers[0].label}>
-                Top {tiers[0].to}
+          {shown.map((c) => {
+            const ti = tierIndex(c);
+            return (
+              <span role="columnheader" key={c.key} className={`${head} inline-flex items-center justify-end gap-1`} title={c.label}>
+                {!compact && ti >= 0 && (
+                  <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: tierColor(ti, tiers.length) }} />
+                )}
+                {c.short}
               </span>
-              <span role="columnheader" className={`${head} text-right`} title={`${tiers[0].label} or ${tiers[1]?.label}`}>
-                Top {tiers[tiers.length - 2]?.to}
-              </span>
-            </>
-          ) : (
-            tiers.map((t, i) => (
-              <span role="columnheader" key={t.key} className={`${head} inline-flex items-center justify-end gap-1`} title={t.label}>
-                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: tierColor(i) }} />
-                {t.short}
-              </span>
-            ))
-          )}
+            );
+          })}
         </div>
       </div>
       <ol role="rowgroup" className="relative">
@@ -92,12 +95,12 @@ export function LeagueTable({
           const d = deltas?.get(r.team);
           const isHot = hot?.has(r.team);
           const gd = r.gd ?? r.gf - r.ga;
-          const survive = r.odds ? tierKeys.slice(0, -1).reduce((s, k) => s + (r.odds?.[k] ?? 0), 0) : null;
           return (
             <li
               key={r.team}
               ref={register(r.team)}
               role="row"
+              style={grid}
               className={`relative grid ${cols} items-center gap-x-2 px-2 ${compact ? "py-[3px]" : "py-[7px]"} text-[13px] ${
                 pos % 2 === 0 ? "bg-white/[0.015]" : ""
               } ${isHot ? "bg-amber/[0.07]" : ""} ${cuts.has(pos - 1) && pos > 1 ? "chalk-line" : ""}`}
@@ -122,10 +125,13 @@ export function LeagueTable({
               <span role="cell" className="relative">
                 <OddsBar odds={r.odds} tiers={tiers} height={compact ? 7 : 9} />
               </span>
-              {compact ? (
-                <>
-                  <span role="cell" className="relative text-right tabular-nums">
-                    {d && direction(d.change) !== "flat" && (
+              {shown.map((c, ci) => {
+                const v = colProb(r.odds, tiers, c);
+                const moved = d && direction(d.change) !== "flat";
+                const hit = moved && (compact ? ci === 0 : tiers.find((t) => t.key === d!.key)?.from === c.from && tiers.find((t) => t.key === d!.key)?.to === c.to);
+                return (
+                  <span role="cell" key={c.key} className="relative text-right tabular-nums">
+                    {compact && ci === 0 && moved && d && (
                       <span
                         key={`${deltaKey ?? ""}-${r.team}`}
                         className={`rise display absolute right-full top-1/2 mr-1 inline-flex -translate-y-1/2 items-center gap-0.5 rounded-[3px] bg-night/90 px-1 text-[14px] ${d.good ? "up" : "down"}`}
@@ -134,23 +140,20 @@ export function LeagueTable({
                         {pp(d.change, Math.abs(d.change) < 0.0095 ? 1 : 0)}
                       </span>
                     )}
-                    <span className={(r.odds?.[tierKeys[0]] ?? 0) < 0.005 ? "text-ink-soft/70" : ""}>{pct(r.odds?.[tierKeys[0]])}</span>
+                    <span
+                      className={
+                        !compact && hit && d
+                          ? `font-semibold ${d.good ? "up" : "down"}`
+                          : (v ?? 0) < 0.005 || (v ?? 0) > 0.995
+                            ? "text-ink-soft/70"
+                            : ""
+                      }
+                    >
+                      {pct(v)}
+                    </span>
                   </span>
-                  <span role="cell" className="text-right tabular-nums">
-                    <span className={(survive ?? 0) > 0.995 ? "text-ink-soft" : ""}>{pct(survive)}</span>
-                  </span>
-                </>
-              ) : (
-                tiers.map((t) => (
-                  <span role="cell" key={t.key} className="text-right tabular-nums">
-                    {d && d.key === t.key && direction(d.change) !== "flat" ? (
-                      <span className={`font-semibold ${d.good ? "up" : "down"}`}>{pct(r.odds?.[t.key])}</span>
-                    ) : (
-                      <span className={(r.odds?.[t.key] ?? 0) < 0.005 ? "text-ink-soft/70" : ""}>{pct(r.odds?.[t.key])}</span>
-                    )}
-                  </span>
-                ))
-              )}
+                );
+              })}
             </li>
           );
         })}

@@ -5,6 +5,7 @@ const NAV = [
   { to: "/", label: "Table", end: true },
   { to: "/matchday", label: "Matchday" },
   { to: "/replay", label: "Replay" },
+  { to: "/premier-league", label: "Premier League" },
   { to: "/how-it-works", label: "How it works" },
 ];
 

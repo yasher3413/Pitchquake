@@ -33,7 +33,9 @@ class AppState:
         self.settings = settings
         self.params = ModelParams.load(settings.pq_data_dir / "ratings" / "model.json")
         self.fd = FootballData(settings)
-        self.live = LiveService.create("ucl", self.fd)
+        # One service per league, sharing one rate-limited API client.
+        self.lives = {key: LiveService.create(key, self.fd) for key in leagues()}
+        self.live = self.lives["ucl"]
         self.replays = ReplayStore(self.params, settings.pq_sims, settings.pq_seed)
         self.tasks: list[asyncio.Task[Any]] = []
         # Rendered share cards, most recent last. A popular quake is drawn once.
@@ -47,8 +49,6 @@ def _state(request: Request) -> AppState:
 def _league(key: str) -> None:
     if key not in leagues():
         raise HTTPException(404, f"unknown league {key!r}")
-    if key != "ucl":
-        raise HTTPException(501, f"{key} is configured but not live yet")
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -64,7 +64,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         # Warm the replay in the background so the first visitor does not wait.
         st.tasks.append(asyncio.create_task(asyncio.to_thread(st.replays.get, DEFAULT_REPLAY)))
         if settings.pq_live:
-            st.tasks.append(asyncio.create_task(st.live.run()))
+            for svc in st.lives.values():
+                st.tasks.append(asyncio.create_task(svc.run()))
         yield
         for t in st.tasks:
             t.cancel()
@@ -114,32 +115,31 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "name": lg.name,
                 "short": lg.short,
                 "tiers": views.tiers_json(lg),
-                "live": lg.key == "ucl",
+                "columns": views.columns_json(lg),
             }
             for lg in leagues().values()
         ]
 
     # --- current season ----------------------------------------------------
 
-    def _live_or_503(st: AppState) -> LiveService:
-        if st.live.state is None:
+    def _live_or_503(st: AppState, league: str = "ucl") -> LiveService:
+        svc = st.lives[league]
+        if svc.state is None:
             detail = "The live season has not loaded yet."
-            if not st.live.status.has_key and st.live.status.last_poll:
+            if not svc.status.has_key and svc.status.last_poll:
                 detail = (
                     "No football-data.org key is set, and nothing is cached. Replays still work."
                 )
-            elif st.live.status.error:
-                detail = (
-                    f"The live feed is unavailable ({st.live.status.error}). Replays still work."
-                )
+            elif svc.status.error:
+                detail = f"The live feed is unavailable ({svc.status.error}). Replays still work."
             raise HTTPException(503, detail)
-        return st.live
+        return svc
 
     @app.get("/api/{league}/overview")
     async def overview(league: str, request: Request) -> dict[str, Any]:
         _league(league)
         st = _state(request)
-        live = _live_or_503(st)
+        live = _live_or_503(st, league)
         state = live.state
         assert state is not None
         md = views.current_matchday(state)
@@ -150,6 +150,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {
             "league": {"key": state.league.key, "name": state.league.name, "season": "2026-27"},
             "tiers": views.tiers_json(state.league),
+            "columns": views.columns_json(state.league),
             "teams": [views.team_json(t) for t in state.teams],
             "table": views.table_json(state, live.odds),
             "matchday": md,
@@ -174,7 +175,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def team(league: str, code: str, request: Request) -> dict[str, Any]:
         _league(league)
         st = _state(request)
-        live = _live_or_503(st)
+        live = _live_or_503(st, league)
         state = live.state
         assert state is not None
         tm = next((t for t in state.teams if t.tla.lower() == code.lower()), None)
@@ -202,6 +203,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {
             "team": views.team_json(tm),
             "tiers": views.tiers_json(state.league),
+            "columns": views.columns_json(state.league),
             "row": row,
             "positions": [round(p, 4) for p in live.odds.teams[tm.id].positions]
             if live.odds
@@ -216,7 +218,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def matches(league: str, request: Request, matchday: int | None = None) -> dict[str, Any]:
         _league(league)
         st = _state(request)
-        live = _live_or_503(st)
+        live = _live_or_503(st, league)
         state = live.state
         assert state is not None
         md = matchday or views.current_matchday(state)
@@ -233,7 +235,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def match(league: str, match_id: int, request: Request) -> dict[str, Any]:
         _league(league)
         st = _state(request)
-        live = _live_or_503(st)
+        live = _live_or_503(st, league)
         state = live.state
         assert state is not None
         try:
@@ -252,7 +254,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         league: str, request: Request, limit: int = Query(50, ge=1, le=500)
     ) -> dict[str, Any]:
         _league(league)
-        live = _state(request).live
+        live = _state(request).lives[league]
         return {"quakes": list(reversed(live.quakes[-limit:]))}
 
     # --- replays ------------------------------------------------------------
@@ -292,9 +294,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     async def _find_quake(st: AppState, quake_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
         """A quake and the context (teams, tiers, matches) to draw it."""
-        for q in st.live.quakes:
-            if q["id"] == quake_id and st.live.state is not None:
-                state = st.live.state
+        for svc in st.lives.values():
+            for q in svc.quakes:
+                if q["id"] != quake_id or svc.state is None:
+                    continue
+                state = svc.state
                 ctx = {
                     "teams": {t.id: views.team_json(t) for t in state.teams},
                     "tiers": views.tiers_json(state.league),
@@ -306,7 +310,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         ),
                         None,
                     ),
-                    "title": f"Matchday {q.get('matchday', '')}",
+                    "title": f"{state.league.name}, matchday {q.get('matchday', '')}",
                     "mode": "live",
                 }
                 return q, ctx

@@ -9,7 +9,7 @@ file plus, if needed, a new tiebreak criterion in the Rust core.
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
@@ -40,8 +40,8 @@ class League:
     tiers: tuple[Tier, ...]
     final_criteria: tuple[str, ...]
     interim_criteria: tuple[str, ...]
-    # Cumulative odds shown alongside tiers (e.g. "top 4" in a domestic league).
-    extra: dict[str, tuple[int, int]] = field(default_factory=dict)
+    # Cumulative outcomes the table shows (e.g. "top 4"); defaults to the tiers.
+    columns: tuple[Tier, ...] = ()
 
     def buckets(self) -> list[int]:
         """Tier index for each final position (0-based), as the simulator wants."""
@@ -81,7 +81,11 @@ def _load(path: Path) -> League:
         tiers=tiers,
         final_criteria=tuple(raw["tiebreak"]["final"]),
         interim_criteria=tuple(raw["tiebreak"].get("interim", raw["tiebreak"]["final"])),
-        extra={k: (int(v[0]), int(v[1])) for k, v in raw.get("extra", {}).items()},
+        columns=tuple(
+            Tier(c["key"], c["label"], c.get("short", c["label"]), int(c["from"]), int(c["to"]))
+            for c in raw.get("columns", [])
+        )
+        or tiers,
     )
 
 

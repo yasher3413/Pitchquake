@@ -40,29 +40,30 @@ export async function getJson<T>(path: string, signal?: AbortSignal): Promise<T>
 const retry = (count: number, err: unknown) =>
   !(err instanceof ApiError && [404, 501].includes(err.status)) && count < 2;
 
-export function useOverview() {
+export function useOverview(league = "ucl") {
   return useQuery({
-    queryKey: ["overview", "ucl"],
-    queryFn: ({ signal }) => getJson<Overview>("/api/ucl/overview", signal),
+    queryKey: ["overview", league],
+    queryFn: ({ signal }) => getJson<Overview>(`/api/${league}/overview`, signal),
     // Fast while a match is on, slow otherwise.
     refetchInterval: (q) => (q.state.data?.any_live ? 15_000 : 120_000),
     retry,
   });
 }
 
-export function useLiveQuakes(enabled: boolean) {
+export function useLiveQuakes(enabled: boolean, league = "ucl") {
   return useQuery({
-    queryKey: ["quakes", "ucl"],
-    queryFn: ({ signal }) => getJson<{ quakes: Quake[] }>("/api/ucl/quakes?limit=100", signal),
+    queryKey: ["quakes", league],
+    queryFn: ({ signal }) => getJson<{ quakes: Quake[] }>(`/api/${league}/quakes?limit=100`, signal),
     refetchInterval: enabled ? 15_000 : false,
     retry,
   });
 }
 
-export function useTeam(code: string) {
+export function useTeam(code: string, league = "ucl") {
   return useQuery({
-    queryKey: ["team", code],
-    queryFn: ({ signal }) => getJson<TeamDetail>(`/api/ucl/teams/${encodeURIComponent(code)}`, signal),
+    queryKey: ["team", league, code],
+    queryFn: ({ signal }) =>
+      getJson<TeamDetail>(`/api/${league}/teams/${encodeURIComponent(code)}`, signal),
     retry,
   });
 }

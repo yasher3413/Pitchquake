@@ -114,3 +114,17 @@ test("unknown pages and teams recover", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "That did not load" })).toBeVisible();
   await expect(page.getByText(/no team/i)).toBeVisible();
 });
+
+test("premier league table and a club", async ({ page }, info) => {
+  const errors = watchErrors(page);
+  await page.goto("/premier-league");
+  await expect(page.getByRole("heading", { level: 1, name: "Premier League" })).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: /Down/ })).toBeVisible();
+  await noHorizontalScroll(page);
+  await page.screenshot({ path: `${SHOTS}/${info.project.name}-premier-league.png` });
+  await page.getByRole("link", { name: /ARS/ }).first().click();
+  await expect(page).toHaveURL(/\/premier-league\/team\/ARS/);
+  await expect(page.getByRole("heading", { name: "Where they finish" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Show all 38 matches/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});

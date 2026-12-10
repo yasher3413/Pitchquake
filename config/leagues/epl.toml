@@ -1,0 +1,96 @@
+# Premier League. Same engine, a different rulebook.
+# Rules: Premier League Handbook, rules C.4 to C.7 (positions during the
+# season) and C.17 (end of season: head to head, then a play-off), as quoted by
+# the Premier League (premierleague.com/en/news/4183163, Handbook 2024/25).
+
+key = "epl"
+name = "Premier League"
+short = "PL"
+provider = "football-data"
+competition = "PL"
+stage = "REGULAR_SEASON"
+teams = 20
+points_win = 3
+points_draw = 1
+neutral = false
+
+# Disjoint bands the simulator counts.
+[[tiers]]
+key = "title"
+label = "Champions"
+short = "Title"
+from = 1
+to = 1
+
+[[tiers]]
+key = "ucl"
+label = "2nd to 4th"
+short = "2-4"
+from = 2
+to = 4
+
+[[tiers]]
+key = "fifth"
+label = "5th"
+short = "5th"
+from = 5
+to = 5
+
+[[tiers]]
+key = "mid"
+label = "6th to 17th"
+short = "6-17"
+from = 6
+to = 17
+
+[[tiers]]
+key = "down"
+label = "Relegated"
+short = "Down"
+from = 18
+to = 20
+
+# What the table shows: cumulative outcomes fans ask about. Whether 5th is a
+# Champions League place depends on UEFA's European performance spots, so both
+# top 4 and top 5 are shown.
+[[columns]]
+key = "title"
+label = "Win the league"
+short = "Title"
+from = 1
+to = 1
+
+[[columns]]
+key = "top4"
+label = "Top 4"
+short = "Top 4"
+from = 1
+to = 4
+
+[[columns]]
+key = "top5"
+label = "Top 5"
+short = "Top 5"
+from = 1
+to = 5
+
+[[columns]]
+key = "down"
+label = "Relegated"
+short = "Down"
+from = 18
+to = 20
+
+[tiebreak]
+# C.17: applied when the title, relegation or European qualification depends
+# on it. Those are exactly the outcomes counted, so it is applied throughout.
+final = [
+  "points",
+  "goal_difference",
+  "goals_for",
+  "head_to_head_points",
+  "head_to_head_away_goals_for",
+  "lots",
+]
+# C.4 to C.7: level clubs share a position (listed alphabetically).
+interim = ["points", "goal_difference", "goals_for", "alphabetical"]

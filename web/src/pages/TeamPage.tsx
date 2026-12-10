@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useTeam } from "../api/client";
 import type { Fixture, Outcome, Team, Tier, TierOdds } from "../api/types";
@@ -8,10 +9,13 @@ import { Chip } from "../components/TeamChip";
 import { kickoff, pct } from "../lib/format";
 import { teamMap } from "../lib/teams";
 import { usePageTitle } from "../lib/usePageTitle";
+import { colProb, useLeague } from "../lib/league";
 
 export function TeamPage() {
   const { code = "" } = useParams();
-  const q = useTeam(code);
+  const league = useLeague();
+  const q = useTeam(code, league.key);
+  const [all, setAll] = useState(false);
   usePageTitle(q.data ? q.data.team.name : code.toUpperCase());
   if (q.isPending) return <Loading label="Loading the team" />;
   if (q.isError) return <ErrorState error={q.error} retry={() => q.refetch()} />;
@@ -20,6 +24,11 @@ export function TeamPage() {
   const odds = d.row.odds ?? {};
   const fixtures = new Map(d.fixtures.map((f) => [f.id, { home: f.home, away: f.away }]));
   const likely = d.positions.indexOf(Math.max(...d.positions)) + 1;
+  // Long seasons: played matches, then the next five, unless asked for all.
+  const firstOpen = d.fixtures.findIndex((f) => f.status !== "FINISHED");
+  const cut = firstOpen < 0 ? d.fixtures.length : firstOpen + 5;
+  const visibleFixtures = all ? d.fixtures : d.fixtures.slice(0, cut);
+  const hidden = d.fixtures.length - visibleFixtures.length;
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 md:px-6 md:pt-10">
@@ -61,10 +70,26 @@ export function TeamPage() {
           Matches
         </h2>
         <ol className="mt-2 divide-y divide-chalk">
-          {d.fixtures.map((f) => (
-            <FixtureLine key={f.id} f={f} me={d.team} teams={teams} tiers={d.tiers} />
+          {visibleFixtures.map((f) => (
+            <FixtureLine
+              key={f.id}
+              f={f}
+              me={d.team}
+              teams={teams}
+              tiers={d.tiers}
+              rows={d.columns && d.columns.length !== d.tiers.length ? d.columns : d.tiers.slice(0, -1)}
+              base={league.base}
+            />
           ))}
         </ol>
+        {hidden > 0 && (
+          <button
+            onClick={() => setAll(true)}
+            className="mt-3 rounded-[var(--radius)] border border-chalk-bright px-3 py-2 text-[14px] hover:border-ink-soft"
+          >
+            Show all {d.fixtures.length} matches
+          </button>
+        )}
       </section>
 
       {d.quakes.length > 0 && (
@@ -98,7 +123,7 @@ function BigOddsBar({ odds, tiers }: { odds: TierOdds; tiers: Tier[] }) {
             <div
               key={t.key}
               className="flex h-full min-w-0 flex-col justify-center overflow-hidden px-3 transition-[width] duration-700"
-              style={{ width: `${v * 100}%`, background: tierColor(i), color: dark ? "var(--night)" : "var(--ink)" }}
+              style={{ width: `${v * 100}%`, background: tierColor(i, tiers.length), color: dark || (tiers.length >= 5 && i === 1) ? "var(--night)" : "var(--ink)" }}
             >
               {v >= 0.14 && (
                 <>
@@ -113,7 +138,7 @@ function BigOddsBar({ odds, tiers }: { odds: TierOdds; tiers: Tier[] }) {
       <figcaption className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink-soft">
         {tiers.map((t, i) => (
           <span key={t.key} className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-full" style={{ background: tierColor(i) }} />
+            <span className="inline-block h-2 w-2 rounded-full" style={{ background: tierColor(i, tiers.length) }} />
             {t.label} <span className="font-semibold text-ink">{pct(odds[t.key])}</span>
           </span>
         ))}
@@ -128,7 +153,21 @@ function ordinal(n: number): string {
   return `${n}${s[(v - 20) % 10] ?? s[v] ?? s[0]}`;
 }
 
-function FixtureLine({ f, me, teams, tiers }: { f: Fixture; me: Team; teams: Map<number, Team>; tiers: Tier[] }) {
+function FixtureLine({
+  f,
+  me,
+  teams,
+  tiers,
+  rows,
+  base,
+}: {
+  f: Fixture;
+  me: Team;
+  teams: Map<number, Team>;
+  tiers: Tier[];
+  rows: Tier[];
+  base: string;
+}) {
   const home = f.home === me.id;
   const opp = teams.get(home ? f.away : f.home);
   const mine = home ? "home" : "away";
@@ -150,7 +189,7 @@ function FixtureLine({ f, me, teams, tiers }: { f: Fixture; me: Team; teams: Map
         <div className="flex items-center gap-2">
           <span className="text-[12px] text-ink-soft">{home ? "v" : "at"}</span>
           {opp && <Chip color={opp.color} size={9} />}
-          <Link to={`/team/${opp?.code}`} className="truncate font-semibold hover:text-amber">
+          <Link to={`${base}/team/${opp?.code}`} className="truncate font-semibold hover:text-amber">
             {opp?.name}
           </Link>
         </div>
@@ -194,12 +233,14 @@ function FixtureLine({ f, me, teams, tiers }: { f: Fixture; me: Team; teams: Map
               </tr>
             </thead>
             <tbody>
-              {tiers.slice(0, -1).map((t) => (
+              {rows
+                .filter((t) => outcomes.some(([, o]) => (colProb(f.given?.[o] as TierOdds | undefined, tiers, t) ?? 0) >= 0.005))
+                .map((t) => (
                 <tr key={t.key}>
                   <td className="text-ink-soft">{t.short}</td>
                   {outcomes.map(([label, o]) => (
                     <td key={label} className="text-right">
-                      {pct((f.given?.[o] as TierOdds | undefined)?.[t.key])}
+                      {pct(colProb(f.given?.[o] as TierOdds | undefined, tiers, t))}
                     </td>
                   ))}
                 </tr>
@@ -248,7 +289,7 @@ function HistoryChart({ history, tiers }: { history: { label: string; odds: Tier
           </g>
         ))}
         {layers.map((d, i) => (
-          <path key={tiers[i].key} d={d} fill={tierColor(i)} opacity={0.92} />
+          <path key={tiers[i].key} d={d} fill={tierColor(i, tiers.length)} opacity={0.92} />
         ))}
         {pts.map((p, i) => (
           <text key={p.label} x={x(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--ink-soft)">
@@ -278,12 +319,14 @@ function PositionChart({ positions, tiers }: { positions: number[]; tiers: Tier[
         {positions.map((p, i) => {
           const h = (p / max) * (H - 30);
           return (
-            <rect key={i} x={4 + i * bw + 1} y={H - 20 - h} width={bw - 2} height={Math.max(h, p > 0 ? 1.5 : 0)} rx={1.5} fill={tierColor(tierOf(i + 1))}>
+            <rect key={i} x={4 + i * bw + 1} y={H - 20 - h} width={bw - 2} height={Math.max(h, p > 0 ? 1.5 : 0)} rx={1.5} fill={tierColor(tierOf(i + 1), tiers.length)}>
               <title>{`${ordinal(i + 1)}: ${pct(p, 1)}`}</title>
             </rect>
           );
         })}
-        {[1, ...tiers.map((t) => t.to)].map((pos) => (
+        {[1, ...tiers.map((t) => t.to)]
+          .filter((pos, i, all) => i === 0 || pos - all[i - 1] >= 3 || i === all.length - 1)
+          .map((pos) => (
           <text key={pos} x={4 + (pos - 0.5) * bw} y={H - 4} textAnchor="middle" fontSize="11" fill="var(--ink-soft)">
             {pos}
           </text>

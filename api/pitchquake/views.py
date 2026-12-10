@@ -33,6 +33,15 @@ def tiers_json(league: League) -> list[dict[str, Any]]:
     ]
 
 
+def columns_json(league: League) -> list[dict[str, Any]]:
+    """Cumulative outcomes for display; each spans whole tiers, so the client
+    sums tier odds to get them."""
+    return [
+        {"key": c.key, "label": c.label, "short": c.short, "from": c.first, "to": c.last}
+        for c in league.columns
+    ]
+
+
 def table_json(state: State, odds: Odds | None) -> list[dict[str, Any]]:
     rows = engine.current_table(state)
     out = []

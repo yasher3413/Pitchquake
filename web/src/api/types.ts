@@ -64,6 +64,7 @@ export interface Fixture {
 export interface Overview {
   league: { key: string; name: string; season: string };
   tiers: Tier[];
+  columns?: Tier[];
   teams: Team[];
   table: TableRow[];
   matchday: number;
@@ -107,6 +108,7 @@ export interface Quake {
 export interface TeamDetail {
   team: Team;
   tiers: Tier[];
+  columns?: Tier[];
   row: TableRow;
   positions: number[];
   fixtures: Fixture[];

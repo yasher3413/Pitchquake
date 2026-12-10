@@ -385,9 +385,14 @@ class LiveService:
         R.save(snap, self.settings.pq_cache_dir / "ratings" / "elo-live.json")
         self.ratings = snap
         if self.state is not None:
-            for t in self.state.teams:
-                t.elo = snap.elo(t.id)
-            self.odds = None  # recompute with the new ratings on the next poll
+            async with self._lock:
+                for t in self.state.teams:
+                    t.elo = snap.elo(t.id)
+                st, sims, seed = self.state, self.settings.pq_sims, self.settings.pq_seed
+                run = engine.run_odds
+                self.odds = await asyncio.to_thread(run, st, self.params, sims, seed, True)
+                self.odds_at = now.isoformat()
+            self._history_key = ""  # season chart follows the new ratings
         log.info("ratings refreshed from %d matches", len(b.rated))
         return True
 

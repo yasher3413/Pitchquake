@@ -1,0 +1,35 @@
+# Example Fly.io config (not deployed). See README "Deploy".
+#   fly launch --copy-config --no-deploy
+#   fly volumes create pitchquake_cache --size 1
+#   fly secrets set FOOTBALL_DATA_API_KEY=...
+#   fly deploy --dockerfile deploy/Dockerfile
+app = "pitchquake"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PQ_PUBLIC_URL = "https://pitchquake.com"
+  PQ_SIM_THREADS = "2"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # One machine: the live poller and quake history live in one process.
+  auto_stop_machines = "off"
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    method = "GET"
+    path = "/api/health"
+
+[[mounts]]
+  source = "pitchquake_cache"
+  destination = "/app/.cache"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "1gb"

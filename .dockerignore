@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+.cache
+**/node_modules
+**/target
+**/.venv
+**/__pycache__
+web/dist
+web/test-results
+.playwright-mcp
+docs/screenshots

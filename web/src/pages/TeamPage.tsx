@@ -264,6 +264,9 @@ function HistoryChart({ history, tiers }: { history: { label: string; odds: Tier
 }
 
 function PositionChart({ positions, tiers }: { positions: number[]; tiers: Tier[] }) {
+  if (positions.length === 0) {
+    return <p className="mt-4 text-[14px] text-ink-soft">Finishing positions appear after the next simulation run.</p>;
+  }
   const max = Math.max(...positions, 0.0001);
   const W = 560;
   const H = 200;

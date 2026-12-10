@@ -39,7 +39,7 @@ export function MatchPage() {
   const pitchGoals: PitchGoal[] = goals.map((q) => ({
     id: q.id,
     team: q.team,
-    label: q.label,
+    label: q.minute_known === false ? "" : `~${q.label}`,
     scorer: q.scorer,
     ownGoal: q.own_goal,
     penalty: q.penalty,
@@ -54,13 +54,7 @@ export function MatchPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 md:px-6 md:pt-10">
-      <p className="text-[14px] text-ink-soft">
-        <Link className="link" to={league.base || "/"}>
-          {d.league.name}
-        </Link>
-        , {league.key === "ucl" ? "matchday" : "round"} {f.matchday}. {kickoff(f.utc)}.
-      </p>
-      <h1 className="display mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[34px] md:text-[48px]">
+      <h1 className="display flex flex-wrap items-center gap-x-3 gap-y-1 text-[34px] md:text-[48px]">
         <span className="inline-flex items-center gap-2.5">
           {h && <Shirt color={h.color} size={wide ? 44 : 34} />}
           {h?.name}
@@ -73,6 +67,12 @@ export function MatchPage() {
           {a?.name}
         </span>
       </h1>
+      <p className="mt-2 text-[15px] text-ink-soft">
+        <Link className="link" to={league.base || "/"}>
+          {d.league.name}
+        </Link>
+        , {league.key === "ucl" ? "matchday" : "round"} {f.matchday}. {kickoff(f.utc)}.
+      </p>
       {live && (
         <p className="mt-2 inline-flex items-center gap-2 font-semibold text-live">
           <span className="live-dot inline-block h-2 w-2 rounded-full bg-live" aria-hidden /> Live, {f.clock}
@@ -81,18 +81,27 @@ export function MatchPage() {
 
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div>
-          <Pitch home={h} away={a} score={score} status={pitchStatus} goals={pitchGoals} upright={!wide} unlabeled={unlabeled} />
+          <Pitch
+            home={h}
+            away={a}
+            score={score}
+            status={pitchStatus}
+            goals={pitchGoals}
+            upright={!wide}
+            unlabeled={unlabeled}
+            chances={f.status === "SCHEDULED" ? f.probs : null}
+          />
           <p className="note mt-2">
             {goals.length > 0
               ? "Each ball is a goal, in the net it went into. Live minutes are estimated from the score feed, and the feed does not name scorers."
               : score && score[0] + score[1] > 0
                 ? "Each ball is a goal, in the net it went into. This match was not followed live, so goal minutes and scorers are not known."
-                : "Goals will appear in the nets as they go in."}
+                : "Before kickoff: each club's chance of winning, from its rating and home advantage. Goals will appear in the nets as they go in."}
           </p>
         </div>
         <aside className="space-y-6">
           {f.probs && f.status !== "FINISHED" && (
-            <section aria-labelledby="chance-h" className="card p-4">
+            <section aria-labelledby="chance-h" className={`card p-4 ${f.status === "SCHEDULED" ? "hidden lg:block" : ""}`}>
               <h2 id="chance-h" className="display text-[22px]">
                 {live ? "Chances from here" : "Chances before kickoff"}
               </h2>

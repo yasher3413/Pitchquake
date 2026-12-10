@@ -81,7 +81,7 @@ export function LeagueTable({
             </span>
             {showBar && (
               <span role="columnheader" className={head}>
-                <span className="sr-only">Chances, as a bar</span>
+                Chances
               </span>
             )}
             {shown.map((c) => (
@@ -120,8 +120,8 @@ export function LeagueTable({
                       key={`${deltaKey ?? ""}-${r.team}`}
                       className={`rise inline-flex shrink-0 items-center gap-0.5 text-[12px] font-semibold ${d.good ? "good" : "bad"}`}
                     >
-                      <Tri up={d.change > 0} size={7} />
-                      {pp(d.change, Math.abs(d.change) < 0.0095 ? 1 : 0)}
+                      <Tri up={d.good} size={7} />
+                      {pp(d.good ? Math.abs(d.change) : -Math.abs(d.change), Math.abs(d.change) < 0.0095 ? 1 : 0)}
                     </span>
                   )}
                 </span>
@@ -155,8 +155,8 @@ export function LeagueTable({
                           key={`${deltaKey ?? ""}-${r.team}`}
                           className={`rise absolute right-full top-1/2 mr-1 inline-flex -translate-y-1/2 items-center gap-0.5 whitespace-nowrap text-[12px] font-semibold ${d.good ? "good" : "bad"}`}
                         >
-                          <Tri up={d.change > 0} size={7} />
-                          {pp(d.change, Math.abs(d.change) < 0.0095 ? 1 : 0)}
+                          <Tri up={d.good} size={7} />
+                          {pp(d.good ? Math.abs(d.change) : -Math.abs(d.change), Math.abs(d.change) < 0.0095 ? 1 : 0)}
                         </span>
                       )}
                       <span className={settled && !isMine ? "text-ink-soft" : ""}>{pct(v)}</span>

@@ -1,5 +1,4 @@
 import type { Team } from "../api/types";
-import { matchColors } from "../lib/colors";
 import { clockLabel, pct } from "../lib/format";
 
 /**
@@ -22,11 +21,12 @@ export function WinChart({
   halfTime: number;
 }) {
   if (points.length < 2) return null;
-  const [hc, ac] = matchColors(home?.color, away?.color);
+  // Neutral bands (a red kit is not bad news), each named at its right end.
+  const [hc, ac] = ["var(--ink)", "var(--ink-soft)"];
   const Wd = 460;
   const H = 190;
   const padL = 38;
-  const padR = 12;
+  const padR = 96;
   const padT = 10;
   const padB = 26;
   const x = (t: number) => padL + (t / duration) * (Wd - padL - padR);
@@ -47,9 +47,22 @@ export function WinChart({
   return (
     <figure>
       <svg viewBox={`0 0 ${Wd} ${H}`} className="block w-full" role="img" aria-label={summary}>
-        <path d={band(() => 0, (p) => p[2])} fill={ac} opacity={0.85} />
-        <path d={band((p) => p[2], (p) => p[2] + p[1])} fill="var(--line-strong)" opacity={0.9} />
-        <path d={band((p) => p[2] + p[1], () => 1)} fill={hc} opacity={0.85} />
+        <path d={band(() => 0, (p) => p[2])} fill={ac} opacity={0.55} />
+        <path d={band((p) => p[2], (p) => p[2] + p[1])} fill="var(--line-strong)" opacity={0.7} />
+        <path d={band((p) => p[2] + p[1], () => 1)} fill={hc} opacity={0.8} />
+        {/* Name each band at the right edge, at the middle of its final share
+            (nudged apart when a band is thin). */}
+        {(() => {
+          const mids = [1 - last[0] / 2, last[2] + last[1] / 2, last[2] / 2];
+          const ys = mids.map((m) => y(m));
+          for (let i = 1; i < 3; i++) if (ys[i] - ys[i - 1] < 15) ys[i] = ys[i - 1] + 15;
+          const names = [`${home?.name ?? "Home"} win`, "Draw", `${away?.name ?? "Away"} win`];
+          return names.map((n, i) => (
+            <text key={n} x={Wd - padR + 6} y={Math.min(ys[i], H - padB) + 4} fontSize="12" fill="var(--ink)">
+              {n.length > 14 ? `${n.slice(0, 13)}.` : n}
+            </text>
+          ));
+        })()}
         {[0, 0.5, 1].map((v) => (
           <g key={v}>
             <line x1={padL} x2={Wd - padR} y1={y(v)} y2={y(v)} stroke="var(--bg)" strokeOpacity={0.5} strokeDasharray={v === 0.5 ? "3 4" : undefined} />

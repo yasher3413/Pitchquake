@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import type { Fixture, Team } from "../api/types";
-import { matchColors } from "../lib/colors";
 import { kickoff, pct, timeOf } from "../lib/format";
 import { Chip } from "./TeamChip";
 
@@ -18,7 +17,9 @@ export function ChanceBar({
   labels?: boolean;
   className?: string;
 }) {
-  const [hc, ac] = matchColors(home?.color, away?.color);
+  // Neutral inks, so a red kit never reads as bad news: home darkest, draw
+  // lightest, away in between. The labels underneath name each part.
+  const [hc, ac] = ["var(--ink)", "var(--ink-soft)"];
   const text = `${home?.name ?? "Home"} win ${pct(probs[0])}, draw ${pct(probs[1])}, ${away?.name ?? "away"} win ${pct(probs[2])}`;
   return (
     <div className={className}>
@@ -131,7 +132,7 @@ export function MatchRow({
         </>
       )}
       {f.probs && f.status !== "FINISHED" && (
-        <ChanceBar probs={f.probs} home={h} away={a} labels={!compact} className="mt-1.5" />
+        <ChanceBar probs={f.probs} home={h} away={a} className="mt-1.5" />
       )}
     </Link>
   );

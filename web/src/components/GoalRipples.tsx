@@ -1,9 +1,8 @@
 import { Link } from "react-router";
 import type { Quake, Team, Tier } from "../api/types";
-import { direction, keyChange, magnitude, pct, pp } from "../lib/format";
-import { colTitle } from "../lib/league";
+import { direction, goalWhen, keyChange, magnitude } from "../lib/format";
 import { Chip } from "./TeamChip";
-import { Tri } from "./Tri";
+import { Change, outcomeNow } from "./Change";
 
 /** Each goal of a match and the clubs it moved: bars right for good news,
  * left for bad news, longer for bigger moves. */
@@ -38,7 +37,7 @@ export function GoalRipples({
         return (
           <li key={q.id} className="py-4">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="score text-[22px]">{q.label}</span>
+              <span className="score text-[22px]">{goalWhen(q)}</span>
               <span className="font-semibold">
                 {q.scorer ?? "Goal"}
                 {q.own_goal ? " (own goal)" : q.penalty ? " (penalty)" : ""}
@@ -79,12 +78,9 @@ export function GoalRipples({
                           }}
                         />
                       </span>
-                      <span className={`inline-flex items-center justify-end gap-1 whitespace-nowrap font-semibold ${right ? "good" : "bad"}`}>
-                        <Tri up={k.change > 0} size={8} />
-                        {pp(k.change)}
-                        <span className="font-normal text-ink-soft">
-                          {tier ? `${colTitle(tier, tiers).toLowerCase()} now ${pct(d.after[k.key])}` : ""}
-                        </span>
+                      <span className="inline-flex items-center justify-end gap-1.5 whitespace-nowrap text-right">
+                        <Change change={k.change} good={k.good} size={8} />
+                        <span className="text-ink-soft">{outcomeNow(tier, tiers, d.after[k.key])}</span>
                       </span>
                     </li>
                   );

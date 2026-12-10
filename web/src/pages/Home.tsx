@@ -59,9 +59,9 @@ export function Home() {
           {d.league.name} {d.league.season}
         </h1>
         <p className="mt-1.5 text-[16px] text-ink-soft">
-          {standing(d)} The top 8 go straight to the round of 16, 9th to 24th go into a knockout play-off, and 25th to
-          36th are out. After every goal, Pitchquake plays out the rest of the league phase {d.sims.toLocaleString("en-GB")}{" "}
-          times to work out each club's chances.
+          {standing(d)}
+          {!mine &&
+            ` The top 8 go straight to the round of 16, 9th to 24th go into a knockout play-off, and 25th to 36th are out. After every goal, Pitchquake plays out the rest of the league phase ${d.sims.toLocaleString("en-GB")} times to work out each club's chances.`}
         </p>
       </header>
 
@@ -104,6 +104,12 @@ export function Home() {
               How to read this table
             </summary>
             <div className="mt-2 space-y-1.5 text-ink-soft">
+              <p>
+                All 36 clubs play 8 matches in one table. The top 8 go straight to the round of 16, 9th to 24th go into a
+                knockout play-off, and 25th to 36th are out. After every goal, Pitchquake plays out the rest of the league
+                phase {d.sims.toLocaleString("en-GB")} times; a club's chance of an outcome is the share of those
+                simulations where it happens.
+              </p>
               <p>
                 Each row is a club in today's order. The percentages are its chances of where it ends up after all 8
                 matchdays: in the top 8, in 9th to 24th, or out.

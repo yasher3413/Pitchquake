@@ -82,13 +82,11 @@ function ReplayView({ id }: { id: string }) {
   const header = (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="min-w-0 max-w-3xl">
-        <p className="inline-flex items-center gap-2 text-[14px] text-ink-soft">
+        <h1 className="display text-[32px] md:text-[44px]">The {b.season} final matchday, goal by goal</h1>
+        <p className="mt-2 inline-flex items-center gap-2 text-[14px] text-ink-soft">
           <span className="rounded-full border border-gold px-2 py-px text-[12px] font-semibold text-gold">Replay</span>
           Played {shortDate(b.kickoff_utc)}. Not live.
         </p>
-        <h1 className="display mt-1.5 text-[32px] md:text-[44px]">
-          The {b.season} final matchday, goal by goal
-        </h1>
         <p className="mt-2 text-[16px] text-ink-soft">
           {b.matches.length} matches kicked off at once with 36 clubs' places on the line. Press Play to watch the night
           at speed, or jump from goal to goal. The biggest quake was {biggest.scorer}'s {biggest.label} for{" "}

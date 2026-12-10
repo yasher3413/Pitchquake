@@ -94,3 +94,11 @@ export function survive(odds: Record<string, number> | null | undefined, tierKey
   if (!odds) return 0;
   return tierKeys.slice(0, -1).reduce((s, k) => s + (odds[k] ?? 0), 0);
 }
+
+/** When a goal went in, as honestly as the data allows: the real minute for a
+ * replay, "about 63'" for a live estimate, the matchday when no minute is known. */
+export function goalWhen(q: { label: string; scorer: string | null; minute_known?: boolean; matchday?: number }): string {
+  if (q.scorer) return q.label;
+  if (q.minute_known === false) return q.matchday ? `Matchday ${q.matchday}` : "";
+  return `about ${q.label}`;
+}

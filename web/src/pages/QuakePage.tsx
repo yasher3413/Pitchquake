@@ -1,10 +1,10 @@
 import { Link, useParams } from "react-router";
-import { Tri } from "../components/Tri";
+import { Change } from "../components/Change";
 import { useQuake } from "../api/client";
 import { ErrorState, Loading } from "../components/PageState";
 import { ShareBar } from "../components/ShareBar";
 import { Chip } from "../components/TeamChip";
-import { direction, keyChange, magnitude, pct, pp } from "../lib/format";
+import { direction, keyChange, magnitude, pct } from "../lib/format";
 import { colTitle } from "../lib/league";
 import { teamMap } from "../lib/teams";
 import { usePageTitle } from "../lib/usePageTitle";
@@ -28,7 +28,9 @@ export function QuakePage() {
   const side = ctx.fixture && k.team === ctx.fixture.home ? 0 : 2;
   const top = movers[0];
   const shareText = `${k.scorer ?? "Goal"} ${k.label} for ${scorer?.name}: a magnitude ${magnitude(k.magnitude)} quake. ${
-    top ? `${teams.get(top.d.team)?.name} ${pp(top.c.change)} points.` : ""
+    top
+      ? `${teams.get(top.d.team)?.name}: ${top.c.good ? "up" : "down"} ${Math.abs(top.c.change * 100).toFixed(1)} percentage points.`
+      : ""
   }`;
   const matchHref =
     ctx.mode === "replay" && ctx.replay
@@ -37,15 +39,7 @@ export function QuakePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 md:px-6 md:pt-9">
-      <p className="text-[14px] text-ink-soft">
-        {ctx.title}.{" "}
-        {ctx.mode === "replay" && ctx.replay && (
-          <Link className="link" to={`/replay/${ctx.replay}?t=${Math.max(0, k.t - 0.6)}`}>
-            Watch it in the replay
-          </Link>
-        )}
-      </p>
-      <div className="mt-3 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div>
           <h1 className="display text-[38px] md:text-[54px]">
             {k.label} {k.scorer ?? "Goal"}
@@ -58,6 +52,14 @@ export function QuakePage() {
               </Link>
             </p>
           )}
+          <p className="mt-1 text-[14px] text-ink-soft">
+            {ctx.title}.{" "}
+            {ctx.mode === "replay" && ctx.replay && (
+              <Link className="link" to={`/replay/${ctx.replay}?t=${Math.max(0, k.t - 0.6)}`}>
+                Watch it in the replay
+              </Link>
+            )}
+          </p>
           <div className="mt-6 flex items-end gap-4">
             <span className="score text-[104px] md:text-[128px]">{magnitude(k.magnitude)}</span>
             <span className="pb-2 text-[15px] leading-snug text-ink-soft">
@@ -130,10 +132,8 @@ export function QuakePage() {
                           <span className="text-ink-soft">{pct(d.before[tier.key])} to</span> {pct(d.after[tier.key])}
                         </td>
                       ))}
-                      <td className={`px-2 text-right font-semibold ${c.good ? "good" : "bad"}`}>
-                        <span className="inline-flex items-center gap-1">
-                          <Tri up={c.change > 0} size={8} /> {pp(c.change)}
-                        </span>
+                      <td className="px-2 text-right">
+                        <Change change={c.change} good={c.good} size={8} />
                       </td>
                     </tr>
                   );

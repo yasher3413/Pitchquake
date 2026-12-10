@@ -1,8 +1,7 @@
 import { Link } from "react-router";
-import { Tri } from "./Tri";
+import { Change, outcomeNow } from "./Change";
 import type { Quake, Team, Tier } from "../api/types";
-import { direction, keyChange, magnitude, pct, pp } from "../lib/format";
-import { colTitle } from "../lib/league";
+import { direction, goalWhen, keyChange, magnitude } from "../lib/format";
 import { Chip } from "./TeamChip";
 
 /** One goal in a feed: who scored, its magnitude, and the clubs it moved most. */
@@ -13,6 +12,7 @@ export function QuakeLine({
   fixture,
   fresh = false,
   movers = 3,
+  focus,
 }: {
   q: Quake;
   teams: Map<number, Team>;
@@ -20,13 +20,16 @@ export function QuakeLine({
   fixture?: { home: number; away: number };
   fresh?: boolean;
   movers?: number;
+  /** A club to list first, e.g. the club whose page this is. */
+  focus?: number;
 }) {
   const keys = tiers.map((t) => t.key);
   const scorer = teams.get(q.team);
-  const moved = q.deltas
+  const all = q.deltas
     .map((d) => ({ d, k: keyChange(d.before, d.after, keys) }))
-    .filter((x) => direction(x.k.change) !== "flat")
-    .slice(0, movers);
+    .filter((x) => direction(x.k.change) !== "flat" || x.d.team === focus);
+  const mine = all.find((x) => x.d.team === focus);
+  const moved = mine ? [mine, ...all.filter((x) => x !== mine).slice(0, movers - 1)] : all.slice(0, movers);
   const home = fixture ? teams.get(fixture.home) : undefined;
   const away = fixture ? teams.get(fixture.away) : undefined;
   const big = q.magnitude >= 5;
@@ -60,7 +63,7 @@ export function QuakeLine({
           ) : (
             <>
               <span className="font-semibold">Goal for {scorer?.name ?? "a club"}</span>{" "}
-              <span className="text-ink-soft">about {q.label}</span>
+              <span className="text-ink-soft">{goalWhen(q)}</span>
             </>
           )}
         </div>
@@ -77,16 +80,12 @@ export function QuakeLine({
               <li key={d.team} className="flex items-center gap-1.5">
                 {team && <Chip color={team.color} size={9} />}
                 <span className="truncate">{team?.name}</span>
-                <span className={`inline-flex shrink-0 items-center gap-0.5 font-semibold ${k.good ? "good" : "bad"}`}>
-                  <Tri up={k.change > 0} size={7} /> {pp(k.change)}
-                </span>
-                <span className="shrink-0 text-ink-soft">
-                  {colTitle(t, tiers).toLowerCase()} now {pct(d.after[k.key])}
-                </span>
+                <Change change={k.change} good={k.good} />
+                <span className="shrink-0 text-ink-soft">{outcomeNow(t, tiers, d.after[k.key])}</span>
               </li>
             );
           })}
-          {moved.length === 0 && <li className="text-ink-soft">No club's chances moved by 0.1 points.</li>}
+          {moved.length === 0 && <li className="text-ink-soft">No club's chances moved by more than 0.1 points.</li>}
         </ul>
       </div>
     </Link>

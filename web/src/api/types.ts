@@ -103,6 +103,8 @@ export interface Quake {
   deltas: Delta[];
   created_at?: string;
   matchday?: number;
+  /** Live goals: false when the result arrived after full time, so the minute is not known. */
+  minute_known?: boolean;
 }
 
 export interface TeamDetail {

@@ -38,6 +38,7 @@ export function Pitch({
   goals,
   upright = false,
   unlabeled = [0, 0],
+  chances,
 }: {
   home: Team | undefined;
   away: Team | undefined;
@@ -48,6 +49,8 @@ export function Pitch({
   upright?: boolean;
   /** Goals known only from the score (no minute or scorer), per side. */
   unlabeled?: [number, number];
+  /** Before kickoff: home win, draw, away win, painted in each half. */
+  chances?: [number, number, number] | null;
 }) {
   const { vw, vh, at } = useMap(upright);
   const homeId = home?.id;
@@ -73,44 +76,56 @@ export function Pitch({
   };
   const font = upright ? 34 : 30;
 
+  const colorOf = (id: number) => (id === home?.id ? home?.color : away?.color) ?? "#ffffff";
+
+  /** A ball: white with a dark centre panel, ringed in the scoring club's color. */
+  const ball = (x: number, y: number, ring: string, key: string) => (
+    <g key={key}>
+      <circle cx={x} cy={y} r={15} fill="#fff" stroke={ring} strokeWidth={5} />
+      <path
+        d={`M${x} ${y - 6}l5.7 4.1-2.2 6.7h-7l-2.2-6.7Z`}
+        fill="#1b1b1b"
+      />
+    </g>
+  );
+
   /** Balls in a net and their labels, stacked from the middle of the goal. */
-  const netGoals = (list: PitchGoal[], extra: number, right: boolean) => {
-    const all: (PitchGoal | null)[] = [...list, ...Array.from({ length: extra }, () => null)];
-    const gx = right ? L + 14 : -14;
-    const step = Math.min(17, 73 / Math.max(all.length, 1));
-    const rowH = font * 1.32;
+  const netGoals = (list: PitchGoal[], extra: number, right: boolean, scorer: Team | undefined) => {
+    const n = list.length + extra;
+    const gx = right ? L + 12 : -12;
+    const step = Math.min(30, 66 / Math.max(n - 1, 1));
+    const rowH = font * 1.55;
     const top = W / 2 - ((list.length - 1) * rowH) / 2;
+    const ring = scorer?.color ?? "#fff";
+    const width = (g: PitchGoal) => (`${g.label} ${g.scorer ?? "Goal"}${g.ownGoal ? " (og)" : g.penalty ? " (pen)" : ""}`.length * font * 0.53) + font * 1.4;
     return (
       <g>
-        {all.map((g, i) => {
-          const gy = W / 2 + (i - (all.length - 1) / 2) * step;
+        {Array.from({ length: n }, (_, i) => {
+          const gy = W / 2 + (i - (n - 1) / 2) * step;
           const [bx, by] = at(gx, gy);
-          return <circle key={g?.id ?? `n${i}`} cx={bx} cy={by} r={9} fill="#fff" stroke="#1b1b1b" strokeWidth={2} />;
+          return ball(bx, by, ring, `b${i}`);
         })}
         {list.map((g, i) => {
-          // Wide: a column beside the net, first goal on top. Upright: a
-          // column down the middle, read top to bottom in match order.
-          const n = list.length;
+          // Wide: a column just outside the six-yard box, first goal on top.
+          // Upright: a column down the middle, read top to bottom in match order.
           const [tx, ty] = upright
-            ? at(right ? L - 85 - i * rowH : 85 + (n - 1 - i) * rowH, W / 2)
-            : at(right ? L - 70 : 70, top + i * rowH);
+            ? at(right ? L - 92 - i * rowH : 92 + (list.length - 1 - i) * rowH, W / 2)
+            : at(right ? L - 66 : 66, top + i * rowH);
+          const w = width(g);
+          const x0 = upright ? tx - w / 2 : right ? tx - w : tx;
           return (
-            <text
-              key={g.id}
-              x={tx}
-              y={ty}
-              textAnchor={upright ? "middle" : right ? "end" : "start"}
-              dominantBaseline="middle"
-              fontSize={font}
-              fill="#fff"
-              style={{ paintOrder: "stroke", stroke: "rgb(0 0 0 / 0.35)", strokeWidth: 5 }}
-            >
-              <tspan fontWeight={800}>{g.label}</tspan>{" "}
-              <tspan fontWeight={500}>
-                {g.scorer ?? "Goal"}
-                {g.ownGoal ? " (og)" : g.penalty ? " (pen)" : ""}
-              </tspan>
-            </text>
+            <g key={g.id}>
+              <rect x={x0} y={ty - font * 0.72} width={w} height={font * 1.44} rx={8} fill="rgb(10 20 14 / 0.62)" />
+              <rect x={x0 + font * 0.4} y={ty - font * 0.3} width={font * 0.6} height={font * 0.6} rx={3} fill={colorOf(g.team)} stroke="#fff" strokeWidth={1.5} />
+              <text x={x0 + font * 1.2} y={ty} dominantBaseline="central" fontSize={font} fill="#fff">
+                <tspan fontWeight={800}>{g.label}</tspan>
+                {g.label ? " " : ""}
+                <tspan fontWeight={500}>
+                  {g.scorer ?? "Goal"}
+                  {g.ownGoal ? " (og)" : g.penalty ? " (pen)" : ""}
+                </tspan>
+              </text>
+            </g>
           );
         })}
       </g>
@@ -123,7 +138,13 @@ export function Pitch({
 
   return (
     <figure className="w-full">
-      <svg viewBox={`0 0 ${vw} ${vh}`} className="block h-auto w-full" role="img" aria-label={title}>
+      <svg
+        viewBox={`0 0 ${vw} ${vh}`}
+        className="block h-auto w-full"
+        style={upright && goals.length === 0 ? { maxHeight: "58vh" } : undefined}
+        role="img"
+        aria-label={chances && !score ? `${title} Chances: ${home?.name} win ${Math.round(chances[0] * 100)}%, draw ${Math.round(chances[1] * 100)}%, ${away?.name} win ${Math.round(chances[2] * 100)}%.` : title}
+      >
         <defs>
           <pattern id="pq-net" width="8" height="8" patternUnits="userSpaceOnUse">
             <path d="M0 0L8 8M8 0L0 8" stroke="rgb(255 255 255 / 0.45)" strokeWidth="1" />
@@ -164,14 +185,31 @@ export function Pitch({
           <polyline key={`${x}-${y}`} points={arc(x, y, 10, a0, a1)} {...line} />
         ))}
 
-        {/* Each team's name, painted in the half it defends. */}
+        {/* Each team's name (and before kickoff its chance of winning), painted in the half it defends. */}
         {[
-          [home, upright ? L / 2 - 215 : L / 4],
-          [away, upright ? L / 2 + 215 : (3 * L) / 4],
-        ].map(([t, x]) => {
+          [home, upright ? L / 2 - 215 : L / 4, chances?.[0]],
+          [away, upright ? L / 2 + 215 : (3 * L) / 4, chances?.[2]],
+        ].map(([t, x, p]) => {
           const tm = t as Team | undefined;
+          if (!tm) return null;
           const [nx, ny] = nameAt(x as number);
-          return tm ? (
+          if (p != null && chances) {
+            // Upright, keep clear of the kickoff time and draw chance under the circle.
+            // The home block sits below the kickoff lines; the away block above the circle.
+            const along = upright ? ((x as number) < L / 2 ? L / 2 - 268 : L / 2 + 200) : (x as number);
+            const [px, py] = at(along, W / 2);
+            return (
+              <g key={tm.id}>
+                <text x={px} y={py - 10} textAnchor="middle" fontSize={upright ? 90 : 100} fontWeight={800} fill="#fff" style={{ fontStretch: "70%" }}>
+                  {Math.round((p as number) * 100)}%
+                </text>
+                <text x={px} y={py + (upright ? 32 : 40)} textAnchor="middle" fontSize={30} fontWeight={600} fill="rgb(255 255 255 / 0.92)">
+                  {tm.name} win
+                </text>
+              </g>
+            );
+          }
+          return (
             <text
               key={tm.id}
               x={nx}
@@ -185,11 +223,11 @@ export function Pitch({
             >
               {tm.name}
             </text>
-          ) : null;
+          );
         })}
 
-        {netGoals(intoRight, unlabeled[0], true)}
-        {netGoals(intoLeft, unlabeled[1], false)}
+        {netGoals(intoRight, unlabeled[0], true, home)}
+        {netGoals(intoLeft, unlabeled[1], false, away)}
 
         {/* The score in the centre circle. */}
         <text
@@ -215,6 +253,11 @@ export function Pitch({
         >
           {status}
         </text>
+        {chances && !score && (
+          <text x={cx} y={cy + 91.5 + 80} textAnchor="middle" fontSize={upright ? 30 : 26} fontWeight={600} fill="rgb(255 255 255 / 0.92)">
+            Draw {Math.round(chances[1] * 100)}%
+          </text>
+        )}
       </svg>
     </figure>
   );

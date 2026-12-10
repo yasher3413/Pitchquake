@@ -30,10 +30,10 @@ export function Matchday() {
       <ChaosLayout
         header={
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 font-semibold text-live">
+            <h1 className="display text-[32px] md:text-[44px]">Matchday {d.matchday}</h1>
+            <p className="mt-1 inline-flex items-center gap-2 font-semibold text-live">
               <span className="live-dot inline-block h-2 w-2 rounded-full bg-live" aria-hidden /> Live now
             </p>
-            <h1 className="display mt-1 text-[32px] md:text-[44px]">Matchday {d.matchday}</h1>
             <p className="mt-1.5 text-[16px] text-ink-soft">
               Every score, the table as it stands, and each goal with the clubs it moved. After every goal the rest of
               the league phase is played out {d.sims.toLocaleString("en-GB")} times. Scores update every 30 seconds.

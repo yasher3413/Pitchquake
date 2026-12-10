@@ -99,6 +99,7 @@ async def test_apply_turns_a_new_goal_into_a_quake(tmp_settings):
     q = svc.quakes[0]
     assert q["fixture"] == target.id and q["team"] == target.home
     assert q["score"] == [1, 0]
+    assert q["minute_known"], "seen live, so its minute is known"
     assert len(q["deltas"]) == 36
     # Persisted for restarts.
     assert (svc._dir / "quakes.json").exists()
@@ -146,6 +147,7 @@ async def test_a_lagging_feed_copy_never_undoes_a_result(tmp_settings):
     await svc.apply(poll("SCHEDULED", 0, 0, "2026-01-28T01:00:00Z"), now)
     await svc.apply(poll("FINISHED", 2, 1, "2026-01-28T22:00:00Z"), now)
     assert len(svc.quakes) == 3
+    assert not any(q["minute_known"] for q in svc.quakes), "a result after full time has no minutes"
     # A lagging node: the match is back to unplayed, with an older stamp.
     await svc.apply(poll("SCHEDULED", 0, 0, "2026-01-28T01:00:00Z"), now)
     f = svc.state.fixture(target.id)

@@ -201,6 +201,10 @@ class LiveService:
                     setattr(self, attr, json.loads(p.read_text()))
                 except ValueError:
                     log.warning("ignoring unreadable %s", p)
+        for q in self.quakes:
+            # Quakes recorded before this field existed all came from results
+            # that arrived after full time, so their minutes are unknown.
+            q.setdefault("minute_known", False)
         p = self._dir / "fixtures.json"
         if p.exists():
             try:
@@ -342,6 +346,9 @@ class LiveService:
         cur = prev.copy()
         new_by_id = {f.id: f for f in new.fixtures}
         # Bring every match to its current status and clock, keeping old scores.
+        # A goal's minute is only known (roughly) when the match was seen live;
+        # a result that arrives after full time gives no minute at all.
+        seen_live = {f.id for f in new.fixtures if f.status == "LIVE"}
         for f in cur.fixtures:
             nf = new_by_id.get(f.id)
             if nf and nf.status != "SCHEDULED" and f.status != "FINISHED":
@@ -360,6 +367,7 @@ class LiveService:
                 matchday=cur.fixture(g.fixture).matchday,
                 mode="live",
                 label=t_to_label(t),
+                minute_known=g.fixture in seen_live,
                 id=f"{g.fixture}-{int(time.time())}-{q.score[0]}-{q.score[1]}",
             )
             self.quakes.append(rec)

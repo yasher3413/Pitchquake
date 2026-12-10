@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useTeam } from "../api/client";
-import type { Fixture, Outcome, Team, Tier, TierOdds } from "../api/types";
+import type { Fixture, Outcome, Quake, Team, Tier, TierOdds } from "../api/types";
 import { ClubOutlook } from "../components/ClubPanel";
 import { TierKey, tierColor } from "../components/OddsBar";
 import { ErrorState, Loading } from "../components/PageState";
@@ -43,7 +43,7 @@ export function TeamPage() {
           <h1 className="display text-[38px] md:text-[54px]">{d.team.name}</h1>
           <p className="text-[16px] text-ink-soft">
             {ordinal(d.row.rank)} with {d.row.points} points from {d.row.played} matches ({d.row.won} won,{" "}
-            {d.row.drawn} drawn, {d.row.lost} lost). Rating {d.team.elo}.
+            {d.row.drawn} drawn, {d.row.lost} lost).
           </p>
         </div>
         <button
@@ -104,10 +104,11 @@ export function TeamPage() {
           <h2 id="tq-h" className="display text-[26px]">
             Goals that moved {d.team.name}
           </h2>
+          <p className="note mt-1">The goals this season that changed {d.team.name}'s chances the most, biggest first.</p>
           <ol className="mt-1 divide-y divide-line">
-            {[...d.quakes].reverse().map((q2) => (
+            {byImpact(d.quakes, d.team.id).map((q2) => (
               <li key={q2.id}>
-                <QuakeLine q={q2} teams={teams} tiers={d.tiers} fixture={fixtures.get(q2.fixture)} />
+                <QuakeLine q={q2} teams={teams} tiers={d.tiers} fixture={fixtures.get(q2.fixture)} focus={d.team.id} />
               </li>
             ))}
           </ol>
@@ -115,6 +116,16 @@ export function TeamPage() {
       )}
     </div>
   );
+}
+
+/** Goals ordered by how far they moved one club's chances. */
+function byImpact(quakes: Quake[], team: number): Quake[] {
+  const size = (q: Quake) => {
+    const d = q.deltas.find((x) => x.team === team);
+    if (!d) return 0;
+    return Object.keys(d.after).reduce((s, k) => s + Math.abs((d.after[k] ?? 0) - (d.before[k] ?? 0)), 0);
+  };
+  return [...quakes].sort((a, b) => size(b) - size(a));
 }
 
 function FixtureLine({

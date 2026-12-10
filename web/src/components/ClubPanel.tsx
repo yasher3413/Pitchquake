@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { useTeam } from "../api/client";
 import type { Fixture, Outcome, Team, TeamDetail, Tier, TierOdds } from "../api/types";
-import { kickoff, pct, pp } from "../lib/format";
+import { kickoff, pct } from "../lib/format";
 import { colProb, colTitle, focusCol, ordinal, useLeague } from "../lib/league";
 import { tierColor, tierInk } from "./OddsBar";
 import { Chip, Shirt } from "./TeamChip";
@@ -92,7 +92,7 @@ export function BigOddsBar({ odds, tiers }: { odds: TierOdds; tiers: Tier[] }) {
             {v >= 0.12 && (
               <>
                 <span className="score text-[26px] md:text-[32px]">{pct(v)}</span>
-                <span className="truncate text-[12px] font-semibold leading-tight">{v >= 0.3 ? t.label : t.short}</span>
+                <span className="truncate text-[12px] font-semibold leading-tight">{v >= 0.45 ? t.label : t.short}</span>
               </>
             )}
           </div>
@@ -177,7 +177,8 @@ export function ClubOutlook({ d }: { d: TeamDetail }) {
           {rootFor.length > 0 ? (
             <>
               <p className="note mt-0.5">
-                The other matches this round that move {me.name}'s {colTitle(focus, d.tiers).toLowerCase()} chance the most.
+                The other results that matter most for {me.name}'s {colTitle(focus, d.tiers).toLowerCase()} chance: what
+                it would be if each goes their way, and at worst.
               </p>
               <ol className="mt-2 divide-y divide-line">
                 {rootFor.slice(0, 5).map((r) => (
@@ -187,9 +188,9 @@ export function ClubOutlook({ d }: { d: TeamDetail }) {
                         <span className="font-semibold">{r.text}</span>
                         <span className="block text-[13px] text-ink-soft">{kickoff(r.f.utc)}</span>
                       </span>
-                      <span className="shrink-0 text-right text-[14px] font-semibold good">
-                        {pp(r.swing)} pts
-                        <span className="block text-[12px] font-normal text-ink-soft">vs worst result</span>
+                      <span className="shrink-0 text-right text-[14px]">
+                        <span className="font-semibold good">{pct(r.best)}</span>
+                        <span className="block text-[12px] text-ink-soft">{pct(r.worst)} at worst</span>
                       </span>
                     </Link>
                   </li>
@@ -261,7 +262,7 @@ function NextMatch({
 /** Other matches this round, ranked by how much their result moves this
  * club's most uncertain chance, phrased as the result to hope for. */
 function whoToRootFor(fixtures: Fixture[], teams: Map<number, Team>, tiers: Tier[], focus: Tier) {
-  const out: { f: Fixture; text: string; swing: number }[] = [];
+  const out: { f: Fixture; text: string; swing: number; best: number; worst: number }[] = [];
   for (const f of fixtures) {
     if (!f.given) continue;
     const vals = OUT.map((o) => ({ o, v: colProb(f.given?.[o] as TierOdds | undefined, tiers, focus) ?? 0 }));
@@ -273,7 +274,7 @@ function whoToRootFor(fixtures: Fixture[], teams: Map<number, Team>, tiers: Tier
     const a = teams.get(f.away)?.name ?? "away";
     const text =
       best.o === "draw" ? `A draw between ${h} and ${a}` : best.o === "home" ? `${h} to beat ${a}` : `${a} to win at ${h}`;
-    out.push({ f, text, swing });
+    out.push({ f, text, swing, best: best.v, worst: worst.v });
   }
   return out.sort((x, y) => y.swing - x.swing);
 }

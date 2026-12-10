@@ -7,27 +7,32 @@ the league phase and shows how every team's odds moved: straight to the round of
 play-off (9th to 24th), or out (25th to 36th). It is built for the final matchday, when all 18 matches kick off at
 once and every goal reshuffles the table.
 
-| Matchday Chaos (replay of 28 January 2026) | Phone |
-|---|---|
-| ![Matchday Chaos: 18 live scores, the live table, and the quake feed](docs/screenshots/desktop-replay-late.png) | ![The replay on a phone, with the timeline docked at the bottom](docs/screenshots/phone-replay-late.png) |
-
-| The table | A team | A quake, ready to share |
+| Your club first (light theme) | Dark theme | A match, on the pitch |
 |---|---|---|
-| ![Projected table with odds bars](docs/screenshots/desktop-home.png) | ![Team page: odds bar, odds by matchday, finishing positions](docs/screenshots/desktop-team.png) | ![Quake page with share card](docs/screenshots/desktop-quake.png) |
+| ![Home page following Arsenal: chances in a sentence, next match, who to root for](docs/screenshots/desktop-home.png) | ![The same page in the dark theme](docs/screenshots/desktop-home-dark.png) | ![A replayed match: each goal in the net it went into, win chances, and every goal's ripple](docs/screenshots/desktop-replay-match.png) |
+
+| Matchday Chaos (replay of 28 January 2026) | A club | A quake, ready to share |
+|---|---|---|
+| ![18 scores, the table right now, and goals newest first](docs/screenshots/desktop-replay-late.png) | ![Team page: outlook, chances by matchday, finishing positions, every match](docs/screenshots/desktop-team.png) | ![Quake page with share card](docs/screenshots/desktop-quake.png) |
 
 ## What is in it
 
-- **The table** with every team's odds of each outcome, the matchday's fixtures, and what each result would do to the
-  teams with the most riding on it.
-- **Matchday Chaos**: all scores, the table as it stands, and a running feed of quakes (each goal, who scored, and the
-  biggest swings across all 36 teams). Live when matches are on.
-- **Replay**: the real final matchdays of 2025-26 (28 January 2026, 61 goals) and 2024-25 (29 January 2025, 64
+- **Your club first.** The first visit asks which club you follow (or skip it). The home page then leads with its
+  chances in a sentence, its next match with what a win, draw, or loss would do, and who to root for in the other
+  matches. Your club is highlighted everywhere.
+- **The table** with every club's chances of each outcome, and this matchday's matches.
+- **Match pages** for every match, live, upcoming, finished, or replayed: a pitch with each goal in the net it went
+  into (minute and scorer), the win, draw, and loss chances, what the match decides for every club with something
+  riding on it, and every goal's ripple.
+- **Matchday Chaos**: all scores, the table right now, and each goal with the clubs it moved. Live when matches are on.
+- **Replays**: the real final matchdays of 2025-26 (28 January 2026, 61 goals) and 2024-25 (29 January 2025, 64
   goals) on a timeline with a speed control, a seismograph scrubber, and next and previous goal. Works with no live
   matches and no API key.
-- **Team pages**: odds after each matchday, the chance of every finishing position, and each remaining match with the
-  team's odds after a win, draw, or loss.
+- **Team pages**: the club's outlook, its chances after each matchday, the chance of every finishing position, and every
+  match.
 - **Quake cards**: a shareable image for every goal in three sizes (1200x630 for X and link previews, 1080x1350 for an
   Instagram post, 1080x1920 for a story), a share button, and `/q/<id>` links with Open Graph tags.
+- **Light and dark themes** that follow the device, with a switch to override it. European dates and 24-hour times.
 
 ## How it works
 

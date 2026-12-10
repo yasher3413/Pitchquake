@@ -145,17 +145,46 @@ test("quake page and share card", async ({ page, request }, info) => {
   expect(errors).toEqual([]);
 });
 
-test("dark theme follows the device and the toggle", async ({ page }, info) => {
+test("dark theme follows the device and the toggle", async ({ page }) => {
   await follow(page, "ARS");
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Who to root for" })).toBeVisible();
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(await bg()).toBe("rgb(15, 21, 18)");
-  await page.screenshot({ path: `${SHOTS}/${info.project.name}-home-dark.png` });
   await page.getByRole("radio", { name: "Light" }).check({ force: true });
   expect(await bg()).toBe("rgb(245, 239, 227)");
   await page.reload();
   expect(await bg()).toBe("rgb(245, 239, 227)");
+});
+
+/** Every main page in the dark theme, each captured once it has fully loaded. */
+const DARK: [string, string, string, string | null][] = [
+  ["home-dark", "/", "Who to root for", "ARS"],
+  ["pick-dark", "/", "Which club do you follow?", null],
+  ["team-dark", "/team/ARS", "Where they could finish", "ARS"],
+  ["match-dark", "/match/575292", "What this match decides", "ARS"],
+  ["replay-match-dark", "/replay/ucl-2025-26-md8/match/551913", "Every goal's ripple", "ARS"],
+  ["replay-dark", "/replay/ucl-2025-26-md8?t=60", "The table right now", "ARS"],
+];
+for (const [name, path, ready, club] of DARK) {
+  test(`dark theme capture: ${name}`, async ({ page }, info) => {
+    await follow(page, club);
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: ready }).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.locator("main [role=status][aria-live=polite]")).toHaveCount(0);
+    await expect(page.locator("[aria-busy=true]")).toHaveCount(0);
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: `${SHOTS}/${info.project.name}-${name}.png`, fullPage: name !== "replay-dark" });
+  });
+}
+
+test("the 2024-25 replay", async ({ page }, info) => {
+  test.skip(info.project.name === "phone", "one capture is enough");
+  await page.goto("/replay/ucl-2024-25-md8?t=60");
+  await expect(page.getByRole("heading", { name: /2024-25 final matchday/ })).toBeVisible();
+  await page.screenshot({ path: `${SHOTS}/${info.project.name}-replay-2024-25.png` });
 });
 
 test("how it works cites the regulations", async ({ page }, info) => {

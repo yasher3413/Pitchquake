@@ -239,14 +239,14 @@ function HistoryChart({
         {[0, 0.5, 1].map((v) => (
           <g key={v}>
             <line x1={padL} x2={W - padR} y1={y(v)} y2={y(v)} stroke="var(--bg)" strokeOpacity={0.6} />
-            <text x={padL - 6} y={y(v) + 4} textAnchor="end" fontSize="12" fill="var(--ink-soft)">
+            <text x={padL - 6} y={y(v) + 4} textAnchor="end" fontSize="15" fill="var(--ink-soft)">
               {v * 100}%
             </text>
           </g>
         ))}
         {pts.map((p, i) =>
           i % step === 0 || i === pts.length - 1 ? (
-            <text key={p.label} x={x(i)} y={H - 8} textAnchor={i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"} fontSize="12" fill="var(--ink-soft)">
+            <text key={p.label} x={x(i)} y={H - 8} textAnchor={i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"} fontSize="15" fill="var(--ink-soft)">
               {i === 0 ? "Start" : `${round === "Matchday" ? "MD" : "R"}${p.label.replace(/\D+/g, "")}`}
             </text>
           ) : null,
@@ -291,7 +291,7 @@ function PositionChart({ positions, tiers }: { positions: number[]; tiers: Tier[
           );
         })}
         {[...new Set(labels)].map((pos) => (
-          <text key={pos} x={4 + (pos - 0.5) * bw} y={H - 4} textAnchor="middle" fontSize="12" fill="var(--ink-soft)">
+          <text key={pos} x={4 + (pos - 0.5) * bw} y={H - 4} textAnchor="middle" fontSize="15" fill="var(--ink-soft)">
             {ordinal(pos)}
           </text>
         ))}

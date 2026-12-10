@@ -49,7 +49,7 @@ export function LeagueHome() {
         </p>
       </header>
       {(d.awaiting_results || d.stale) && (
-        <p role="status" className="mt-4 max-w-3xl rounded-md border border-line-strong bg-surface-2 px-3.5 py-2.5 text-[14px]">
+        <p role="note" className="mt-4 max-w-3xl rounded-md border border-line-strong bg-surface-2 px-3.5 py-2.5 text-[14px]">
           {d.awaiting_results
             ? "Some results have not reached the data feed yet. Until they do, those matches count as unplayed and are simulated like the rest."
             : "The data feed is not answering right now, so this is the last good update."}

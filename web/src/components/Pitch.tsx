@@ -166,8 +166,8 @@ export function Pitch({
 
         {/* Each team's name, painted in the half it defends. */}
         {[
-          [home, upright ? L / 2 - 165 : L / 4],
-          [away, upright ? L / 2 + 165 : (3 * L) / 4],
+          [home, upright ? L / 2 - 215 : L / 4],
+          [away, upright ? L / 2 + 215 : (3 * L) / 4],
         ].map(([t, x]) => {
           const tm = t as Team | undefined;
           const [nx, ny] = nameAt(x as number);
@@ -194,7 +194,7 @@ export function Pitch({
         {/* The score in the centre circle. */}
         <text
           x={cx}
-          y={cy - 6}
+          y={cy + 4}
           textAnchor="middle"
           dominantBaseline="middle"
           fontSize={96}
@@ -204,7 +204,15 @@ export function Pitch({
         >
           {score ? `${score[0]}–${score[1]}` : "v"}
         </text>
-        <text x={cx} y={cy + 58} textAnchor="middle" fontSize={28} fontWeight={600} fill="rgb(255 255 255 / 0.9)">
+        <text
+          x={cx}
+          y={cy + 91.5 + 40}
+          textAnchor="middle"
+          fontSize={upright ? 32 : 28}
+          fontWeight={600}
+          fill="#fff"
+          style={{ paintOrder: "stroke", stroke: "rgb(0 0 0 / 0.25)", strokeWidth: 4 }}
+        >
           {status}
         </text>
       </svg>

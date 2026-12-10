@@ -58,6 +58,36 @@ is green on a clean Linux machine.
   those matches as "Result pending", simulates them as unplayed, and keeps polling fast within 3 hours of kickoff.
   By about 06:00 UTC they had arrived and the table updated by itself.
 
+## Redesign (10 December, afternoon)
+
+You said the app was hard to read and follow and looked generic. I went through every page of puckquake.com and
+every page of Pitchquake with Playwright, at phone and desktop sizes, then rebuilt the front end with Impeccable and
+frontend-design. You chose: theme follows the device, a cream light theme, and a first visit that serves a fan of one
+club with an easy skip.
+
+- **New look.** Cream paper and green-black ink, a pitch-green header in both themes, a matching dark theme, larger
+  text, club names instead of three-letter codes, plain column titles ("Top 8", "9 to 24", "Out"), European dates
+  and 24-hour times. Outcome colors are green, gold, and stone; good and bad news are blue and red, as on Puckquake.
+  Notes in `docs/DESIGN.md`, product facts in `PRODUCT.md`.
+- **Your club first.** The first visit asks which club you follow. The home page then leads with its chances in a
+  sentence, its next match with what a win, draw, or loss does, and **who to root for** in the other matches (new API
+  data: every other match's effect on that club).
+- **Match pages with a pitch** (the Puckquake rink idea): every match, live, upcoming, finished, or replayed, has a
+  page with a pitch showing each goal as a ball in the net it went into, labeled with minute and scorer, the win
+  chances (minute by minute for replays), what the match decides for every club, and every goal's ripple. Positions
+  on the pitch are not recorded, so nothing is placed where a shot came from, and the page says so.
+- **Plain words everywhere.** Every chart has a sentence saying what it shows; the table has a "How to read this
+  table" note; live goals without a scorer say "about 63'".
+
+**A real bug found on the way.** football-data.org served the 9 December results, then minutes later an older copy
+with those matches unplayed again. The app took the older copy, so finished matches showed as "awaiting result"
+while their goals were already in the feed. Each match now keeps its newest version by the feed's own lastUpdated
+stamp (kept across restarts), and a goal is never recorded twice when the feed serves it again. There is a test for
+exactly this.
+
+**Checks.** 55 Playwright checks pass at both sizes, including axe scans of every page in both themes (no serious
+violations), plus 40 Python, 33 Rust, and 5 web unit tests. Main bundle 124 kB gzipped.
+
 ## Decisions I made on my own
 
 1. **Own Elo instead of Club Elo.** `api.clubelo.com` timed out from this Mac (the website loads, the API host does
@@ -129,10 +159,13 @@ is green on a clean Linux machine.
 
 | | Desktop | Phone |
 |---|---|---|
+| First visit: pick a club | ![](docs/screenshots/desktop-pick.png) | ![](docs/screenshots/phone-pick.png) |
+| Home, following Arsenal | ![](docs/screenshots/desktop-home.png) | ![](docs/screenshots/phone-home.png) |
+| Home, dark theme | ![](docs/screenshots/desktop-home-dark.png) | ![](docs/screenshots/phone-home-dark.png) |
+| A match (upcoming) | ![](docs/screenshots/desktop-match.png) | ![](docs/screenshots/phone-match.png) |
+| A replayed match | ![](docs/screenshots/desktop-replay-match.png) | ![](docs/screenshots/phone-replay-match.png) |
 | Replay, final minutes | ![](docs/screenshots/desktop-replay-late.png) | ![](docs/screenshots/phone-replay-late.png) |
-| Replay 2024-25, minute 60 | ![](docs/screenshots/desktop-replay-2024-25.png) | |
 | Live Matchday (real data, mocked feed) | ![](docs/screenshots/desktop-live.png) | ![](docs/screenshots/phone-live.png) |
-| Table | ![](docs/screenshots/desktop-home.png) | ![](docs/screenshots/phone-home.png) |
 | Team | ![](docs/screenshots/desktop-team.png) | ![](docs/screenshots/phone-team.png) |
 | Quake and share card | ![](docs/screenshots/desktop-quake.png) | ![](docs/screenshots/phone-quake.png) |
 | Matchday preview | ![](docs/screenshots/desktop-matchday.png) | ![](docs/screenshots/phone-matchday.png) |

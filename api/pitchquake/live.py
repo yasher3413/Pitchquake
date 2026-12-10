@@ -155,12 +155,16 @@ class LiveService:
     season_history: list[dict[str, Any]] = field(default_factory=list)
     status: SourceStatus = field(default_factory=SourceStatus)
     _history_key: str = ""
+    _ratings_at: float = 0.0
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
     @classmethod
     def create(cls, league_key: str = "ucl", fd: FootballData | None = None) -> LiveService:
         s = get_settings()
         rp = s.pq_data_dir / "ratings" / "elo-latest.json"
+        live_rp = s.pq_cache_dir / "ratings" / "elo-live.json"
+        if live_rp.exists() and (not rp.exists() or live_rp.stat().st_mtime > rp.stat().st_mtime):
+            rp = live_rp
         cp = s.pq_data_dir / "coefficients" / "ucl-2026-27.json"
         coeffs = (
             {int(k): float(v) for k, v in json.loads(cp.read_text())["coefficients"].items()}
@@ -340,11 +344,52 @@ class LiveService:
             try:
                 await self.refresh()
                 await self.ensure_season_history()
+                await self.maybe_refresh_ratings()
             except asyncio.CancelledError:
                 raise
             except Exception:
                 log.exception("live loop error")
             await asyncio.sleep(self.poll_interval())
+
+    # --- ratings -------------------------------------------------------------
+
+    RATINGS_EVERY = 24 * 3600.0
+
+    async def maybe_refresh_ratings(self, now: datetime | None = None) -> bool:
+        """Rebuild Elo from results once a day, only while nothing is on, so the
+        extra requests never delay a live poll. Past seasons come from the
+        cache; only current seasons are fetched again."""
+        now = now or datetime.now(UTC)
+        if self.fd is None or not self.fd.has_key:
+            return False
+        if self.any_live() or self.awaiting_result(now):
+            return False
+        ko = self.next_kickoff(now)
+        if ko and ko - now < timedelta(hours=1):
+            return False
+        if time.time() - self._ratings_at < self.RATINGS_EVERY:
+            return False
+        from pitchquake import ratings as R
+
+        self._ratings_at = time.time()
+        try:
+            history = await R.fetch_history(self.fd, last_season=CURRENT_SEASON)
+        except Exception:
+            log.exception("ratings refresh failed; keeping the current ratings")
+            return False
+        b = R.EloBuilder()
+        b.feed(history, until=now)
+        if len(b.r) < 36:
+            return False
+        snap = b.snapshot(now)
+        R.save(snap, self.settings.pq_cache_dir / "ratings" / "elo-live.json")
+        self.ratings = snap
+        if self.state is not None:
+            for t in self.state.teams:
+                t.elo = snap.elo(t.id)
+            self.odds = None  # recompute with the new ratings on the next poll
+        log.info("ratings refreshed from %d matches", len(b.rated))
+        return True
 
     # --- season history ----------------------------------------------------
 

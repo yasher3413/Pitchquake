@@ -7,6 +7,7 @@ import asyncio
 import contextlib
 import html
 import logging
+from collections import OrderedDict
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Any
@@ -35,6 +36,8 @@ class AppState:
         self.live = LiveService.create("ucl", self.fd)
         self.replays = ReplayStore(self.params, settings.pq_sims, settings.pq_seed)
         self.tasks: list[asyncio.Task[Any]] = []
+        # Rendered share cards, most recent last. A popular quake is drawn once.
+        self.cards: OrderedDict[tuple[str, str, float], bytes] = OrderedDict()
 
 
 def _state(request: Request) -> AppState:
@@ -339,8 +342,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     ) -> Response:
         from pitchquake import cards
 
-        q, ctx = await _find_quake(_state(request), quake_id)
-        png = await asyncio.to_thread(cards.render, q, ctx, format)
+        st = _state(request)
+        q, ctx = await _find_quake(st, quake_id)
+        key = (quake_id, format, float(q["magnitude"]))
+        png = st.cards.get(key)
+        if png is None:
+            png = await asyncio.to_thread(cards.render, q, ctx, format)
+            st.cards[key] = png
+            while len(st.cards) > 300:
+                st.cards.popitem(last=False)
+        else:
+            st.cards.move_to_end(key)
         return Response(
             png,
             media_type="image/png",

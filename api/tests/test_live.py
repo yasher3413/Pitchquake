@@ -105,3 +105,14 @@ async def test_apply_turns_a_new_goal_into_a_quake(tmp_settings):
     # A repeat poll with no change adds nothing.
     await svc.apply(after.copy(), now + timedelta(minutes=2))
     assert len(svc.quakes) == 1
+
+
+async def test_ratings_refresh_never_runs_during_a_match(tmp_settings):
+    class FakeFD:
+        has_key = True
+
+    svc = LiveService.create("ucl", FakeFD())  # type: ignore[arg-type]
+    svc.state = _two(1, 0)  # both fixtures live
+    assert await svc.maybe_refresh_ratings() is False
+    svc.fd = None
+    assert await svc.maybe_refresh_ratings() is False

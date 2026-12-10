@@ -1,0 +1,88 @@
+/** Formatting helpers. Odds arrive as floats in [0, 1]. */
+
+export const MINUS = "−";
+
+/** 0.4567 -> "46%". Tiny but nonzero odds never read as a flat 0 or 100. */
+export function pct(p: number | null | undefined, digits = 0): string {
+  if (p == null || Number.isNaN(p)) return "";
+  const v = p * 100;
+  const lo = 0.5 / 10 ** digits;
+  if (v > 0 && v < lo) return `<${lo}%`;
+  if (v < 100 && v > 100 - lo) return `>${100 - lo}%`;
+  return `${v.toFixed(digits)}%`;
+}
+
+/** A change in percentage points with a real minus sign: +0.023 -> "+2.3". */
+export function pp(delta: number, digits = 1): string {
+  const v = Number((delta * 100).toFixed(digits));
+  if (v === 0) return (0).toFixed(digits);
+  return `${v > 0 ? "+" : MINUS}${Math.abs(v).toFixed(digits)}`;
+}
+
+export function direction(delta: number, threshold = 0.0005): "up" | "down" | "flat" {
+  if (delta > threshold) return "up";
+  if (delta < -threshold) return "down";
+  return "flat";
+}
+
+export function arrow(delta: number): string {
+  const d = direction(delta);
+  return d === "up" ? "▲" : d === "down" ? "▼" : "";
+}
+
+export function magnitude(m: number): string {
+  return m < 0.05 ? "<0.1" : m.toFixed(1);
+}
+
+/** "Tue 27 Jan, 21:00" in the viewer's time zone. */
+export function kickoff(utc: string): string {
+  const d = new Date(utc);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+export function shortDate(utc: string): string {
+  const d = new Date(utc);
+  return d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+}
+
+/** Timeline minute t (see api clock.py) as a match clock. */
+export function clockLabel(t: number, halfTime = 48): string {
+  if (t <= 0) return "0'";
+  if (t <= 45) return `${Math.floor(t)}'`;
+  if (t < halfTime) return `45+${Math.floor(t - 45)}'`;
+  const m = 45 + (t - halfTime);
+  return m <= 90 ? `${Math.floor(m)}'` : `90+${Math.floor(m - 90)}'`;
+}
+
+/** For tier odds, the change that matters most for a team, and whether it is good news. */
+export function keyChange(
+  before: Record<string, number>,
+  after: Record<string, number>,
+  tierKeys: string[],
+): { key: string; change: number; good: boolean } {
+  let best = tierKeys[0];
+  let size = -1;
+  for (const k of tierKeys) {
+    const c = Math.abs((after[k] ?? 0) - (before[k] ?? 0));
+    if (c > size) {
+      size = c;
+      best = k;
+    }
+  }
+  const change = (after[best] ?? 0) - (before[best] ?? 0);
+  const worst = tierKeys[tierKeys.length - 1];
+  return { key: best, change, good: best === worst ? change < 0 : change > 0 };
+}
+
+/** Probability a team finishes in the top tiers (everything but the last). */
+export function survive(odds: Record<string, number> | null | undefined, tierKeys: string[]): number {
+  if (!odds) return 0;
+  return tierKeys.slice(0, -1).reduce((s, k) => s + (odds[k] ?? 0), 0);
+}

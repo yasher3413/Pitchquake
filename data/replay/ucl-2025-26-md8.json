@@ -1,0 +1,2086 @@
+{
+ "id": "ucl-2025-26-md8",
+ "league": "ucl",
+ "season": "2025-26",
+ "title": "Matchday 8, 28 January 2026",
+ "subtitle": "The 2025-26 league phase finale: 18 matches, one kickoff",
+ "kickoff_utc": "2026-01-28T20:00:00Z",
+ "matchday": 8,
+ "sources": [
+  {
+   "what": "Results, half-time and full-time scores",
+   "name": "football-data.org",
+   "url": "https://www.football-data.org/"
+  },
+  {
+   "what": "Goal minutes and scorers (each citing UEFA's full-time summary), club coefficients",
+   "name": "Wikipedia: 2025–26 UEFA Champions League league phase (revision 1390420923), CC BY-SA 4.0",
+   "url": "https://en.wikipedia.org/w/index.php?title=2025–26_UEFA_Champions_League_league_phase&oldid=1390420923"
+  }
+ ],
+ "checks": {
+  "final_scores_match": true,
+  "half_time_scores_match": true,
+  "matches": 18,
+  "goals": 61
+ },
+ "teams": [
+  {
+   "id": 678,
+   "name": "AFC Ajax",
+   "short": "Ajax",
+   "tla": "AJA",
+   "coefficient": 67.25
+  },
+  {
+   "id": 548,
+   "name": "AS Monaco FC",
+   "short": "Monaco",
+   "tla": "ASM",
+   "coefficient": 41.0
+  },
+  {
+   "id": 57,
+   "name": "Arsenal FC",
+   "short": "Arsenal",
+   "tla": "ARS",
+   "coefficient": 98.0
+  },
+  {
+   "id": 102,
+   "name": "Atalanta BC",
+   "short": "Atalanta",
+   "tla": "ATA",
+   "coefficient": 82.0
+  },
+  {
+   "id": 77,
+   "name": "Athletic Club",
+   "short": "Athletic",
+   "tla": "ATH",
+   "coefficient": 26.75
+  },
+  {
+   "id": 3,
+   "name": "Bayer 04 Leverkusen",
+   "short": "Leverkusen",
+   "tla": "B04",
+   "coefficient": 95.25
+  },
+  {
+   "id": 4,
+   "name": "Borussia Dortmund",
+   "short": "Dortmund",
+   "tla": "BVB",
+   "coefficient": 106.75
+  },
+  {
+   "id": 61,
+   "name": "Chelsea FC",
+   "short": "Chelsea",
+   "tla": "CHE",
+   "coefficient": 109.0
+  },
+  {
+   "id": 78,
+   "name": "Club Atlético de Madrid",
+   "short": "Atleti",
+   "tla": "ATL",
+   "coefficient": 93.5
+  },
+  {
+   "id": 851,
+   "name": "Club Brugge KV",
+   "short": "Club Brugge",
+   "tla": "BRU",
+   "coefficient": 71.75
+  },
+  {
+   "id": 19,
+   "name": "Eintracht Frankfurt",
+   "short": "Frankfurt",
+   "tla": "SGE",
+   "coefficient": 74.0
+  },
+  {
+   "id": 81,
+   "name": "FC Barcelona",
+   "short": "Barça",
+   "tla": "FCB",
+   "coefficient": 103.25
+  },
+  {
+   "id": 5,
+   "name": "FC Bayern München",
+   "short": "Bayern",
+   "tla": "FCB",
+   "coefficient": 135.25
+  },
+  {
+   "id": 108,
+   "name": "FC Internazionale Milano",
+   "short": "Inter",
+   "tla": "INT",
+   "coefficient": 116.25
+  },
+  {
+   "id": 1876,
+   "name": "FC København",
+   "short": "København",
+   "tla": "KOB",
+   "coefficient": 44.875
+  },
+  {
+   "id": 5721,
+   "name": "FK Bodø/Glimt",
+   "short": "Bodø/Glimt",
+   "tla": "FK",
+   "coefficient": 49.0
+  },
+  {
+   "id": 10601,
+   "name": "FK Kairat",
+   "short": "FK Kairat",
+   "tla": "KAI",
+   "coefficient": 5.5
+  },
+  {
+   "id": 610,
+   "name": "Galatasaray SK",
+   "short": "Galatasaray",
+   "tla": "GAL",
+   "coefficient": 38.25
+  },
+  {
+   "id": 109,
+   "name": "Juventus FC",
+   "short": "Juventus",
+   "tla": "JUV",
+   "coefficient": 74.25
+  },
+  {
+   "id": 64,
+   "name": "Liverpool FC",
+   "short": "Liverpool",
+   "tla": "LIV",
+   "coefficient": 125.5
+  },
+  {
+   "id": 65,
+   "name": "Manchester City FC",
+   "short": "Man City",
+   "tla": "MCI",
+   "coefficient": 137.75
+  },
+  {
+   "id": 67,
+   "name": "Newcastle United FC",
+   "short": "Newcastle",
+   "tla": "NEW",
+   "coefficient": 23.039
+  },
+  {
+   "id": 516,
+   "name": "Olympique de Marseille",
+   "short": "Marseille",
+   "tla": "MAR",
+   "coefficient": 48.0
+  },
+  {
+   "id": 654,
+   "name": "PAE Olympiakos SFP",
+   "short": "Olympiakos",
+   "tla": "OLY",
+   "coefficient": 56.5
+  },
+  {
+   "id": 674,
+   "name": "PSV",
+   "short": "PSV",
+   "tla": "PSV",
+   "coefficient": 69.25
+  },
+  {
+   "id": 11034,
+   "name": "Paphos FC",
+   "short": "Paphos FC",
+   "tla": "AEP",
+   "coefficient": 11.125
+  },
+  {
+   "id": 524,
+   "name": "Paris Saint-Germain FC",
+   "short": "PSG",
+   "tla": "PSG",
+   "coefficient": 118.5
+  },
+  {
+   "id": 611,
+   "name": "Qarabağ Ağdam FK",
+   "short": "Qarabağ Ağdam",
+   "tla": "QAR",
+   "coefficient": 32.0
+  },
+  {
+   "id": 86,
+   "name": "Real Madrid CF",
+   "short": "Real Madrid",
+   "tla": "RMA",
+   "coefficient": 143.5
+  },
+  {
+   "id": 3929,
+   "name": "Royale Union Saint-Gilloise",
+   "short": "Union SG",
+   "tla": "USG",
+   "coefficient": 36.0
+  },
+  {
+   "id": 930,
+   "name": "SK Slavia Praha",
+   "short": "Slavia Praha",
+   "tla": "SLP",
+   "coefficient": 51.0
+  },
+  {
+   "id": 113,
+   "name": "SSC Napoli",
+   "short": "Napoli",
+   "tla": "NAP",
+   "coefficient": 61.0
+  },
+  {
+   "id": 1903,
+   "name": "Sport Lisboa e Benfica",
+   "short": "SL Benfica",
+   "tla": "BEN",
+   "coefficient": 87.75
+  },
+  {
+   "id": 498,
+   "name": "Sporting Clube de Portugal",
+   "short": "Sporting CP",
+   "tla": "SPO",
+   "coefficient": 59.0
+  },
+  {
+   "id": 73,
+   "name": "Tottenham Hotspur FC",
+   "short": "Tottenham",
+   "tla": "TOT",
+   "coefficient": 70.25
+  },
+  {
+   "id": 94,
+   "name": "Villarreal CF",
+   "short": "Villarreal",
+   "tla": "VIL",
+   "coefficient": 82.0
+  }
+ ],
+ "prior_results": [
+  {
+   "id": 551981,
+   "matchday": 1,
+   "home": 77,
+   "away": 57,
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "id": 552049,
+   "matchday": 1,
+   "home": 674,
+   "away": 3929,
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "id": 551941,
+   "matchday": 1,
+   "home": 109,
+   "away": 4,
+   "hg": 4,
+   "ag": 4
+  },
+  {
+   "id": 551991,
+   "matchday": 1,
+   "home": 1903,
+   "away": 611,
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "id": 552012,
+   "matchday": 1,
+   "home": 73,
+   "away": 94,
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "id": 551927,
+   "matchday": 1,
+   "home": 86,
+   "away": 516,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 552023,
+   "matchday": 1,
+   "home": 930,
+   "away": 5721,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 552031,
+   "matchday": 1,
+   "home": 654,
+   "away": 11034,
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "id": 551936,
+   "matchday": 1,
+   "home": 678,
+   "away": 108,
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "id": 551946,
+   "matchday": 1,
+   "home": 64,
+   "away": 78,
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "id": 551959,
+   "matchday": 1,
+   "home": 524,
+   "away": 102,
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "id": 551908,
+   "matchday": 1,
+   "home": 5,
+   "away": 61,
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "id": 551975,
+   "matchday": 1,
+   "home": 1876,
+   "away": 3,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 551995,
+   "matchday": 1,
+   "home": 851,
+   "away": 548,
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "id": 551958,
+   "matchday": 1,
+   "home": 67,
+   "away": 81,
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "id": 551965,
+   "matchday": 1,
+   "home": 65,
+   "away": 113,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 552000,
+   "matchday": 1,
+   "home": 19,
+   "away": 610,
+   "hg": 5,
+   "ag": 1
+  },
+  {
+   "id": 552027,
+   "matchday": 1,
+   "home": 498,
+   "away": 10601,
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "id": 551982,
+   "matchday": 2,
+   "home": 102,
+   "away": 851,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 551930,
+   "matchday": 2,
+   "home": 10601,
+   "away": 86,
+   "hg": 0,
+   "ag": 5
+  },
+  {
+   "id": 551951,
+   "matchday": 2,
+   "home": 610,
+   "away": 64,
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "id": 551997,
+   "matchday": 2,
+   "home": 78,
+   "away": 19,
+   "hg": 5,
+   "ag": 1
+  },
+  {
+   "id": 552015,
+   "matchday": 2,
+   "home": 516,
+   "away": 678,
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "id": 552020,
+   "matchday": 2,
+   "home": 5721,
+   "away": 73,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 551915,
+   "matchday": 2,
+   "home": 11034,
+   "away": 5,
+   "hg": 1,
+   "ag": 5
+  },
+  {
+   "id": 551917,
+   "matchday": 2,
+   "home": 61,
+   "away": 1903,
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "id": 551935,
+   "matchday": 2,
+   "home": 108,
+   "away": 930,
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "id": 552039,
+   "matchday": 2,
+   "home": 611,
+   "away": 1876,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 552044,
+   "matchday": 2,
+   "home": 3929,
+   "away": 67,
+   "hg": 0,
+   "ag": 4
+  },
+  {
+   "id": 551944,
+   "matchday": 2,
+   "home": 4,
+   "away": 77,
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "id": 551952,
+   "matchday": 2,
+   "home": 81,
+   "away": 524,
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "id": 551968,
+   "matchday": 2,
+   "home": 548,
+   "away": 65,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 551972,
+   "matchday": 2,
+   "home": 3,
+   "away": 674,
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "id": 551978,
+   "matchday": 2,
+   "home": 57,
+   "away": 654,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 552002,
+   "matchday": 2,
+   "home": 94,
+   "away": 109,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 552026,
+   "matchday": 2,
+   "home": 113,
+   "away": 498,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 551955,
+   "matchday": 3,
+   "home": 81,
+   "away": 654,
+   "hg": 6,
+   "ag": 1
+  },
+  {
+   "id": 552045,
+   "matchday": 3,
+   "home": 10601,
+   "away": 11034,
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "id": 551938,
+   "matchday": 3,
+   "home": 3929,
+   "away": 108,
+   "hg": 0,
+   "ag": 4
+  },
+  {
+   "id": 551945,
+   "matchday": 3,
+   "home": 1876,
+   "away": 4,
+   "hg": 2,
+   "ag": 4
+  },
+  {
+   "id": 551960,
+   "matchday": 3,
+   "home": 3,
+   "away": 524,
+   "hg": 2,
+   "ag": 7
+  },
+  {
+   "id": 551964,
+   "matchday": 3,
+   "home": 94,
+   "away": 65,
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "id": 551976,
+   "matchday": 3,
+   "home": 57,
+   "away": 78,
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "id": 551992,
+   "matchday": 3,
+   "home": 67,
+   "away": 1903,
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "id": 552048,
+   "matchday": 3,
+   "home": 674,
+   "away": 113,
+   "hg": 6,
+   "ag": 2
+  },
+  {
+   "id": 552025,
+   "matchday": 3,
+   "home": 610,
+   "away": 5721,
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "id": 552040,
+   "matchday": 3,
+   "home": 77,
+   "away": 611,
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "id": 551947,
+   "matchday": 3,
+   "home": 19,
+   "away": 64,
+   "hg": 1,
+   "ag": 5
+  },
+  {
+   "id": 551984,
+   "matchday": 3,
+   "home": 102,
+   "away": 930,
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "id": 552016,
+   "matchday": 3,
+   "home": 498,
+   "away": 516,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 552022,
+   "matchday": 3,
+   "home": 548,
+   "away": 73,
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "id": 551910,
+   "matchday": 3,
+   "home": 5,
+   "away": 851,
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "id": 551919,
+   "matchday": 3,
+   "home": 61,
+   "away": 678,
+   "hg": 5,
+   "ag": 1
+  },
+  {
+   "id": 551925,
+   "matchday": 3,
+   "home": 86,
+   "away": 109,
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "id": 551979,
+   "matchday": 4,
+   "home": 930,
+   "away": 57,
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "id": 551999,
+   "matchday": 4,
+   "home": 113,
+   "away": 19,
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "id": 552003,
+   "matchday": 4,
+   "home": 109,
+   "away": 498,
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "id": 552009,
+   "matchday": 4,
+   "home": 78,
+   "away": 3929,
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "id": 552021,
+   "matchday": 4,
+   "home": 73,
+   "away": 1876,
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "id": 552024,
+   "matchday": 4,
+   "home": 5721,
+   "away": 548,
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "id": 552029,
+   "matchday": 4,
+   "home": 654,
+   "away": 674,
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "id": 551909,
+   "matchday": 4,
+   "home": 524,
+   "away": 5,
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "id": 551924,
+   "matchday": 4,
+   "home": 64,
+   "away": 86,
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "id": 552014,
+   "matchday": 4,
+   "home": 11034,
+   "away": 94,
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "id": 551922,
+   "matchday": 4,
+   "home": 611,
+   "away": 61,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 551937,
+   "matchday": 4,
+   "home": 108,
+   "away": 10601,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 551939,
+   "matchday": 4,
+   "home": 65,
+   "away": 4,
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "id": 551954,
+   "matchday": 4,
+   "home": 851,
+   "away": 81,
+   "hg": 3,
+   "ag": 3
+  },
+  {
+   "id": 551971,
+   "matchday": 4,
+   "home": 1903,
+   "away": 3,
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "id": 551985,
+   "matchday": 4,
+   "home": 516,
+   "away": 102,
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "id": 552033,
+   "matchday": 4,
+   "home": 678,
+   "away": 610,
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "id": 552047,
+   "matchday": 4,
+   "home": 67,
+   "away": 77,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 551990,
+   "matchday": 5,
+   "home": 678,
+   "away": 1903,
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "id": 552043,
+   "matchday": 5,
+   "home": 610,
+   "away": 3929,
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "id": 551940,
+   "matchday": 5,
+   "home": 4,
+   "away": 94,
+   "hg": 4,
+   "ag": 0
+  },
+  {
+   "id": 551963,
+   "matchday": 5,
+   "home": 65,
+   "away": 3,
+   "hg": 0,
+   "ag": 2
+  },
+  {
+   "id": 552004,
+   "matchday": 5,
+   "home": 5721,
+   "away": 109,
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "id": 552017,
+   "matchday": 5,
+   "home": 516,
+   "away": 67,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 552035,
+   "matchday": 5,
+   "home": 930,
+   "away": 77,
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "id": 552037,
+   "matchday": 5,
+   "home": 113,
+   "away": 611,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 551916,
+   "matchday": 5,
+   "home": 61,
+   "away": 81,
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "id": 552042,
+   "matchday": 5,
+   "home": 11034,
+   "away": 548,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 552046,
+   "matchday": 5,
+   "home": 1876,
+   "away": 10601,
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "id": 551948,
+   "matchday": 5,
+   "home": 64,
+   "away": 674,
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "id": 551961,
+   "matchday": 5,
+   "home": 524,
+   "away": 73,
+   "hg": 5,
+   "ag": 3
+  },
+  {
+   "id": 551983,
+   "matchday": 5,
+   "home": 19,
+   "away": 102,
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "id": 551994,
+   "matchday": 5,
+   "home": 498,
+   "away": 851,
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "id": 551911,
+   "matchday": 5,
+   "home": 57,
+   "away": 5,
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "id": 551928,
+   "matchday": 5,
+   "home": 654,
+   "away": 86,
+   "hg": 3,
+   "ag": 4
+  },
+  {
+   "id": 551934,
+   "matchday": 5,
+   "home": 78,
+   "away": 108,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 552032,
+   "matchday": 6,
+   "home": 10601,
+   "away": 654,
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "id": 551912,
+   "matchday": 6,
+   "home": 5,
+   "away": 498,
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "id": 551953,
+   "matchday": 6,
+   "home": 81,
+   "away": 19,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 552008,
+   "matchday": 6,
+   "home": 674,
+   "away": 78,
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "id": 552018,
+   "matchday": 6,
+   "home": 3929,
+   "away": 516,
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "id": 552019,
+   "matchday": 6,
+   "home": 73,
+   "away": 930,
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "id": 552041,
+   "matchday": 6,
+   "home": 548,
+   "away": 610,
+   "hg": 1,
+   "ag": 0
+  },
+  {
+   "id": 551918,
+   "matchday": 6,
+   "home": 102,
+   "away": 61,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 551931,
+   "matchday": 6,
+   "home": 108,
+   "away": 64,
+   "hg": 0,
+   "ag": 1
+  },
+  {
+   "id": 552013,
+   "matchday": 6,
+   "home": 94,
+   "away": 1876,
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "id": 552034,
+   "matchday": 6,
+   "home": 611,
+   "away": 678,
+   "hg": 2,
+   "ag": 4
+  },
+  {
+   "id": 551942,
+   "matchday": 6,
+   "home": 4,
+   "away": 5721,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 551969,
+   "matchday": 6,
+   "home": 77,
+   "away": 524,
+   "hg": 0,
+   "ag": 0
+  },
+  {
+   "id": 551974,
+   "matchday": 6,
+   "home": 3,
+   "away": 67,
+   "hg": 2,
+   "ag": 2
+  },
+  {
+   "id": 551977,
+   "matchday": 6,
+   "home": 851,
+   "away": 57,
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "id": 551989,
+   "matchday": 6,
+   "home": 1903,
+   "away": 113,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 552005,
+   "matchday": 6,
+   "home": 109,
+   "away": 11034,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 551923,
+   "matchday": 6,
+   "home": 86,
+   "away": 65,
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "id": 551996,
+   "matchday": 7,
+   "home": 10601,
+   "away": 851,
+   "hg": 1,
+   "ag": 4
+  },
+  {
+   "id": 551966,
+   "matchday": 7,
+   "home": 5721,
+   "away": 65,
+   "hg": 3,
+   "ag": 1
+  },
+  {
+   "id": 551943,
+   "matchday": 7,
+   "home": 73,
+   "away": 4,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 551962,
+   "matchday": 7,
+   "home": 498,
+   "away": 524,
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "id": 551973,
+   "matchday": 7,
+   "home": 654,
+   "away": 3,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 552011,
+   "matchday": 7,
+   "home": 94,
+   "away": 678,
+   "hg": 1,
+   "ag": 2
+  },
+  {
+   "id": 552038,
+   "matchday": 7,
+   "home": 1876,
+   "away": 113,
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "id": 551929,
+   "matchday": 7,
+   "home": 86,
+   "away": 548,
+   "hg": 6,
+   "ag": 1
+  },
+  {
+   "id": 551933,
+   "matchday": 7,
+   "home": 108,
+   "away": 57,
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "id": 552001,
+   "matchday": 7,
+   "home": 611,
+   "away": 19,
+   "hg": 3,
+   "ag": 2
+  },
+  {
+   "id": 552010,
+   "matchday": 7,
+   "home": 610,
+   "away": 78,
+   "hg": 1,
+   "ag": 1
+  },
+  {
+   "id": 551949,
+   "matchday": 7,
+   "home": 516,
+   "away": 64,
+   "hg": 0,
+   "ag": 3
+  },
+  {
+   "id": 551956,
+   "matchday": 7,
+   "home": 930,
+   "away": 81,
+   "hg": 2,
+   "ag": 4
+  },
+  {
+   "id": 551986,
+   "matchday": 7,
+   "home": 102,
+   "away": 77,
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "id": 551988,
+   "matchday": 7,
+   "home": 109,
+   "away": 1903,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 552036,
+   "matchday": 7,
+   "home": 67,
+   "away": 674,
+   "hg": 3,
+   "ag": 0
+  },
+  {
+   "id": 551914,
+   "matchday": 7,
+   "home": 5,
+   "away": 3929,
+   "hg": 2,
+   "ag": 0
+  },
+  {
+   "id": 551921,
+   "matchday": 7,
+   "home": 61,
+   "away": 11034,
+   "hg": 1,
+   "ag": 0
+  }
+ ],
+ "matches": [
+  {
+   "id": 551913,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 674,
+   "away": 5,
+   "final": [
+    1,
+    2
+   ],
+   "half_time": [
+    0,
+    0
+   ],
+   "goals": [
+    {
+     "label": "58",
+     "t": 61.0,
+     "team": 5,
+     "scorer": "Musiala",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "78",
+     "t": 81.0,
+     "team": 674,
+     "scorer": "Saibari",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "84",
+     "t": 87.0,
+     "team": 5,
+     "scorer": "Kane",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046040/"
+  },
+  {
+   "id": 551920,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 113,
+   "away": 61,
+   "final": [
+    2,
+    3
+   ],
+   "half_time": [
+    2,
+    1
+   ],
+   "goals": [
+    {
+     "label": "19",
+     "t": 19.0,
+     "team": 61,
+     "scorer": "Fernández",
+     "penalty": true,
+     "own_goal": false
+    },
+    {
+     "label": "33",
+     "t": 33.0,
+     "team": 113,
+     "scorer": "Vergara",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "43",
+     "t": 43.0,
+     "team": 113,
+     "scorer": "Højlund",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "61",
+     "t": 64.0,
+     "team": 61,
+     "scorer": "João Pedro",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "82",
+     "t": 85.0,
+     "team": 61,
+     "scorer": "João Pedro",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046042/"
+  },
+  {
+   "id": 551926,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 1903,
+   "away": 86,
+   "final": [
+    4,
+    2
+   ],
+   "half_time": [
+    2,
+    1
+   ],
+   "goals": [
+    {
+     "label": "30",
+     "t": 30.0,
+     "team": 86,
+     "scorer": "Mbappé",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "36",
+     "t": 36.0,
+     "team": 1903,
+     "scorer": "Schjelderup",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "45+5",
+     "t": 50.0,
+     "team": 1903,
+     "scorer": "Pavlidis",
+     "penalty": true,
+     "own_goal": false
+    },
+    {
+     "label": "54",
+     "t": 57.0,
+     "team": 1903,
+     "scorer": "Schjelderup",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "58",
+     "t": 61.0,
+     "team": 86,
+     "scorer": "Mbappé",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "90+8",
+     "t": 101.0,
+     "team": 1903,
+     "scorer": "Trubin",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046037/"
+  },
+  {
+   "id": 551932,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 4,
+   "away": 108,
+   "final": [
+    0,
+    2
+   ],
+   "half_time": [
+    0,
+    0
+   ],
+   "goals": [
+    {
+     "label": "81",
+     "t": 84.0,
+     "team": 108,
+     "scorer": "Dimarco",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "90+4",
+     "t": 97.0,
+     "team": 108,
+     "scorer": "Diouf",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046032/"
+  },
+  {
+   "id": 551950,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 64,
+   "away": 611,
+   "final": [
+    6,
+    0
+   ],
+   "half_time": [
+    2,
+    0
+   ],
+   "goals": [
+    {
+     "label": "15",
+     "t": 15.0,
+     "team": 64,
+     "scorer": "Mac Allister",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "21",
+     "t": 21.0,
+     "team": 64,
+     "scorer": "Wirtz",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "50",
+     "t": 53.0,
+     "team": 64,
+     "scorer": "Salah",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "57",
+     "t": 60.0,
+     "team": 64,
+     "scorer": "Ekitike",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "61",
+     "t": 64.0,
+     "team": 64,
+     "scorer": "Mac Allister",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "90",
+     "t": 93.0,
+     "team": 64,
+     "scorer": "Chiesa",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046031/"
+  },
+  {
+   "id": 551957,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 81,
+   "away": 1876,
+   "final": [
+    4,
+    1
+   ],
+   "half_time": [
+    0,
+    1
+   ],
+   "goals": [
+    {
+     "label": "4",
+     "t": 4.0,
+     "team": 1876,
+     "scorer": "Daðason",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "48",
+     "t": 51.0,
+     "team": 81,
+     "scorer": "Lewandowski",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "60",
+     "t": 63.0,
+     "team": 81,
+     "scorer": "Yamal",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "69",
+     "t": 72.0,
+     "team": 81,
+     "scorer": "Raphinha",
+     "penalty": true,
+     "own_goal": false
+    },
+    {
+     "label": "85",
+     "t": 88.0,
+     "team": 81,
+     "scorer": "Rashford",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046033/"
+  },
+  {
+   "id": 551967,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 65,
+   "away": 610,
+   "final": [
+    2,
+    0
+   ],
+   "half_time": [
+    2,
+    0
+   ],
+   "goals": [
+    {
+     "label": "11",
+     "t": 11.0,
+     "team": 65,
+     "scorer": "Haaland",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "29",
+     "t": 29.0,
+     "team": 65,
+     "scorer": "Cherki",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046030/"
+  },
+  {
+   "id": 551970,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 3,
+   "away": 94,
+   "final": [
+    3,
+    0
+   ],
+   "half_time": [
+    2,
+    0
+   ],
+   "goals": [
+    {
+     "label": "12",
+     "t": 12.0,
+     "team": 3,
+     "scorer": "Tillman",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "35",
+     "t": 35.0,
+     "team": 3,
+     "scorer": "Tillman",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "57",
+     "t": 60.0,
+     "team": 3,
+     "scorer": "Grimaldo",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046035/"
+  },
+  {
+   "id": 551980,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 57,
+   "away": 10601,
+   "final": [
+    3,
+    2
+   ],
+   "half_time": [
+    3,
+    1
+   ],
+   "goals": [
+    {
+     "label": "3",
+     "t": 3.0,
+     "team": 57,
+     "scorer": "Gyökeres",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "7",
+     "t": 7.0,
+     "team": 10601,
+     "scorer": "Jorginho",
+     "penalty": true,
+     "own_goal": false
+    },
+    {
+     "label": "15",
+     "t": 15.0,
+     "team": 57,
+     "scorer": "Havertz",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "36",
+     "t": 36.0,
+     "team": 57,
+     "scorer": "Martinelli",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "90+4",
+     "t": 97.0,
+     "team": 10601,
+     "scorer": "Ricardinho",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046034/"
+  },
+  {
+   "id": 551987,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 3929,
+   "away": 102,
+   "final": [
+    1,
+    0
+   ],
+   "half_time": [
+    0,
+    0
+   ],
+   "goals": [
+    {
+     "label": "70",
+     "t": 73.0,
+     "team": 3929,
+     "scorer": "Khalaily",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046044/"
+  },
+  {
+   "id": 551993,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 851,
+   "away": 516,
+   "final": [
+    3,
+    0
+   ],
+   "half_time": [
+    2,
+    0
+   ],
+   "goals": [
+    {
+     "label": "4",
+     "t": 4.0,
+     "team": 851,
+     "scorer": "Diakhon",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "11",
+     "t": 11.0,
+     "team": 851,
+     "scorer": "Vermant",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "79",
+     "t": 82.0,
+     "team": 851,
+     "scorer": "Stanković",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046039/"
+  },
+  {
+   "id": 551998,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 19,
+   "away": 73,
+   "final": [
+    0,
+    2
+   ],
+   "half_time": [
+    0,
+    0
+   ],
+   "goals": [
+    {
+     "label": "47",
+     "t": 50.0,
+     "team": 73,
+     "scorer": "Kolo Muani",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "77",
+     "t": 80.0,
+     "team": 73,
+     "scorer": "Solanke",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046038/"
+  },
+  {
+   "id": 552006,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 548,
+   "away": 109,
+   "final": [
+    0,
+    0
+   ],
+   "half_time": [
+    0,
+    0
+   ],
+   "goals": [],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046043/"
+  },
+  {
+   "id": 552007,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 78,
+   "away": 5721,
+   "final": [
+    1,
+    2
+   ],
+   "half_time": [
+    1,
+    1
+   ],
+   "goals": [
+    {
+     "label": "15",
+     "t": 15.0,
+     "team": 78,
+     "scorer": "Sørloth",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "34",
+     "t": 34.0,
+     "team": 5721,
+     "scorer": "Sjøvold",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "59",
+     "t": 62.0,
+     "team": 5721,
+     "scorer": "Høgh",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046036/"
+  },
+  {
+   "id": 552028,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 77,
+   "away": 498,
+   "final": [
+    2,
+    3
+   ],
+   "half_time": [
+    2,
+    1
+   ],
+   "goals": [
+    {
+     "label": "3",
+     "t": 3.0,
+     "team": 77,
+     "scorer": "Sancet",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "12",
+     "t": 12.0,
+     "team": 498,
+     "scorer": "Diomande",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "28",
+     "t": 28.0,
+     "team": 77,
+     "scorer": "Guruzeta",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "62",
+     "t": 65.0,
+     "team": 498,
+     "scorer": "Trincão",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "90+4",
+     "t": 97.0,
+     "team": 498,
+     "scorer": "Alisson",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046045/"
+  },
+  {
+   "id": 552030,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 678,
+   "away": 654,
+   "final": [
+    1,
+    2
+   ],
+   "half_time": [
+    0,
+    0
+   ],
+   "goals": [
+    {
+     "label": "52",
+     "t": 55.0,
+     "team": 654,
+     "scorer": "Martins",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "69",
+     "t": 72.0,
+     "team": 678,
+     "scorer": "Dolberg",
+     "penalty": true,
+     "own_goal": false
+    },
+    {
+     "label": "79",
+     "t": 82.0,
+     "team": 654,
+     "scorer": "Hezze",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046041/"
+  },
+  {
+   "id": 552050,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 524,
+   "away": 67,
+   "final": [
+    1,
+    1
+   ],
+   "half_time": [
+    1,
+    1
+   ],
+   "goals": [
+    {
+     "label": "8",
+     "t": 8.0,
+     "team": 524,
+     "scorer": "Vitinha",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "45+2",
+     "t": 47.0,
+     "team": 67,
+     "scorer": "Willock",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046029/"
+  },
+  {
+   "id": 552051,
+   "utc": "2026-01-28T20:00:00Z",
+   "home": 11034,
+   "away": 930,
+   "final": [
+    4,
+    1
+   ],
+   "half_time": [
+    1,
+    1
+   ],
+   "goals": [
+    {
+     "label": "17",
+     "t": 17.0,
+     "team": 11034,
+     "scorer": "Dragomir",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "44",
+     "t": 44.0,
+     "team": 930,
+     "scorer": "Chaloupek",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "53",
+     "t": 56.0,
+     "team": 11034,
+     "scorer": "Bruno",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "84",
+     "t": 87.0,
+     "team": 11034,
+     "scorer": "Anderson",
+     "penalty": false,
+     "own_goal": false
+    },
+    {
+     "label": "87",
+     "t": 90.0,
+     "team": 11034,
+     "scorer": "Oršić",
+     "penalty": false,
+     "own_goal": false
+    }
+   ],
+   "uefa_report": "https://www.uefa.com/uefachampionsleague/match/2046046/"
+  }
+ ]
+}

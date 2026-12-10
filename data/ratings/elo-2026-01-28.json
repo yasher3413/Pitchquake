@@ -1,0 +1,1662 @@
+{
+ "as_of": "2026-01-28T00:00:00+00:00",
+ "source": "pitchquake-elo",
+ "teams": [
+  {
+   "id": 57,
+   "name": "Arsenal FC",
+   "short": "Arsenal",
+   "tla": "ARS",
+   "elo": 1945.8,
+   "league": "PL",
+   "matches": 130
+  },
+  {
+   "id": 5,
+   "name": "FC Bayern München",
+   "short": "Bayern",
+   "tla": "FCB",
+   "elo": 1923.6,
+   "league": "BL1",
+   "matches": 120
+  },
+  {
+   "id": 524,
+   "name": "Paris Saint-Germain FC",
+   "short": "PSG",
+   "tla": "PSG",
+   "elo": 1878.9,
+   "league": "FL1",
+   "matches": 123
+  },
+  {
+   "id": 81,
+   "name": "FC Barcelona",
+   "short": "Barça",
+   "tla": "FCB",
+   "elo": 1874.9,
+   "league": "PD",
+   "matches": 128
+  },
+  {
+   "id": 86,
+   "name": "Real Madrid CF",
+   "short": "Real Madrid",
+   "tla": "RMA",
+   "elo": 1856.3,
+   "league": "PD",
+   "matches": 131
+  },
+  {
+   "id": 108,
+   "name": "FC Internazionale Milano",
+   "short": "Inter",
+   "tla": "INT",
+   "elo": 1828.5,
+   "league": "SA",
+   "matches": 128
+  },
+  {
+   "id": 78,
+   "name": "Club Atlético de Madrid",
+   "short": "Atleti",
+   "tla": "ATL",
+   "elo": 1823.8,
+   "league": "PD",
+   "matches": 124
+  },
+  {
+   "id": 498,
+   "name": "Sporting Clube de Portugal",
+   "short": "Sporting CP",
+   "tla": "SPO",
+   "elo": 1812.1,
+   "league": "PPL",
+   "matches": 104
+  },
+  {
+   "id": 64,
+   "name": "Liverpool FC",
+   "short": "Liverpool",
+   "tla": "LIV",
+   "elo": 1811.2,
+   "league": "PL",
+   "matches": 116
+  },
+  {
+   "id": 58,
+   "name": "Aston Villa FC",
+   "short": "Aston Villa",
+   "tla": "AVL",
+   "elo": 1811.0,
+   "league": "PL",
+   "matches": 111
+  },
+  {
+   "id": 65,
+   "name": "Manchester City FC",
+   "short": "Man City",
+   "tla": "MCI",
+   "elo": 1804.8,
+   "league": "PL",
+   "matches": 126
+  },
+  {
+   "id": 503,
+   "name": "FC Porto",
+   "short": "Porto",
+   "tla": "FCP",
+   "elo": 1792.4,
+   "league": "PPL",
+   "matches": 95
+  },
+  {
+   "id": 4,
+   "name": "Borussia Dortmund",
+   "short": "Dortmund",
+   "tla": "BVB",
+   "elo": 1789.4,
+   "league": "BL1",
+   "matches": 121
+  },
+  {
+   "id": 109,
+   "name": "Juventus FC",
+   "short": "Juventus",
+   "tla": "JUV",
+   "elo": 1780.5,
+   "league": "SA",
+   "matches": 115
+  },
+  {
+   "id": 61,
+   "name": "Chelsea FC",
+   "short": "Chelsea",
+   "tla": "CHE",
+   "elo": 1780.4,
+   "league": "PL",
+   "matches": 106
+  },
+  {
+   "id": 674,
+   "name": "PSV",
+   "short": "PSV",
+   "tla": "PSV",
+   "elo": 1779.1,
+   "league": "DED",
+   "matches": 115
+  },
+  {
+   "id": 98,
+   "name": "AC Milan",
+   "short": "Milan",
+   "tla": "MIL",
+   "elo": 1771.6,
+   "league": "SA",
+   "matches": 114
+  },
+  {
+   "id": 67,
+   "name": "Newcastle United FC",
+   "short": "Newcastle",
+   "tla": "NEW",
+   "elo": 1757.4,
+   "league": "PL",
+   "matches": 112
+  },
+  {
+   "id": 100,
+   "name": "AS Roma",
+   "short": "Roma",
+   "tla": "ROM",
+   "elo": 1751.0,
+   "league": "SA",
+   "matches": 98
+  },
+  {
+   "id": 1903,
+   "name": "Sport Lisboa e Benfica",
+   "short": "SL Benfica",
+   "tla": "BEN",
+   "elo": 1748.2,
+   "league": "PPL",
+   "matches": 112
+  },
+  {
+   "id": 102,
+   "name": "Atalanta BC",
+   "short": "Atalanta",
+   "tla": "ATA",
+   "elo": 1726.5,
+   "league": "SA",
+   "matches": 115
+  },
+  {
+   "id": 113,
+   "name": "SSC Napoli",
+   "short": "Napoli",
+   "tla": "NAP",
+   "elo": 1725.7,
+   "league": "SA",
+   "matches": 113
+  },
+  {
+   "id": 7397,
+   "name": "Como 1907",
+   "short": "Como 1907",
+   "tla": "COM",
+   "elo": 1719.2,
+   "league": "SA",
+   "matches": 60
+  },
+  {
+   "id": 10,
+   "name": "VfB Stuttgart",
+   "short": "Stuttgart",
+   "tla": "VFB",
+   "elo": 1707.7,
+   "league": "BL1",
+   "matches": 95
+  },
+  {
+   "id": 66,
+   "name": "Manchester United FC",
+   "short": "Man United",
+   "tla": "MUN",
+   "elo": 1706.8,
+   "league": "PL",
+   "matches": 105
+  },
+  {
+   "id": 3,
+   "name": "Bayer 04 Leverkusen",
+   "short": "Leverkusen",
+   "tla": "B04",
+   "elo": 1704.2,
+   "league": "BL1",
+   "matches": 103
+  },
+  {
+   "id": 397,
+   "name": "Brighton & Hove Albion FC",
+   "short": "Brighton Hove",
+   "tla": "BHA",
+   "elo": 1698.5,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 2,
+   "name": "TSG 1899 Hoffenheim",
+   "short": "Hoffenheim",
+   "tla": "TSG",
+   "elo": 1695.8,
+   "league": "BL1",
+   "matches": 87
+  },
+  {
+   "id": 546,
+   "name": "Racing Club de Lens",
+   "short": "RC Lens",
+   "tla": "RCL",
+   "elo": 1695.4,
+   "league": "FL1",
+   "matches": 93
+  },
+  {
+   "id": 516,
+   "name": "Olympique de Marseille",
+   "short": "Marseille",
+   "tla": "MAR",
+   "elo": 1694.6,
+   "league": "FL1",
+   "matches": 94
+  },
+  {
+   "id": 402,
+   "name": "Brentford FC",
+   "short": "Brentford",
+   "tla": "BRE",
+   "elo": 1691.1,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 90,
+   "name": "Real Betis Balompié",
+   "short": "Real Betis",
+   "tla": "BET",
+   "elo": 1687.2,
+   "league": "PD",
+   "matches": 97
+  },
+  {
+   "id": 1044,
+   "name": "AFC Bournemouth",
+   "short": "Bournemouth",
+   "tla": "BOU",
+   "elo": 1683.6,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 721,
+   "name": "RB Leipzig",
+   "short": "RB Leipzig",
+   "tla": "RBL",
+   "elo": 1683.0,
+   "league": "BL1",
+   "matches": 103
+  },
+  {
+   "id": 63,
+   "name": "Fulham FC",
+   "short": "Fulham",
+   "tla": "FUL",
+   "elo": 1682.3,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 523,
+   "name": "Olympique Lyonnais",
+   "short": "Olympique Lyon",
+   "tla": "LYO",
+   "elo": 1679.3,
+   "league": "FL1",
+   "matches": 87
+  },
+  {
+   "id": 62,
+   "name": "Everton FC",
+   "short": "Everton",
+   "tla": "EVE",
+   "elo": 1678.7,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 73,
+   "name": "Tottenham Hotspur FC",
+   "short": "Tottenham",
+   "tla": "TOT",
+   "elo": 1677.9,
+   "league": "PL",
+   "matches": 106
+  },
+  {
+   "id": 5613,
+   "name": "Sporting Clube de Braga",
+   "short": "Braga",
+   "tla": "SCB",
+   "elo": 1675.5,
+   "league": "PPL",
+   "matches": 93
+  },
+  {
+   "id": 558,
+   "name": "RC Celta de Vigo",
+   "short": "Celta",
+   "tla": "CEL",
+   "elo": 1674.9,
+   "league": "PD",
+   "matches": 97
+  },
+  {
+   "id": 71,
+   "name": "Sunderland AFC",
+   "short": "Sunderland",
+   "tla": "SUN",
+   "elo": 1668.6,
+   "league": "PL",
+   "matches": 23
+  },
+  {
+   "id": 675,
+   "name": "Feyenoord Rotterdam",
+   "short": "Feyenoord",
+   "tla": "FEY",
+   "elo": 1666.2,
+   "league": "DED",
+   "matches": 106
+  },
+  {
+   "id": 354,
+   "name": "Crystal Palace FC",
+   "short": "Crystal Palace",
+   "tla": "CRY",
+   "elo": 1663.4,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 341,
+   "name": "Leeds United FC",
+   "short": "Leeds United",
+   "tla": "LEE",
+   "elo": 1659.3,
+   "league": "PL",
+   "matches": 23
+  },
+  {
+   "id": 94,
+   "name": "Villarreal CF",
+   "short": "Villarreal",
+   "tla": "VIL",
+   "elo": 1658.4,
+   "league": "PD",
+   "matches": 103
+  },
+  {
+   "id": 351,
+   "name": "Nottingham Forest FC",
+   "short": "Nottingham",
+   "tla": "NOT",
+   "elo": 1656.1,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 521,
+   "name": "Lille OSC",
+   "short": "Lille",
+   "tla": "LIL",
+   "elo": 1649.9,
+   "league": "FL1",
+   "matches": 97
+  },
+  {
+   "id": 103,
+   "name": "Bologna FC 1909",
+   "short": "Bologna",
+   "tla": "BOL",
+   "elo": 1644.3,
+   "league": "SA",
+   "matches": 106
+  },
+  {
+   "id": 110,
+   "name": "SS Lazio",
+   "short": "Lazio",
+   "tla": "LAZ",
+   "elo": 1642.7,
+   "league": "SA",
+   "matches": 106
+  },
+  {
+   "id": 576,
+   "name": "RC Strasbourg Alsace",
+   "short": "Strasbourg",
+   "tla": "RC ",
+   "elo": 1642.0,
+   "league": "FL1",
+   "matches": 87
+  },
+  {
+   "id": 77,
+   "name": "Athletic Club",
+   "short": "Athletic",
+   "tla": "ATH",
+   "elo": 1641.6,
+   "league": "PD",
+   "matches": 104
+  },
+  {
+   "id": 678,
+   "name": "AFC Ajax",
+   "short": "Ajax",
+   "tla": "AJA",
+   "elo": 1636.4,
+   "league": "DED",
+   "matches": 95
+  },
+  {
+   "id": 17,
+   "name": "SC Freiburg",
+   "short": "Freiburg",
+   "tla": "SCF",
+   "elo": 1630.6,
+   "league": "BL1",
+   "matches": 87
+  },
+  {
+   "id": 92,
+   "name": "Real Sociedad de Fútbol",
+   "short": "Real Sociedad",
+   "tla": "RSO",
+   "elo": 1629.7,
+   "league": "PD",
+   "matches": 105
+  },
+  {
+   "id": 79,
+   "name": "CA Osasuna",
+   "short": "Osasuna",
+   "tla": "OSA",
+   "elo": 1626.2,
+   "league": "PD",
+   "matches": 97
+  },
+  {
+   "id": 80,
+   "name": "RCD Espanyol de Barcelona",
+   "short": "Espanyol",
+   "tla": "ESP",
+   "elo": 1625.0,
+   "league": "PD",
+   "matches": 59
+  },
+  {
+   "id": 529,
+   "name": "Stade Rennais FC 1901",
+   "short": "Stade Rennais",
+   "tla": "REN",
+   "elo": 1621.4,
+   "league": "FL1",
+   "matches": 87
+  },
+  {
+   "id": 1915,
+   "name": "NEC",
+   "short": "NEC",
+   "tla": "NEC",
+   "elo": 1620.7,
+   "league": "DED",
+   "matches": 87
+  },
+  {
+   "id": 511,
+   "name": "Toulouse FC",
+   "short": "Toulouse",
+   "tla": "TOU",
+   "elo": 1616.4,
+   "league": "FL1",
+   "matches": 87
+  },
+  {
+   "id": 95,
+   "name": "Valencia CF",
+   "short": "Valencia",
+   "tla": "VAL",
+   "elo": 1607.0,
+   "league": "PD",
+   "matches": 97
+  },
+  {
+   "id": 666,
+   "name": "FC Twente '65",
+   "short": "Twente",
+   "tla": "TWE",
+   "elo": 1604.5,
+   "league": "DED",
+   "matches": 88
+  },
+  {
+   "id": 285,
+   "name": "Elche CF",
+   "short": "Elche",
+   "tla": "ELC",
+   "elo": 1600.9,
+   "league": "PD",
+   "matches": 21
+  },
+  {
+   "id": 99,
+   "name": "ACF Fiorentina",
+   "short": "Fiorentina",
+   "tla": "FIO",
+   "elo": 1596.8,
+   "league": "SA",
+   "matches": 98
+  },
+  {
+   "id": 682,
+   "name": "AZ",
+   "short": "AZ",
+   "tla": "AZ",
+   "elo": 1592.5,
+   "league": "DED",
+   "matches": 88
+  },
+  {
+   "id": 19,
+   "name": "Eintracht Frankfurt",
+   "short": "Frankfurt",
+   "tla": "SGE",
+   "elo": 1592.3,
+   "league": "BL1",
+   "matches": 94
+  },
+  {
+   "id": 5531,
+   "name": "FC Famalicão",
+   "short": "Famalicão",
+   "tla": "FAM",
+   "elo": 1586.2,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 851,
+   "name": "Club Brugge KV",
+   "short": "Club Brugge",
+   "tla": "BRU",
+   "elo": 1585.0,
+   "league": null,
+   "matches": 19
+  },
+  {
+   "id": 563,
+   "name": "West Ham United FC",
+   "short": "West Ham",
+   "tla": "WHU",
+   "elo": 1582.5,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 107,
+   "name": "Genoa CFC",
+   "short": "Genoa",
+   "tla": "GEN",
+   "elo": 1581.3,
+   "league": "SA",
+   "matches": 98
+  },
+  {
+   "id": 15,
+   "name": "1. FSV Mainz 05",
+   "short": "Mainz",
+   "tla": "M05",
+   "elo": 1581.2,
+   "league": "BL1",
+   "matches": 87
+  },
+  {
+   "id": 89,
+   "name": "RCD Mallorca",
+   "short": "Mallorca",
+   "tla": "MAL",
+   "elo": 1580.7,
+   "league": "PD",
+   "matches": 97
+  },
+  {
+   "id": 87,
+   "name": "Rayo Vallecano de Madrid",
+   "short": "Rayo Vallecano",
+   "tla": "RAY",
+   "elo": 1580.2,
+   "league": "PD",
+   "matches": 97
+  },
+  {
+   "id": 745,
+   "name": "CD Leganés",
+   "short": "Leganés",
+   "tla": "LEG",
+   "elo": 1580.1,
+   "league": "PD",
+   "matches": 38
+  },
+  {
+   "id": 88,
+   "name": "Levante UD",
+   "short": "Levante",
+   "tla": "LEV",
+   "elo": 1578.8,
+   "league": "PD",
+   "matches": 20
+  },
+  {
+   "id": 522,
+   "name": "OGC Nice",
+   "short": "Nice",
+   "tla": "NIC",
+   "elo": 1578.4,
+   "league": "FL1",
+   "matches": 87
+  },
+  {
+   "id": 457,
+   "name": "US Cremonese",
+   "short": "Cremonese",
+   "tla": "CRE",
+   "elo": 1576.9,
+   "league": "SA",
+   "matches": 22
+  },
+  {
+   "id": 582,
+   "name": "GD Estoril Praia",
+   "short": "Estoril Praia",
+   "tla": "EST",
+   "elo": 1575.0,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 298,
+   "name": "Girona FC",
+   "short": "Girona",
+   "tla": "GIR",
+   "elo": 1574.7,
+   "league": "PD",
+   "matches": 105
+  },
+  {
+   "id": 548,
+   "name": "AS Monaco FC",
+   "short": "Monaco",
+   "tla": "ASM",
+   "elo": 1574.3,
+   "league": "FL1",
+   "matches": 104
+  },
+  {
+   "id": 263,
+   "name": "Deportivo Alavés",
+   "short": "Alavés",
+   "tla": "ALA",
+   "elo": 1573.4,
+   "league": "PD",
+   "matches": 97
+  },
+  {
+   "id": 28,
+   "name": "1. FC Union Berlin",
+   "short": "Union Berlin",
+   "tla": "UNB",
+   "elo": 1573.4,
+   "league": "BL1",
+   "matches": 92
+  },
+  {
+   "id": 115,
+   "name": "Udinese Calcio",
+   "short": "Udinese",
+   "tla": "UDI",
+   "elo": 1568.9,
+   "league": "SA",
+   "matches": 98
+  },
+  {
+   "id": 7,
+   "name": "Hamburger SV",
+   "short": "HSV",
+   "tla": "HSV",
+   "elo": 1568.2,
+   "league": "BL1",
+   "matches": 18
+  },
+  {
+   "id": 525,
+   "name": "FC Lorient",
+   "short": "Lorient",
+   "tla": "FCL",
+   "elo": 1567.8,
+   "league": "FL1",
+   "matches": 53
+  },
+  {
+   "id": 559,
+   "name": "Sevilla FC",
+   "short": "Sevilla FC",
+   "tla": "SEV",
+   "elo": 1566.4,
+   "league": "PD",
+   "matches": 103
+  },
+  {
+   "id": 5533,
+   "name": "Gil Vicente FC",
+   "short": "Gil Vicente",
+   "tla": "GIL",
+   "elo": 1564.5,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 12,
+   "name": "SV Werder Bremen",
+   "short": "Bremen",
+   "tla": "SVW",
+   "elo": 1564.3,
+   "league": "BL1",
+   "matches": 87
+  },
+  {
+   "id": 104,
+   "name": "Cagliari Calcio",
+   "short": "Cagliari",
+   "tla": "CAG",
+   "elo": 1564.3,
+   "league": "SA",
+   "matches": 98
+  },
+  {
+   "id": 676,
+   "name": "FC Utrecht",
+   "short": "Utrecht",
+   "tla": "UTR",
+   "elo": 1563.4,
+   "league": "DED",
+   "matches": 87
+  },
+  {
+   "id": 18,
+   "name": "Borussia Mönchengladbach",
+   "short": "M'gladbach",
+   "tla": "BMG",
+   "elo": 1561.8,
+   "league": "BL1",
+   "matches": 87
+  },
+  {
+   "id": 512,
+   "name": "Stade Brestois 29",
+   "short": "Brest",
+   "tla": "BRE",
+   "elo": 1560.8,
+   "league": "FL1",
+   "matches": 97
+  },
+  {
+   "id": 264,
+   "name": "Cádiz CF",
+   "short": "Cádiz CF",
+   "tla": "CAD",
+   "elo": 1558.4,
+   "league": "PD",
+   "matches": 38
+  },
+  {
+   "id": 16,
+   "name": "FC Augsburg",
+   "short": "Augsburg",
+   "tla": "FCA",
+   "elo": 1558.4,
+   "league": "BL1",
+   "matches": 87
+  },
+  {
+   "id": 471,
+   "name": "US Sassuolo Calcio",
+   "short": "Sassuolo",
+   "tla": "SAS",
+   "elo": 1558.0,
+   "league": "SA",
+   "matches": 60
+  },
+  {
+   "id": 586,
+   "name": "Torino FC",
+   "short": "Torino",
+   "tla": "TOR",
+   "elo": 1557.4,
+   "league": "SA",
+   "matches": 98
+  },
+  {
+   "id": 389,
+   "name": "Luton Town FC",
+   "short": "Luton Town",
+   "tla": "LUT",
+   "elo": 1557.3,
+   "league": "PL",
+   "matches": 38
+  },
+  {
+   "id": 112,
+   "name": "Parma Calcio 1913",
+   "short": "Parma",
+   "tla": "PAR",
+   "elo": 1556.7,
+   "league": "SA",
+   "matches": 60
+  },
+  {
+   "id": 11,
+   "name": "VfL Wolfsburg",
+   "short": "Wolfsburg",
+   "tla": "WOB",
+   "elo": 1556.3,
+   "league": "BL1",
+   "matches": 87
+  },
+  {
+   "id": 5543,
+   "name": "Vitória SC",
+   "short": "Vitória SC",
+   "tla": "GUI",
+   "elo": 1554.8,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 82,
+   "name": "Getafe CF",
+   "short": "Getafe",
+   "tla": "GET",
+   "elo": 1553.6,
+   "league": "PD",
+   "matches": 97
+  },
+  {
+   "id": 470,
+   "name": "Frosinone Calcio",
+   "short": "Frosinone",
+   "tla": "FRO",
+   "elo": 1552.8,
+   "league": "SA",
+   "matches": 38
+  },
+  {
+   "id": 583,
+   "name": "Moreirense FC",
+   "short": "Moreirense",
+   "tla": "MOR",
+   "elo": 1550.5,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 610,
+   "name": "Galatasaray SK",
+   "short": "Galatasaray",
+   "tla": "GAL",
+   "elo": 1544.2,
+   "league": null,
+   "matches": 13
+  },
+  {
+   "id": 487,
+   "name": "AC Pisa 1909",
+   "short": "AC Pisa",
+   "tla": "PIS",
+   "elo": 1541.8,
+   "league": "SA",
+   "matches": 22
+  },
+  {
+   "id": 6806,
+   "name": "Sparta Rotterdam",
+   "short": "Sparta",
+   "tla": "SPA",
+   "elo": 1541.0,
+   "league": "DED",
+   "matches": 88
+  },
+  {
+   "id": 1,
+   "name": "1. FC Köln",
+   "short": "1. FC Köln",
+   "tla": "KOE",
+   "elo": 1540.8,
+   "league": "BL1",
+   "matches": 53
+  },
+  {
+   "id": 654,
+   "name": "PAE Olympiakos SFP",
+   "short": "Olympiakos",
+   "tla": "OLY",
+   "elo": 1540.7,
+   "league": null,
+   "matches": 7
+  },
+  {
+   "id": 267,
+   "name": "UD Almería",
+   "short": "Almería",
+   "tla": "ALM",
+   "elo": 1539.7,
+   "league": "PD",
+   "matches": 38
+  },
+  {
+   "id": 677,
+   "name": "FC Groningen",
+   "short": "Groningen",
+   "tla": "GRO",
+   "elo": 1537.3,
+   "league": "DED",
+   "matches": 54
+  },
+  {
+   "id": 454,
+   "name": "Venezia FC",
+   "short": "Venezia FC",
+   "tla": "VEN",
+   "elo": 1536.8,
+   "league": "SA",
+   "matches": 38
+  },
+  {
+   "id": 1045,
+   "name": "Paris FC",
+   "short": "Paris FC",
+   "tla": "PFC",
+   "elo": 1534.5,
+   "league": "FL1",
+   "matches": 19
+  },
+  {
+   "id": 1048,
+   "name": "Real Oviedo",
+   "short": "Real Oviedo",
+   "tla": "OVI",
+   "elo": 1534.2,
+   "league": "PD",
+   "matches": 21
+  },
+  {
+   "id": 755,
+   "name": "GNK Dinamo Zagreb",
+   "short": "Dinamo Zagreb",
+   "tla": "DIN",
+   "elo": 1533.9,
+   "league": null,
+   "matches": 8
+  },
+  {
+   "id": 732,
+   "name": "Celtic FC",
+   "short": "Celtic",
+   "tla": "CEL",
+   "elo": 1532.8,
+   "league": null,
+   "matches": 16
+  },
+  {
+   "id": 532,
+   "name": "Angers SCO",
+   "short": "Angers SCO",
+   "tla": "ANG",
+   "elo": 1531.9,
+   "league": "FL1",
+   "matches": 53
+  },
+  {
+   "id": 328,
+   "name": "Burnley FC",
+   "short": "Burnley",
+   "tla": "BUR",
+   "elo": 1530.1,
+   "league": "PL",
+   "matches": 61
+  },
+  {
+   "id": 673,
+   "name": "SC Heerenveen",
+   "short": "Heerenveen",
+   "tla": "HEE",
+   "elo": 1526.9,
+   "league": "DED",
+   "matches": 87
+  },
+  {
+   "id": 275,
+   "name": "UD Las Palmas",
+   "short": "Las Palmas",
+   "tla": "LPA",
+   "elo": 1526.5,
+   "league": "PD",
+   "matches": 76
+  },
+  {
+   "id": 720,
+   "name": "Holstein Kiel",
+   "short": "Holstein Kiel",
+   "tla": "KSV",
+   "elo": 1526.2,
+   "league": "BL1",
+   "matches": 34
+  },
+  {
+   "id": 83,
+   "name": "Granada CF",
+   "short": "Granada",
+   "tla": "GRA",
+   "elo": 1524.7,
+   "league": "PD",
+   "matches": 38
+  },
+  {
+   "id": 338,
+   "name": "Leicester City FC",
+   "short": "Leicester City",
+   "tla": "LEI",
+   "elo": 1523.8,
+   "league": "PL",
+   "matches": 38
+  },
+  {
+   "id": 611,
+   "name": "Qarabağ Ağdam FK",
+   "short": "Qarabağ Ağdam",
+   "tla": "QAR",
+   "elo": 1523.1,
+   "league": null,
+   "matches": 7
+  },
+  {
+   "id": 349,
+   "name": "Ipswich Town FC",
+   "short": "Ipswich Town",
+   "tla": "IPS",
+   "elo": 1522.3,
+   "league": "PL",
+   "matches": 38
+  },
+  {
+   "id": 718,
+   "name": "Go Ahead Eagles",
+   "short": "Go Ahead",
+   "tla": "GOA",
+   "elo": 1520.6,
+   "league": "DED",
+   "matches": 87
+  },
+  {
+   "id": 1876,
+   "name": "FC København",
+   "short": "København",
+   "tla": "KOB",
+   "elo": 1520.4,
+   "league": null,
+   "matches": 15
+  },
+  {
+   "id": 76,
+   "name": "Wolverhampton Wanderers FC",
+   "short": "Wolverhampton",
+   "tla": "WOL",
+   "elo": 1519.5,
+   "league": "PL",
+   "matches": 99
+  },
+  {
+   "id": 5721,
+   "name": "FK Bodø/Glimt",
+   "short": "Bodø/Glimt",
+   "tla": "FK",
+   "elo": 1519.2,
+   "league": null,
+   "matches": 7
+  },
+  {
+   "id": 445,
+   "name": "Empoli FC",
+   "short": "Empoli",
+   "tla": "EMP",
+   "elo": 1516.7,
+   "league": "SA",
+   "matches": 76
+  },
+  {
+   "id": 5530,
+   "name": "CD Santa Clara",
+   "short": "Santa Clara",
+   "tla": "CD ",
+   "elo": 1513.9,
+   "league": "PPL",
+   "matches": 53
+  },
+  {
+   "id": 533,
+   "name": "Le Havre AC",
+   "short": "Le Havre",
+   "tla": "HAC",
+   "elo": 1512.6,
+   "league": "FL1",
+   "matches": 87
+  },
+  {
+   "id": 7822,
+   "name": "FC Alverca",
+   "short": "Alverca",
+   "tla": "ALV",
+   "elo": 1512.5,
+   "league": "PPL",
+   "matches": 19
+  },
+  {
+   "id": 356,
+   "name": "Sheffield United FC",
+   "short": "Sheffield Utd",
+   "tla": "SHE",
+   "elo": 1510.5,
+   "league": "PL",
+   "matches": 38
+  },
+  {
+   "id": 3929,
+   "name": "Royale Union Saint-Gilloise",
+   "short": "Union SG",
+   "tla": "USG",
+   "elo": 1509.6,
+   "league": null,
+   "matches": 7
+  },
+  {
+   "id": 547,
+   "name": "Stade de Reims",
+   "short": "Stade de Reims",
+   "tla": "SDR",
+   "elo": 1509.2,
+   "league": "FL1",
+   "matches": 68
+  },
+  {
+   "id": 1887,
+   "name": "FK Shakhtar Donetsk",
+   "short": "Shaktar",
+   "tla": "SHD",
+   "elo": 1507.1,
+   "league": null,
+   "matches": 14
+  },
+  {
+   "id": 11034,
+   "name": "Paphos FC",
+   "short": "Paphos FC",
+   "tla": "AEP",
+   "elo": 1506.4,
+   "league": null,
+   "matches": 7
+  },
+  {
+   "id": 20,
+   "name": "FC St. Pauli 1910",
+   "short": "St. Pauli",
+   "tla": "STP",
+   "elo": 1503.5,
+   "league": "BL1",
+   "matches": 53
+  },
+  {
+   "id": 684,
+   "name": "PEC Zwolle",
+   "short": "Zwolle",
+   "tla": "ZWO",
+   "elo": 1502.8,
+   "league": "DED",
+   "matches": 88
+  },
+  {
+   "id": 36,
+   "name": "VfL Bochum 1848",
+   "short": "Bochum",
+   "tla": "BOC",
+   "elo": 1499.3,
+   "league": "BL1",
+   "matches": 67
+  },
+  {
+   "id": 519,
+   "name": "AJ Auxerre",
+   "short": "Auxerre",
+   "tla": "AJA",
+   "elo": 1498.4,
+   "league": "FL1",
+   "matches": 53
+  },
+  {
+   "id": 1920,
+   "name": "Fortuna Sittard",
+   "short": "Sittard",
+   "tla": "SIT",
+   "elo": 1497.2,
+   "league": "DED",
+   "matches": 88
+  },
+  {
+   "id": 5890,
+   "name": "US Lecce",
+   "short": "Lecce",
+   "tla": "USL",
+   "elo": 1497.0,
+   "league": "SA",
+   "matches": 98
+  },
+  {
+   "id": 55,
+   "name": "SV Darmstadt 98",
+   "short": "Darmstadt",
+   "tla": "SVD",
+   "elo": 1495.3,
+   "league": "BL1",
+   "matches": 34
+  },
+  {
+   "id": 5529,
+   "name": "CD Nacional",
+   "short": "CD Nacional",
+   "tla": "CDN",
+   "elo": 1495.2,
+   "league": "PPL",
+   "matches": 53
+  },
+  {
+   "id": 527,
+   "name": "AS Saint-Étienne",
+   "short": "Saint-Étienne",
+   "tla": "ASS",
+   "elo": 1493.7,
+   "league": "FL1",
+   "matches": 33
+  },
+  {
+   "id": 2021,
+   "name": "SK Sturm Graz",
+   "short": "Sturm Graz",
+   "tla": "STU",
+   "elo": 1493.1,
+   "league": null,
+   "matches": 8
+  },
+  {
+   "id": 541,
+   "name": "Clermont Foot 63",
+   "short": "Clermont Foot",
+   "tla": "CLF",
+   "elo": 1490.5,
+   "league": "FL1",
+   "matches": 34
+  },
+  {
+   "id": 496,
+   "name": "Rio Ave FC",
+   "short": "Rio Ave",
+   "tla": "RIO",
+   "elo": 1488.7,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 455,
+   "name": "US Salernitana 1919",
+   "short": "Salernitana",
+   "tla": "SAL",
+   "elo": 1487.7,
+   "league": "SA",
+   "matches": 38
+  },
+  {
+   "id": 450,
+   "name": "Hellas Verona FC",
+   "short": "Verona",
+   "tla": "HVE",
+   "elo": 1484.5,
+   "league": "SA",
+   "matches": 98
+  },
+  {
+   "id": 340,
+   "name": "Southampton FC",
+   "short": "Southampton",
+   "tla": "SOU",
+   "elo": 1483.3,
+   "league": "PL",
+   "matches": 38
+  },
+  {
+   "id": 907,
+   "name": "AC Sparta Praha",
+   "short": "Sparta Praha",
+   "tla": "SPP",
+   "elo": 1482.8,
+   "league": null,
+   "matches": 8
+  },
+  {
+   "id": 930,
+   "name": "SK Slavia Praha",
+   "short": "Slavia Praha",
+   "tla": "SLP",
+   "elo": 1482.5,
+   "league": null,
+   "matches": 7
+  },
+  {
+   "id": 7283,
+   "name": "FK Crvena Zvezda",
+   "short": "Crvena Zvedza",
+   "tla": "CRV",
+   "elo": 1482.0,
+   "league": null,
+   "matches": 14
+  },
+  {
+   "id": 5601,
+   "name": "Portimonense SC",
+   "short": "Portimonense",
+   "tla": "PSC",
+   "elo": 1481.1,
+   "league": "PPL",
+   "matches": 34
+  },
+  {
+   "id": 1912,
+   "name": "Telstar 1963",
+   "short": "Telstar",
+   "tla": "TEL",
+   "elo": 1479.4,
+   "league": "DED",
+   "matches": 20
+  },
+  {
+   "id": 44,
+   "name": "1. FC Heidenheim 1846",
+   "short": "Heidenheim",
+   "tla": "HEI",
+   "elo": 1473.2,
+   "league": "BL1",
+   "matches": 87
+  },
+  {
+   "id": 1864,
+   "name": "Royal Antwerp FC",
+   "short": "Antwerp FC",
+   "tla": "ANT",
+   "elo": 1469.1,
+   "league": null,
+   "matches": 6
+  },
+  {
+   "id": 5589,
+   "name": "FC Vizela",
+   "short": "Vizela",
+   "tla": "VIZ",
+   "elo": 1467.2,
+   "league": "PPL",
+   "matches": 34
+  },
+  {
+   "id": 543,
+   "name": "FC Nantes",
+   "short": "Nantes",
+   "tla": "NAN",
+   "elo": 1465.5,
+   "league": "FL1",
+   "matches": 87
+  },
+  {
+   "id": 5602,
+   "name": "SC Farense",
+   "short": "Farense",
+   "tla": "FAR",
+   "elo": 1462.6,
+   "league": "PPL",
+   "matches": 68
+  },
+  {
+   "id": 670,
+   "name": "SBV Excelsior",
+   "short": "Excelsior",
+   "tla": "EXC",
+   "elo": 1458.9,
+   "league": "DED",
+   "matches": 54
+  },
+  {
+   "id": 545,
+   "name": "FC Metz",
+   "short": "FC Metz",
+   "tla": "FCM",
+   "elo": 1458.4,
+   "league": "FL1",
+   "matches": 53
+  },
+  {
+   "id": 6618,
+   "name": "Casa Pia AC",
+   "short": "Casa Pia",
+   "tla": "CAS",
+   "elo": 1457.9,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 712,
+   "name": "FC Arouca",
+   "short": "Arouca",
+   "tla": "FCA",
+   "elo": 1457.6,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 5911,
+   "name": "AC Monza",
+   "short": "Monza",
+   "tla": "MON",
+   "elo": 1455.1,
+   "league": "SA",
+   "matches": 76
+  },
+  {
+   "id": 9136,
+   "name": "CF Estrela da Amadora",
+   "short": "Amadora",
+   "tla": "AMA",
+   "elo": 1454.6,
+   "league": "PPL",
+   "matches": 87
+  },
+  {
+   "id": 1049,
+   "name": "CD Tondela",
+   "short": "Tondela",
+   "tla": "TON",
+   "elo": 1452.4,
+   "league": "PPL",
+   "matches": 19
+  },
+  {
+   "id": 250,
+   "name": "Real Valladolid CF",
+   "short": "Valladolid",
+   "tla": "VDD",
+   "elo": 1450.6,
+   "league": "PD",
+   "matches": 38
+  },
+  {
+   "id": 1103,
+   "name": "GD Chaves",
+   "short": "Chaves",
+   "tla": "CHA",
+   "elo": 1450.3,
+   "league": "PPL",
+   "matches": 34
+  },
+  {
+   "id": 683,
+   "name": "RKC Waalwijk",
+   "short": "RKC",
+   "tla": "RKC",
+   "elo": 1449.3,
+   "league": "DED",
+   "matches": 68
+  },
+  {
+   "id": 1877,
+   "name": "FC Red Bull Salzburg",
+   "short": "RB Salzburg",
+   "tla": "RBS",
+   "elo": 1447.0,
+   "league": null,
+   "matches": 14
+  },
+  {
+   "id": 679,
+   "name": "SBV Vitesse",
+   "short": "Vitesse",
+   "tla": "VIT",
+   "elo": 1442.9,
+   "league": "DED",
+   "matches": 34
+  },
+  {
+   "id": 681,
+   "name": "NAC Breda",
+   "short": "NAC",
+   "tla": "NAC",
+   "elo": 1429.2,
+   "league": "DED",
+   "matches": 54
+  },
+  {
+   "id": 7509,
+   "name": "ŠK Slovan Bratislava",
+   "short": "Sl. Bratislava",
+   "tla": "SBA",
+   "elo": 1426.9,
+   "league": null,
+   "matches": 8
+  },
+  {
+   "id": 10601,
+   "name": "FK Kairat",
+   "short": "FK Kairat",
+   "tla": "KAI",
+   "elo": 1425.7,
+   "league": null,
+   "matches": 7
+  },
+  {
+   "id": 672,
+   "name": "Willem II Tilburg",
+   "short": "Willem II",
+   "tla": "WII",
+   "elo": 1425.6,
+   "league": "DED",
+   "matches": 34
+  },
+  {
+   "id": 1871,
+   "name": "BSC Young Boys",
+   "short": "Young Boys",
+   "tla": "YOB",
+   "elo": 1423.7,
+   "league": null,
+   "matches": 14
+  },
+  {
+   "id": 518,
+   "name": "Montpellier HSC",
+   "short": "Montpellier",
+   "tla": "MON",
+   "elo": 1420.6,
+   "league": "FL1",
+   "matches": 67
+  },
+  {
+   "id": 671,
+   "name": "Heracles Almelo",
+   "short": "Heracles",
+   "tla": "HER",
+   "elo": 1420.0,
+   "league": "DED",
+   "matches": 88
+  },
+  {
+   "id": 1911,
+   "name": "Almere City FC",
+   "short": "Almere City",
+   "tla": "ALM",
+   "elo": 1417.3,
+   "league": "DED",
+   "matches": 68
+  },
+  {
+   "id": 810,
+   "name": "Boavista FC",
+   "short": "Boavista",
+   "tla": "BOA",
+   "elo": 1413.3,
+   "league": "PPL",
+   "matches": 68
+  },
+  {
+   "id": 1919,
+   "name": "FC Volendam",
+   "short": "Volendam",
+   "tla": "VOL",
+   "elo": 1408.7,
+   "league": "DED",
+   "matches": 54
+  },
+  {
+   "id": 10340,
+   "name": "AVS",
+   "short": "AVS",
+   "tla": "AVS",
+   "elo": 1349.3,
+   "league": "PPL",
+   "matches": 53
+  }
+ ]
+}

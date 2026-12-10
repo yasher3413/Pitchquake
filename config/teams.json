@@ -1,0 +1,275 @@
+{
+ "_note": "Display codes, short names and a single neutral color chip per club, keyed by football-data.org team id. Codes are our own three-letter abbreviations (football-data's TLAs collide, e.g. Barcelona and Bayern are both FCB). Colors are flat chips, never crests.",
+ "teams": {
+  "678": {
+   "code": "AJA",
+   "name": "Ajax",
+   "color": "#D2122E"
+  },
+  "548": {
+   "code": "MON",
+   "name": "Monaco",
+   "color": "#E51B22"
+  },
+  "100": {
+   "code": "ROM",
+   "name": "Roma",
+   "color": "#8E1F2F"
+  },
+  "57": {
+   "code": "ARS",
+   "name": "Arsenal",
+   "color": "#EF0107"
+  },
+  "58": {
+   "code": "AVL",
+   "name": "Aston Villa",
+   "color": "#670E36"
+  },
+  "102": {
+   "code": "ATA",
+   "name": "Atalanta",
+   "color": "#1E71B8"
+  },
+  "77": {
+   "code": "ATH",
+   "name": "Athletic Club",
+   "color": "#EE2523"
+  },
+  "3": {
+   "code": "LEV",
+   "name": "Leverkusen",
+   "color": "#E32221"
+  },
+  "4": {
+   "code": "DOR",
+   "name": "Dortmund",
+   "color": "#FDE100"
+  },
+  "61": {
+   "code": "CHE",
+   "name": "Chelsea",
+   "color": "#034694"
+  },
+  "78": {
+   "code": "ATM",
+   "name": "Atlético",
+   "color": "#CB3524"
+  },
+  "851": {
+   "code": "BRU",
+   "name": "Club Brugge",
+   "color": "#0078C1"
+  },
+  "7397": {
+   "code": "COM",
+   "name": "Como",
+   "color": "#1B3F8B"
+  },
+  "19": {
+   "code": "FRA",
+   "name": "Frankfurt",
+   "color": "#E1000F"
+  },
+  "81": {
+   "code": "BAR",
+   "name": "Barcelona",
+   "color": "#A50044"
+  },
+  "5": {
+   "code": "BAY",
+   "name": "Bayern",
+   "color": "#DC052D"
+  },
+  "108": {
+   "code": "INT",
+   "name": "Inter",
+   "color": "#0068A8"
+  },
+  "1876": {
+   "code": "COP",
+   "name": "Copenhagen",
+   "color": "#1D3F8A"
+  },
+  "503": {
+   "code": "POR",
+   "name": "Porto",
+   "color": "#00428C"
+  },
+  "5721": {
+   "code": "BOD",
+   "name": "Bodø/Glimt",
+   "color": "#FFD200"
+  },
+  "10601": {
+   "code": "KAI",
+   "name": "Kairat",
+   "color": "#F6C700"
+  },
+  "1887": {
+   "code": "SHA",
+   "name": "Shakhtar",
+   "color": "#F26522"
+  },
+  "613": {
+   "code": "FEN",
+   "name": "Fenerbahçe",
+   "color": "#FFED00"
+  },
+  "675": {
+   "code": "FEY",
+   "name": "Feyenoord",
+   "color": "#E2001A"
+  },
+  "610": {
+   "code": "GAL",
+   "name": "Galatasaray",
+   "color": "#FDB912"
+  },
+  "109": {
+   "code": "JUV",
+   "name": "Juventus",
+   "color": "#E8E8E8"
+  },
+  "2016": {
+   "code": "LAS",
+   "name": "LASK",
+   "color": "#E8E8E8"
+  },
+  "521": {
+   "code": "LIL",
+   "name": "Lille",
+   "color": "#E01E13"
+  },
+  "64": {
+   "code": "LIV",
+   "name": "Liverpool",
+   "color": "#C8102E"
+  },
+  "65": {
+   "code": "MCI",
+   "name": "Man City",
+   "color": "#6CABDD"
+  },
+  "66": {
+   "code": "MUN",
+   "name": "Man United",
+   "color": "#DA291C"
+  },
+  "67": {
+   "code": "NEW",
+   "name": "Newcastle",
+   "color": "#E8E8E8"
+  },
+  "516": {
+   "code": "MAR",
+   "name": "Marseille",
+   "color": "#2FAEE0"
+  },
+  "1899": {
+   "code": "AEK",
+   "name": "AEK Athens",
+   "color": "#FFDD00"
+  },
+  "654": {
+   "code": "OLY",
+   "name": "Olympiacos",
+   "color": "#ED1C24"
+  },
+  "674": {
+   "code": "PSV",
+   "name": "PSV",
+   "color": "#ED1C24"
+  },
+  "11034": {
+   "code": "PAF",
+   "name": "Pafos",
+   "color": "#1B4D9C"
+  },
+  "524": {
+   "code": "PSG",
+   "name": "Paris",
+   "color": "#004170"
+  },
+  "611": {
+   "code": "QAR",
+   "name": "Qarabağ",
+   "color": "#E8E8E8"
+  },
+  "721": {
+   "code": "RBL",
+   "name": "Leipzig",
+   "color": "#DD0741"
+  },
+  "546": {
+   "code": "LEN",
+   "name": "Lens",
+   "color": "#FFD200"
+  },
+  "90": {
+   "code": "BET",
+   "name": "Real Betis",
+   "color": "#00954C"
+  },
+  "86": {
+   "code": "RMA",
+   "name": "Real Madrid",
+   "color": "#FEBE10"
+  },
+  "3929": {
+   "code": "USG",
+   "name": "Union SG",
+   "color": "#FFD100"
+  },
+  "930": {
+   "code": "SLA",
+   "name": "Slavia Prague",
+   "color": "#E2001A"
+  },
+  "113": {
+   "code": "NAP",
+   "name": "Napoli",
+   "color": "#12A0D7"
+  },
+  "10233": {
+   "code": "SAB",
+   "name": "Sabah",
+   "color": "#E8E8E8"
+  },
+  "1903": {
+   "code": "BEN",
+   "name": "Benfica",
+   "color": "#E83030"
+  },
+  "498": {
+   "code": "SCP",
+   "name": "Sporting CP",
+   "color": "#008057"
+  },
+  "73": {
+   "code": "TOT",
+   "name": "Tottenham",
+   "color": "#E8E8E8"
+  },
+  "10": {
+   "code": "STU",
+   "name": "Stuttgart",
+   "color": "#E32219"
+  },
+  "5720": {
+   "code": "VIK",
+   "name": "Viking",
+   "color": "#003DA5"
+  },
+  "94": {
+   "code": "VIL",
+   "name": "Villarreal",
+   "color": "#FFE667"
+  },
+  "7509": {
+   "code": "SLO",
+   "name": "Slovan",
+   "color": "#2A6EBB"
+  }
+ }
+}

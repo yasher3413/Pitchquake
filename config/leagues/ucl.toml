@@ -1,0 +1,67 @@
+# UEFA Champions League, league phase.
+# Rules: Regulations of the UEFA Champions League 2026/27, Articles 17 and 18.
+# https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-18-Equality-of-points-league-phase-Online
+
+key = "ucl"
+name = "Champions League"
+short = "UCL"
+provider = "football-data"
+competition = "CL"          # football-data.org competition code
+stage = "LEAGUE_STAGE"      # only league phase matches count toward the table
+teams = 36
+points_win = 3
+points_draw = 1
+# Home advantage in the match model applies (no neutral venues in this phase).
+neutral = false
+
+# Final positions map to outcome tiers (Article 17.04). Tiers listed here are
+# disjoint and cover the table; they are what the simulator counts.
+[[tiers]]
+key = "r16"
+label = "Round of 16"
+short = "R16"
+from = 1
+to = 8
+
+[[tiers]]
+key = "playoff"
+label = "Knockout play-off"
+short = "Play-off"
+from = 9
+to = 24
+
+[[tiers]]
+key = "out"
+label = "Eliminated"
+short = "Out"
+from = 25
+to = 36
+
+# Article 18.01, in order, applied once all league phase matches are played.
+# "lots" only separates teams equal on every criterion, including coefficient.
+[tiebreak]
+final = [
+  "points",
+  "goal_difference",
+  "goals_for",
+  "away_goals_for",
+  "wins",
+  "away_wins",
+  "opponent_points",
+  "opponent_goal_difference",
+  "opponent_goals_for",
+  "disciplinary_points",
+  "coefficient",
+  "lots",
+]
+# Table shown between matchdays 1 and 7: criteria a to e, then equal ranking
+# ordered alphabetically by abbreviated name (UEFA, 9 December 2026).
+interim = [
+  "points",
+  "goal_difference",
+  "goals_for",
+  "away_goals_for",
+  "wins",
+  "away_wins",
+  "alphabetical",
+]

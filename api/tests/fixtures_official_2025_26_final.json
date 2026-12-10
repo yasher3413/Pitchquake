@@ -1,0 +1,257 @@
+{
+ "source": "football-data.org /competitions/CL/standings?season=2025",
+ "order": [
+  {
+   "id": 57,
+   "name": "Arsenal",
+   "points": 24,
+   "gd": 19,
+   "gf": 23
+  },
+  {
+   "id": 5,
+   "name": "Bayern",
+   "points": 21,
+   "gd": 14,
+   "gf": 22
+  },
+  {
+   "id": 64,
+   "name": "Liverpool",
+   "points": 18,
+   "gd": 12,
+   "gf": 20
+  },
+  {
+   "id": 73,
+   "name": "Tottenham",
+   "points": 17,
+   "gd": 10,
+   "gf": 17
+  },
+  {
+   "id": 81,
+   "name": "Barça",
+   "points": 16,
+   "gd": 8,
+   "gf": 22
+  },
+  {
+   "id": 61,
+   "name": "Chelsea",
+   "points": 16,
+   "gd": 7,
+   "gf": 17
+  },
+  {
+   "id": 498,
+   "name": "Sporting CP",
+   "points": 16,
+   "gd": 6,
+   "gf": 17
+  },
+  {
+   "id": 65,
+   "name": "Man City",
+   "points": 16,
+   "gd": 6,
+   "gf": 15
+  },
+  {
+   "id": 86,
+   "name": "Real Madrid",
+   "points": 15,
+   "gd": 9,
+   "gf": 21
+  },
+  {
+   "id": 108,
+   "name": "Inter",
+   "points": 15,
+   "gd": 8,
+   "gf": 15
+  },
+  {
+   "id": 524,
+   "name": "PSG",
+   "points": 14,
+   "gd": 10,
+   "gf": 21
+  },
+  {
+   "id": 67,
+   "name": "Newcastle",
+   "points": 14,
+   "gd": 10,
+   "gf": 17
+  },
+  {
+   "id": 109,
+   "name": "Juventus",
+   "points": 13,
+   "gd": 4,
+   "gf": 14
+  },
+  {
+   "id": 78,
+   "name": "Atleti",
+   "points": 13,
+   "gd": 2,
+   "gf": 17
+  },
+  {
+   "id": 102,
+   "name": "Atalanta",
+   "points": 13,
+   "gd": 0,
+   "gf": 10
+  },
+  {
+   "id": 3,
+   "name": "Leverkusen",
+   "points": 12,
+   "gd": -1,
+   "gf": 13
+  },
+  {
+   "id": 4,
+   "name": "Dortmund",
+   "points": 11,
+   "gd": 2,
+   "gf": 19
+  },
+  {
+   "id": 654,
+   "name": "Olympiakos",
+   "points": 11,
+   "gd": -4,
+   "gf": 10
+  },
+  {
+   "id": 851,
+   "name": "Club Brugge",
+   "points": 10,
+   "gd": -2,
+   "gf": 15
+  },
+  {
+   "id": 610,
+   "name": "Galatasaray",
+   "points": 10,
+   "gd": -2,
+   "gf": 9
+  },
+  {
+   "id": 548,
+   "name": "Monaco",
+   "points": 10,
+   "gd": -6,
+   "gf": 8
+  },
+  {
+   "id": 611,
+   "name": "Qarabağ Ağdam",
+   "points": 10,
+   "gd": -8,
+   "gf": 13
+  },
+  {
+   "id": 5721,
+   "name": "Bodø/Glimt",
+   "points": 9,
+   "gd": -1,
+   "gf": 14
+  },
+  {
+   "id": 1903,
+   "name": "SL Benfica",
+   "points": 9,
+   "gd": -2,
+   "gf": 10
+  },
+  {
+   "id": 516,
+   "name": "Marseille",
+   "points": 9,
+   "gd": -3,
+   "gf": 11
+  },
+  {
+   "id": 11034,
+   "name": "Paphos FC",
+   "points": 9,
+   "gd": -3,
+   "gf": 8
+  },
+  {
+   "id": 3929,
+   "name": "Union SG",
+   "points": 9,
+   "gd": -9,
+   "gf": 8
+  },
+  {
+   "id": 674,
+   "name": "PSV",
+   "points": 8,
+   "gd": 0,
+   "gf": 16
+  },
+  {
+   "id": 77,
+   "name": "Athletic",
+   "points": 8,
+   "gd": -5,
+   "gf": 9
+  },
+  {
+   "id": 113,
+   "name": "Napoli",
+   "points": 8,
+   "gd": -6,
+   "gf": 9
+  },
+  {
+   "id": 1876,
+   "name": "København",
+   "points": 8,
+   "gd": -9,
+   "gf": 12
+  },
+  {
+   "id": 678,
+   "name": "Ajax",
+   "points": 6,
+   "gd": -13,
+   "gf": 8
+  },
+  {
+   "id": 19,
+   "name": "Frankfurt",
+   "points": 4,
+   "gd": -11,
+   "gf": 10
+  },
+  {
+   "id": 930,
+   "name": "Slavia Praha",
+   "points": 3,
+   "gd": -14,
+   "gf": 5
+  },
+  {
+   "id": 94,
+   "name": "Villarreal",
+   "points": 1,
+   "gd": -13,
+   "gf": 5
+  },
+  {
+   "id": 10601,
+   "name": "FK Kairat",
+   "points": 1,
+   "gd": -15,
+   "gf": 7
+  }
+ ]
+}

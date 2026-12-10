@@ -27,11 +27,11 @@ On a fresh machine: `cp .env.example .env` (add the key), `make setup`, `make de
 | API: table and odds, team, matches with per-result stakes, quakes, replays, cards, share pages | Done |
 | Web: table, Matchday Chaos (live and replay), team pages, quake pages, How it works | Done |
 | Quake cards (1200x630, 1080x1350, 1080x1920) and the share bar | Done |
-| Polish (frontend-design + Impeccable), Playwright visual QA at phone and desktop sizes | Done, 19 e2e checks |
+| Polish (frontend-design + Impeccable), Playwright visual QA and axe accessibility scan at phone and desktop sizes | Done, 33 e2e checks |
 | Hardening, deploy prep (Dockerfile, Compose, Fly.io example) | Done, not deployed |
 | Premier League: title, top 4, top 5, relegation on the same engine | Working early build |
 
-Tests: `make test` runs 33 Rust, 39 Python, and 5 web unit tests, all passing. `make e2e` runs 19 Playwright checks
+Tests: `make test` runs 33 Rust, 39 Python, and 5 web unit tests, all passing. `make e2e` runs 33 Playwright checks (including an axe WCAG 2.1 AA scan of every page, no serious violations)
 at 1440x900 and 390x844, all passing, both on the dev server and on the production build served by the API on :8080.
 `make lint` is clean (rustfmt, clippy, ruff, eslint, tsc, and the em dash check).
 

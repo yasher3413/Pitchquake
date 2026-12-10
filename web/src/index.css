@@ -112,7 +112,7 @@ a {
     box-shadow:
       0 0 0 1px var(--amber),
       0 0 32px 2px color-mix(in srgb, var(--amber) 45%, transparent);
-    background-color: color-mix(in srgb, var(--amber) 14%, var(--turf));
+    background-color: color-mix(in srgb, var(--amber) 8%, var(--turf));
   }
   100% {
     box-shadow:

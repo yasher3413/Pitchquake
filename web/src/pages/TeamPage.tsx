@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { useTeam } from "../api/client";
 import type { Fixture, Outcome, Team, Tier, TierOdds } from "../api/types";
-import { tierColor } from "../components/OddsBar";
+import { tierColor, tierInk } from "../components/OddsBar";
 import { ErrorState, Loading } from "../components/PageState";
 import { QuakeLine } from "../components/QuakeLine";
 import { Chip } from "../components/TeamChip";
@@ -118,17 +118,16 @@ function BigOddsBar({ odds, tiers }: { odds: TierOdds; tiers: Tier[] }) {
         {tiers.map((t, i) => {
           const v = odds[t.key] ?? 0;
           if (v <= 0) return null;
-          const dark = i === 0;
           return (
             <div
               key={t.key}
               className="flex h-full min-w-0 flex-col justify-center overflow-hidden px-3 transition-[width] duration-700"
-              style={{ width: `${v * 100}%`, background: tierColor(i, tiers.length), color: dark || (tiers.length >= 5 && i === 1) ? "var(--night)" : "var(--ink)" }}
+              style={{ width: `${v * 100}%`, background: tierColor(i, tiers.length), color: tierInk(i, tiers.length) }}
             >
               {v >= 0.14 && (
                 <>
                   <span className="display text-[30px] leading-none md:text-[40px]">{pct(v)}</span>
-                  <span className="truncate text-[12px] font-medium opacity-80">{t.label}</span>
+                  <span className="truncate text-[12px] font-semibold">{t.label}</span>
                 </>
               )}
             </div>

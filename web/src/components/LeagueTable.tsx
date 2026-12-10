@@ -52,7 +52,8 @@ export function LeagueTable({
   const tierIndex = (c: Tier) => tiers.findIndex((t) => t.from === c.from && t.to === c.to);
   const head = "text-[11px] font-medium text-ink-soft";
   return (
-    <div className="w-full" role="table" aria-label={caption ?? "League table with qualification odds"}>
+    <div className="w-full">
+    <div role="table" aria-label={caption ?? "League table with qualification odds"}>
       <div role="rowgroup">
         <div role="row" style={grid} className={`grid ${cols} items-end gap-x-2 border-b border-chalk px-2 pb-1.5`}>
           <span role="columnheader" className={head}>
@@ -158,6 +159,7 @@ export function LeagueTable({
           );
         })}
       </ol>
+    </div>
       <ul className="sr-only">
         {tiers.map((t) => (
           <li key={t.key}>

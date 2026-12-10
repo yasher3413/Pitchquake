@@ -6,6 +6,12 @@ const TIER_VARS = ["var(--tier-0)", "var(--tier-1)", "var(--tier-2)"];
  * relegation carries a muted red-card tint. */
 const FIVE = ["var(--tier-0)", "#b9c98f", "#6f9a88", "#2c3d36", "#7a3530"];
 
+/** Text color that reads on a tier's fill: dark on the bright bands. */
+export function tierInk(i: number, n = 3): string {
+  const dark = n >= 5 ? i <= 2 : i <= 1;
+  return dark ? "var(--night)" : "var(--ink)";
+}
+
 export function tierColor(i: number, n = 3): string {
   const set = n >= 5 ? FIVE : TIER_VARS;
   return set[Math.min(i, set.length - 1)];

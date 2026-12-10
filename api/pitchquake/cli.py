@@ -60,6 +60,39 @@ async def cmd_build_replay() -> None:
     print(f"Wrote {path}")
 
 
+async def cmd_coefficients() -> None:
+    """Club coefficients for the current season's 36 teams (tiebreak criterion j)."""
+    from pitchquake import wiki
+    from pitchquake.replay_build import match_coefficients
+
+    s = get_settings()
+    fd = FootballData()
+    try:
+        data = (await fd.matches("CL", 2026, ttl=3600)).data
+    finally:
+        await fd.aclose()
+    names: dict[int, list[str]] = {}
+    for m in data["matches"]:
+        if m.get("stage") == "LEAGUE_STAGE":
+            for side in ("homeTeam", "awayTeam"):
+                t = m[side]
+                names[t["id"]] = [t["name"], t["shortName"], t["tla"]]
+    page = await wiki.fetch_page(
+        "2026–27 UEFA Champions League league phase", s.pq_cache_dir / "wikipedia"
+    )
+    coeffs = match_coefficients(page.text, names)
+    out = s.pq_data_dir / "coefficients" / "ucl-2026-27.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "season": "2026-27",
+        "source": page.url,
+        "note": "2026 UEFA club coefficients from the league phase pot tables (CC BY-SA 4.0)",
+        "coefficients": {str(k): v for k, v in sorted(coeffs.items())},
+    }
+    out.write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n")
+    print(f"Wrote {len(coeffs)} coefficients to {out}")
+
+
 async def cmd_bench() -> None:
     from pitchquake.engine import Engine
 
@@ -73,14 +106,16 @@ async def cmd_bench() -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser(prog="pitchquake")
-    p.add_argument("command", choices=["ratings", "build-replay", "bench"])
+    p.add_argument("command", choices=["ratings", "build-replay", "coefficients", "bench"])
     args = p.parse_args()
-    cmd = {"ratings": cmd_ratings, "build-replay": cmd_build_replay, "bench": cmd_bench}[
-        args.command
-    ]
+    cmd = {
+        "ratings": cmd_ratings,
+        "build-replay": cmd_build_replay,
+        "coefficients": cmd_coefficients,
+        "bench": cmd_bench,
+    }[args.command]
     asyncio.run(cmd())
 
 
 if __name__ == "__main__":
     main()
-    _ = json  # keep import for subcommands that print JSON

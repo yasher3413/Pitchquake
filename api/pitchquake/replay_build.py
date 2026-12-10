@@ -36,6 +36,23 @@ class ReconcileError(RuntimeError):
     pass
 
 
+def match_coefficients(text: str, names: dict[int, list[str]]) -> dict[int, float]:
+    """Club coefficients from a league phase article, keyed by provider team id.
+    Every row must match a different team, or the build fails."""
+    coeffs = wiki.parse_coefficients(text)
+    if len(coeffs) != len(names):
+        raise ReconcileError(f"expected {len(names)} coefficients, got {len(coeffs)}")
+    out: dict[int, float] = {}
+    for target, display, value in coeffs:
+        tid, score = max(
+            (wiki.best_team(target, names), wiki.best_team(display, names)), key=lambda x: x[1]
+        )
+        if score < 0.5 or tid in out:
+            raise ReconcileError(f"could not match coefficient row {display!r}")
+        out[tid] = value
+    return out
+
+
 async def build_replay(out_dir: Path | None = None) -> Path:
     s = get_settings()
     fd = FootballData()
@@ -71,17 +88,7 @@ def assemble(season: dict[str, Any], page: wiki.Page) -> dict[str, Any]:
     names = {tid: [t["name"], t["short"], t["tla"]] for tid, t in teams.items()}
 
     # Coefficients from the pot tables.
-    coeffs = wiki.parse_coefficients(page.text)
-    if len(coeffs) != 36:
-        raise ReconcileError(f"expected 36 coefficients, got {len(coeffs)}")
-    seen: set[int] = set()
-    for target, display, value in coeffs:
-        tid, score = max(
-            (wiki.best_team(target, names), wiki.best_team(display, names)), key=lambda x: x[1]
-        )
-        if score < 0.5 or tid in seen:
-            raise ReconcileError(f"could not match coefficient row {display!r}")
-        seen.add(tid)
+    for tid, value in match_coefficients(page.text, names).items():
         teams[tid]["coefficient"] = value
 
     prior = [

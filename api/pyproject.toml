@@ -43,5 +43,6 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = ["network: hits the real football-data.org API"]
 addopts = "-m 'not network'"

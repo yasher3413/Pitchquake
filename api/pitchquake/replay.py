@@ -30,7 +30,7 @@ from pitchquake.teams import meta as team_meta
 log = logging.getLogger(__name__)
 
 TICK = 5.0
-BUNDLE_VERSION = 3
+BUNDLE_VERSION = 4
 
 
 def replay_dir() -> Path:
@@ -225,8 +225,8 @@ def build_bundle(replay_id: str, params: ModelParams, sims: int, seed: int) -> d
         "teams": [
             {
                 "id": tm.id,
-                "name": tm.name,
-                "short": tm.short,
+                "name": tm.short,
+                "full_name": tm.name,
                 "code": tm.tla,
                 "color": team_meta(tm.id).color,
                 "elo": tm.elo,

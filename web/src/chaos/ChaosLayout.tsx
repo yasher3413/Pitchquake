@@ -5,6 +5,7 @@ import { MatchTile, type MatchView } from "../components/MatchTile";
 import { QuakeLine } from "../components/QuakeLine";
 import { TierKey } from "../components/OddsBar";
 import { keyChange } from "../lib/format";
+import { useMedia, WIDE } from "../lib/useMedia";
 
 type Tab = "matches" | "table" | "quakes";
 
@@ -39,6 +40,7 @@ export function ChaosLayout({
   emptyFeed?: ReactNode;
 }) {
   const [tab, setTab] = useState<Tab>("table");
+  const wide = useMedia(WIDE, true);
   const keys = tiers.map((t) => t.key);
   const deltas = new Map<number, RowDelta>();
   if (latest) {
@@ -110,19 +112,21 @@ export function ChaosLayout({
   );
 
   return (
-    <div className={`mx-auto max-w-7xl px-4 pt-5 md:px-6 lg:pb-10 ${dock ? "pb-36" : "pb-10"}`}>
+    <div className={`mx-auto max-w-7xl px-4 pt-5 md:px-6 lg:pb-10 ${dock && !wide ? "pb-36" : "pb-10"}`}>
       {header}
-      {transport && (
-        <div className="mt-4 hidden rounded-[var(--radius)] border border-chalk bg-turf px-4 py-3 lg:block">{transport}</div>
+      {wide && transport && (
+        <div className="mt-4 rounded-[var(--radius)] border border-chalk bg-turf px-4 py-3">{transport}</div>
       )}
-      {dock && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-chalk bg-night/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur lg:hidden">
+      {!wide && dock && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-chalk bg-night/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur">
           {dock}
         </div>
       )}
 
       {/* Phones: one panel at a time. */}
-      <div role="tablist" aria-label="Matchday panels" className="mt-4 grid grid-cols-3 gap-1 rounded-[var(--radius)] bg-turf p-1 lg:hidden">
+      {!wide && (
+      <>
+      <div role="tablist" aria-label="Matchday panels" className="mt-4 grid grid-cols-3 gap-1 rounded-[var(--radius)] bg-turf p-1">
         {(["matches", "table", "quakes"] as Tab[]).map((k) => (
           <button
             key={k}
@@ -135,18 +139,22 @@ export function ChaosLayout({
           </button>
         ))}
       </div>
-      <div className="mt-4 lg:hidden">
+      <div className="mt-4">
         {tab === "matches" && matchesPanel}
         {tab === "table" && tablePanel}
         {tab === "quakes" && feedPanel}
       </div>
+      </>
+      )}
 
       {/* Wide screens: all three. */}
-      <div className="mt-6 hidden gap-6 lg:grid lg:grid-cols-[minmax(250px,0.8fr)_minmax(0,1.2fr)_minmax(280px,0.9fr)] xl:grid-cols-[minmax(380px,1fr)_minmax(0,1.15fr)_minmax(300px,0.9fr)]">
+      {wide && (
+      <div className="mt-6 grid gap-6 grid-cols-[minmax(250px,0.8fr)_minmax(0,1.2fr)_minmax(280px,0.9fr)] xl:grid-cols-[minmax(380px,1fr)_minmax(0,1.15fr)_minmax(300px,0.9fr)]">
         {matchesPanel}
         {tablePanel}
-        <div className="max-h-[calc(100dvh-8rem)] overflow-y-auto lg:sticky lg:top-20">{feedPanel}</div>
+        <div className="sticky top-20 max-h-[calc(100dvh-8rem)] overflow-y-auto">{feedPanel}</div>
       </div>
+      )}
     </div>
   );
 }

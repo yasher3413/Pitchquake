@@ -8,6 +8,7 @@ import { ErrorState, Loading } from "../components/PageState";
 import { QuakeLine } from "../components/QuakeLine";
 import { kickoff, shortDate } from "../lib/format";
 import { teamMap } from "../lib/teams";
+import { useMedia } from "../lib/useMedia";
 import { usePageTitle } from "../lib/usePageTitle";
 
 function headline(d: Overview): string {
@@ -23,6 +24,7 @@ function headline(d: Overview): string {
 export function Home() {
   usePageTitle("");
   const ov = useOverview();
+  const roomy = useMedia("(min-width: 640px)", true);
   const live = useLiveQuakes(Boolean(ov.data?.any_live));
   const replays = useReplays();
   if (ov.isPending) return <Loading label="Simulating the league phase" />;
@@ -69,13 +71,8 @@ export function Home() {
               {d.any_live && <span className="ml-2 text-down">Live</span>}
             </span>
           </div>
-          <div className="-mx-2 overflow-x-auto sm:mx-0">
-            <div className="hidden min-w-[640px] sm:block">
-              <LeagueTable rows={d.table} teams={teams} tiers={d.tiers} />
-            </div>
-            <div className="sm:hidden">
-              <LeagueTable rows={d.table} teams={teams} tiers={d.tiers} compact />
-            </div>
+          <div className="-mx-2 sm:mx-0">
+            <LeagueTable rows={d.table} teams={teams} tiers={d.tiers} compact={!roomy} />
           </div>
           <TierKey tiers={d.tiers} className="mt-4" />
           <p className="mt-2 text-[12px] text-ink-soft">

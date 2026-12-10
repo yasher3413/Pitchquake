@@ -69,3 +69,39 @@ def test_poll_interval_follows_the_schedule(tmp_settings):
     assert svc.poll_interval(now + timedelta(hours=10)) == svc.settings.pq_poll_live
     # Long after, with the feed still silent: back to idle.
     assert svc.poll_interval(now + timedelta(hours=14)) == svc.settings.pq_poll_idle
+
+
+async def test_apply_turns_a_new_goal_into_a_quake(tmp_settings):
+    """Two polls of the real 2025-26 final matchday: a goal in between becomes
+    a quake with deltas for all 36 teams, and odds refresh."""
+    from pitchquake import replay
+
+    tmp_settings.pq_sims = 4000
+    svc = LiveService.create("ucl")
+    svc.settings = tmp_settings
+    raw = replay.load_source("ucl-2025-26-md8")
+    before = replay.initial_state(raw, replay.ratings_for(raw))
+    for f in before.fixtures:
+        if f.status == "LIVE":
+            f.t = 30.0
+    now = datetime(2026, 1, 28, 20, 45, tzinfo=UTC)
+    await svc.apply(before, now)
+    assert svc.odds is not None and not svc.quakes
+
+    after = before.copy()
+    target = next(f for f in after.fixtures if f.status == "LIVE")
+    target.hg += 1
+    for f in after.fixtures:
+        if f.status == "LIVE":
+            f.t = 31.0
+    await svc.apply(after, now + timedelta(minutes=1))
+    assert len(svc.quakes) == 1
+    q = svc.quakes[0]
+    assert q["fixture"] == target.id and q["team"] == target.home
+    assert q["score"] == [1, 0]
+    assert len(q["deltas"]) == 36
+    # Persisted for restarts.
+    assert (svc._dir / "quakes.json").exists()
+    # A repeat poll with no change adds nothing.
+    await svc.apply(after.copy(), now + timedelta(minutes=2))
+    assert len(svc.quakes) == 1

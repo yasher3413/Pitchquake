@@ -19,6 +19,7 @@ reconcile.
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -26,10 +27,38 @@ from pitchquake import clock, wiki
 from pitchquake.config import get_settings
 from pitchquake.footballdata import FOREVER, FootballData
 
-REPLAY_ID = "ucl-2025-26-md8"
-WIKI_TITLE = "2025–26 UEFA Champions League league phase"
-SEASON = 2025
-MATCHDAY = 8
+
+@dataclass(frozen=True)
+class ReplaySpec:
+    id: str
+    wiki_title: str
+    season: int  # football-data.org season (its start year)
+    matchday: int
+    title: str
+    subtitle: str
+
+
+REPLAYS = {
+    r.id: r
+    for r in (
+        ReplaySpec(
+            "ucl-2025-26-md8",
+            "2025–26 UEFA Champions League league phase",
+            2025,
+            8,
+            "Matchday 8, 28 January 2026",
+            "The 2025-26 league phase finale: 18 matches, one kickoff",
+        ),
+        ReplaySpec(
+            "ucl-2024-25-md8",
+            "2024–25 UEFA Champions League league phase",
+            2024,
+            8,
+            "Matchday 8, 29 January 2025",
+            "The first league phase finale, 2024-25: 18 matches, one kickoff",
+        ),
+    )
+}
 
 
 class ReconcileError(RuntimeError):
@@ -53,23 +82,28 @@ def match_coefficients(text: str, names: dict[int, list[str]]) -> dict[int, floa
     return out
 
 
-async def build_replay(out_dir: Path | None = None) -> Path:
+async def build_replay(replay_id: str = "ucl-2025-26-md8", out_dir: Path | None = None) -> Path:
+    spec = REPLAYS[replay_id]
     s = get_settings()
     fd = FootballData()
     try:
-        season = (await fd.matches("CL", SEASON, ttl=FOREVER)).data
+        season = (await fd.matches("CL", spec.season, ttl=FOREVER)).data
     finally:
         await fd.aclose()
-    page = await wiki.fetch_page(WIKI_TITLE, s.pq_cache_dir / "wikipedia")
-    data = assemble(season, page)
+    page = await wiki.fetch_page(spec.wiki_title, s.pq_cache_dir / "wikipedia")
+    data = assemble(season, page, spec)
     out_dir = out_dir or s.pq_data_dir / "replay"
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{REPLAY_ID}.json"
+    path = out_dir / f"{spec.id}.json"
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     return path
 
 
-def assemble(season: dict[str, Any], page: wiki.Page) -> dict[str, Any]:
+def assemble(
+    season: dict[str, Any], page: wiki.Page, spec: ReplaySpec | None = None
+) -> dict[str, Any]:
+    spec = spec or REPLAYS["ucl-2025-26-md8"]
+    MATCHDAY = spec.matchday
     league = [m for m in season["matches"] if m.get("stage") == "LEAGUE_STAGE"]
     if len(league) != 144:
         raise ReconcileError(f"expected 144 league phase matches, got {len(league)}")
@@ -166,11 +200,11 @@ def assemble(season: dict[str, Any], page: wiki.Page) -> dict[str, Any]:
         )
 
     return {
-        "id": REPLAY_ID,
+        "id": spec.id,
         "league": "ucl",
         "season": "2025-26",
-        "title": "Matchday 8, 28 January 2026",
-        "subtitle": "The 2025-26 league phase finale: 18 matches, one kickoff",
+        "title": spec.title,
+        "subtitle": spec.subtitle,
         "kickoff_utc": min(m["utc"] for m in matches),
         "matchday": MATCHDAY,
         "sources": [
@@ -184,7 +218,7 @@ def assemble(season: dict[str, Any], page: wiki.Page) -> dict[str, Any]:
                     "Goal minutes and scorers (each citing UEFA's full-time summary), "
                     "club coefficients"
                 ),
-                "name": f"Wikipedia: {WIKI_TITLE} (revision {page.revid}), CC BY-SA 4.0",
+                "name": f"Wikipedia: {spec.wiki_title} (revision {page.revid}), CC BY-SA 4.0",
                 "url": page.url,
             },
         ],

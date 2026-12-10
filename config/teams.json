@@ -330,6 +330,61 @@
    "code": "COV",
    "name": "Coventry",
    "color": "#6CB4EE"
+  },
+  "98": {
+   "code": "MIL",
+   "name": "Milan",
+   "color": "#FB090B"
+  },
+  "907": {
+   "code": "SPA",
+   "name": "Sparta Prague",
+   "color": "#A6192E"
+  },
+  "1871": {
+   "code": "YBO",
+   "name": "Young Boys",
+   "color": "#FFD200"
+  },
+  "103": {
+   "code": "BOL",
+   "name": "Bologna",
+   "color": "#1A2F48"
+  },
+  "732": {
+   "code": "CEL",
+   "name": "Celtic",
+   "color": "#018749"
+  },
+  "1877": {
+   "code": "SAL",
+   "name": "Salzburg",
+   "color": "#D20515"
+  },
+  "7283": {
+   "code": "CZV",
+   "name": "Red Star",
+   "color": "#E2001A"
+  },
+  "755": {
+   "code": "DZG",
+   "name": "Dinamo Zagreb",
+   "color": "#0033A0"
+  },
+  "298": {
+   "code": "GIR",
+   "name": "Girona",
+   "color": "#CD2534"
+  },
+  "2021": {
+   "code": "STG",
+   "name": "Sturm Graz",
+   "color": "#E8E8E8"
+  },
+  "512": {
+   "code": "BRS",
+   "name": "Brest",
+   "color": "#E30613"
   }
  }
 }

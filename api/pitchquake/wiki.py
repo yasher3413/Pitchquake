@@ -121,6 +121,8 @@ _ALIASES = {
     "athletic club": "athletic",
     "slavia prague": "slavia",
     "slavia praha": "slavia",
+    "red star belgrade": "crvena zvezda",
+    "sparta prague": "sparta praha",
 }
 
 

@@ -53,7 +53,8 @@ def list_replays() -> list[dict[str, Any]]:
                 "matches": raw["checks"]["matches"],
             }
         )
-    return out
+    # Newest first: /replay opens the most recent final matchday.
+    return sorted(out, key=lambda r: r["kickoff_utc"], reverse=True)
 
 
 def load_source(replay_id: str) -> dict[str, Any]:
@@ -63,8 +64,13 @@ def load_source(replay_id: str) -> dict[str, Any]:
     return json.loads(p.read_text())
 
 
+def ratings_path(raw: dict[str, Any]) -> Path:
+    """Each replay uses ratings as they stood on its matchday's morning."""
+    return get_settings().pq_data_dir / "ratings" / f"elo-{raw['kickoff_utc'][:10]}.json"
+
+
 def ratings_for(raw: dict[str, Any]) -> Snapshot | None:
-    p = get_settings().pq_data_dir / "ratings" / "elo-2026-01-28.json"
+    p = ratings_path(raw)
     return load_ratings(p) if p.exists() else None
 
 
@@ -260,7 +266,7 @@ class ReplayStore:
 
     def _key(self, replay_id: str) -> str:
         src = (replay_dir() / f"{replay_id}.json").read_bytes()
-        rp = get_settings().pq_data_dir / "ratings" / "elo-2026-01-28.json"
+        rp = ratings_path(load_source(replay_id))
         rb = rp.read_bytes() if rp.exists() else b""
         h = hashlib.sha1(
             src

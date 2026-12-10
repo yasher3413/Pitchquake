@@ -38,14 +38,24 @@ async def cmd_ratings() -> None:
     b.feed(history, until=now)
     ratings.save(b.snapshot(now), out / "elo-latest.json")
 
+    # Ratings as of each replay's matchday. Part of the committed replay data:
+    # written when missing, rebuilt only with PQ_REBUILD_REPLAY_RATINGS=1.
+    from pitchquake.replay_build import REPLAYS
+
+    rebuild = os.environ.get("PQ_REBUILD_REPLAY_RATINGS") == "1"
+    for spec in REPLAYS.values():
+        raw_path = s.pq_data_dir / "replay" / f"{spec.id}.json"
+        if not raw_path.exists():
+            continue
+        day = json.loads(raw_path.read_text())["kickoff_utc"][:10]
+        cutoff = datetime.fromisoformat(day).replace(tzinfo=UTC)
+        path = out / f"elo-{day}.json"
+        if not path.exists() or rebuild:
+            snap_b = ratings.EloBuilder()
+            snap_b.feed(history, until=cutoff)
+            ratings.save(snap_b.snapshot(cutoff), path)
     rb = ratings.EloBuilder()
     rb.feed(history, until=REPLAY_CUTOFF)
-    replay_path = out / "elo-2026-01-28.json"
-    # The replay's ratings are part of its committed dataset: rebuild them only
-    # on request (PQ_REBUILD_REPLAY_RATINGS=1), so a routine refresh never
-    # changes a published replay.
-    if not replay_path.exists() or os.environ.get("PQ_REBUILD_REPLAY_RATINGS") == "1":
-        ratings.save(rb.snapshot(REPLAY_CUTOFF), replay_path)
 
     # Fit only on European matches played before the replayed matchday, so the
     # replay is an honest out-of-sample demo.
@@ -61,10 +71,11 @@ async def cmd_ratings() -> None:
 
 
 async def cmd_build_replay() -> None:
-    from pitchquake.replay_build import build_replay
+    from pitchquake.replay_build import REPLAYS, build_replay
 
-    path = await build_replay()
-    print(f"Wrote {path}")
+    for rid in REPLAYS:
+        path = await build_replay(rid)
+        print(f"Wrote {path}")
 
 
 async def cmd_coefficients() -> None:

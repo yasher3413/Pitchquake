@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from pitchquake import clock, wiki
 from pitchquake.config import get_settings
 
@@ -52,12 +54,13 @@ def test_team_name_matching_handles_aliases_and_letters():
     assert wiki.best_team("PSV Eindhoven", names)[0] == 3
 
 
-def _replay():
-    return json.loads((get_settings().pq_data_dir / "replay" / "ucl-2025-26-md8.json").read_text())
+def _replay(replay_id="ucl-2025-26-md8"):
+    return json.loads((get_settings().pq_data_dir / "replay" / f"{replay_id}.json").read_text())
 
 
-def test_committed_replay_reconciles():
-    r = _replay()
+@pytest.mark.parametrize(("replay_id", "goals"), [("ucl-2025-26-md8", 61), ("ucl-2024-25-md8", 64)])
+def test_committed_replay_reconciles(replay_id, goals):
+    r = _replay(replay_id)
     assert len(r["teams"]) == 36
     assert len(r["matches"]) == 18
     assert len(r["prior_results"]) == 126  # matchdays 1 to 7
@@ -74,4 +77,4 @@ def test_committed_replay_reconciles():
         assert first == m["half_time"]
         assert [g["t"] for g in m["goals"]] == sorted(g["t"] for g in m["goals"])
         total += len(m["goals"])
-    assert total == r["checks"]["goals"] == 61
+    assert total == r["checks"]["goals"] == goals

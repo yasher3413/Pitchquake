@@ -24,9 +24,15 @@ const FRESH_MINUTES = 3;
 
 export function ReplayPage() {
   const { id = "" } = useParams();
+  // A new replay is a fresh player (clock, speed, play state).
+  return <ReplayView key={id} id={id} />;
+}
+
+function ReplayView({ id }: { id: string }) {
   const [params] = useSearchParams();
   const startAt = Number(params.get("t") ?? 0) || 0;
   const q = useReplay(id);
+  const others = useReplays().data?.filter((r) => r.id !== id) ?? [];
   const b = q.data;
   const p = usePlayer(b, startAt);
   usePageTitle(b ? `${b.title} replay` : "Replay");
@@ -84,6 +90,19 @@ export function ReplayPage() {
           The biggest quake was {biggest.scorer}'s {biggest.label} for {teams.get(biggest.team)?.name} (magnitude{" "}
           {magnitude(biggest.magnitude)}).
         </p>
+        {others.length > 0 && (
+          <p className="mt-2 text-[13px] text-ink-soft">
+            Also replayed:{" "}
+            {others.map((r, i) => (
+              <span key={r.id}>
+                {i > 0 && ", "}
+                <Link className="text-ink underline hover:text-amber" to={`/replay/${r.id}`}>
+                  {r.title}
+                </Link>
+              </span>
+            ))}
+          </p>
+        )}
       </div>
       <div className="hidden text-right lg:block" aria-live="off">
         <div className="display text-[56px] leading-none text-amber md:text-[72px]">{ended ? "FT" : clockLabel(p.t, b.half_time)}</div>

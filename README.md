@@ -21,8 +21,9 @@ once and every goal reshuffles the table.
   teams with the most riding on it.
 - **Matchday Chaos**: all scores, the table as it stands, and a running feed of quakes (each goal, who scored, and the
   biggest swings across all 36 teams). Live when matches are on.
-- **Replay**: the real 2025-26 final matchday (28 January 2026), 61 goals on a timeline with a speed control, a
-  seismograph scrubber, and next and previous goal. Works with no live matches and no API key.
+- **Replay**: the real final matchdays of 2025-26 (28 January 2026, 61 goals) and 2024-25 (29 January 2025, 64
+  goals) on a timeline with a speed control, a seismograph scrubber, and next and previous goal. Works with no live
+  matches and no API key.
 - **Team pages**: odds after each matchday, the chance of every finishing position, and each remaining match with the
   team's odds after a win, draw, or loss.
 - **Quake cards**: a shareable image for every goal in three sizes (1200x630 for X and link previews, 1080x1350 for an
@@ -70,8 +71,10 @@ None of these is head to head, so the ranking is an exact lexicographic sort. Th
 7 uses only criteria 1 to 5, and teams still level share a rank, ordered alphabetically by abbreviated name (UEFA,
 [league phase standings explainer](https://www.uefa.com/uefachampionsleague/news/0291-1bd88ae04870-e1e038c319e3-1000--champions-league-league-phase-standings-how-teams-level-on-/),
 9 December 2026). Disciplinary points are not in the free data feed, so every team is treated as level on them; club
-coefficients come from the league phase pot tables. Check: applied to all 144 results of 2025-26, the engine
-reproduces the official final table in all 36 positions (`api/tests/test_engine.py`).
+coefficients come from the league phase pot tables. Check: applied to all 144 results of each of 2024-25 and
+2025-26, the engine reproduces UEFA's final tables in all 36 positions (`api/tests/test_engine.py`). For 2024-25 it
+is football-data.org's own table that is wrong: it has Bayern 11th and Real Madrid 12th, but the two were level on
+everything up to wins and Real Madrid had more away wins (2 to 1), criterion (e), as UEFA's table shows.
 
 ## Run it
 

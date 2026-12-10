@@ -23,7 +23,7 @@ On a fresh machine: `cp .env.example .env` (add the key), `make setup`, `make de
 |---|---|
 | Rust simulator (`sim/`): Poisson Monte Carlo, UEFA Article 18.01 tiebreakers, common random numbers, thread cap | Done, 33 tests |
 | Python data layer: football-data client (cache, pacing, 429 backoff, stale fallback), Elo, match model, live poller | Done |
-| Replay: the real 2025-26 Matchday 8 (61 goals), sourced and reconciled | Done |
+| Replays: the real 2025-26 and 2024-25 final matchdays (61 and 64 goals), sourced and reconciled | Done |
 | API: table and odds, team, matches with per-result stakes, quakes, replays, cards, share pages | Done |
 | Web: table, Matchday Chaos (live and replay), team pages, quake pages, How it works | Done |
 | Quake cards (1200x630, 1080x1350, 1080x1920) and the share bar | Done |
@@ -31,18 +31,21 @@ On a fresh machine: `cp .env.example .env` (add the key), `make setup`, `make de
 | Hardening, deploy prep (Dockerfile, Compose, Fly.io example) | Done, not deployed |
 | Premier League: title, top 4, top 5, relegation on the same engine | Working early build |
 
-Tests: `make test` runs 33 Rust, 37 Python, and 5 web unit tests, all passing. `make e2e` runs 19 Playwright checks
+Tests: `make test` runs 33 Rust, 39 Python, and 5 web unit tests, all passing. `make e2e` runs 19 Playwright checks
 at 1440x900 and 390x844, all passing, both on the dev server and on the production build served by the API on :8080.
 `make lint` is clean (rustfmt, clippy, ruff, eslint, tsc, and the em dash check).
 
 ## Things worth knowing
 
-- **The tiebreakers are proven on real data.** Applied to all 144 results of 2025-26, the engine reproduces the
-  official final table in all 36 positions (a test). Rules from the
+- **The tiebreakers are proven on real data.** Applied to all 144 results of 2025-26 and of 2024-25, the engine
+  reproduces UEFA's final tables in all 36 positions (tests). It even caught a data-provider error: football-data.org
+  lists Bayern 11th and Real Madrid 12th for 2024-25, but they were level on everything through wins and Real Madrid
+  had more away wins (2 to 1), criterion (e). UEFA's table agrees with the engine. Rules from the
   [UEFA 2026/27 regulations, Article 18](https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-18-Equality-of-points-league-phase-Online)
   and UEFA's [standings explainer](https://www.uefa.com/uefachampionsleague/news/0291-1bd88ae04870-e1e038c319e3-1000--champions-league-league-phase-standings-how-teams-level-on-/)
   for the matchday 1 to 7 table (criteria a to e, then shared rank, alphabetical).
-- **The replay is real, not synthetic.** Goal minutes and scorers come from Wikipedia (each match cites UEFA's
+- **Two replays, both real, not synthetic:** 2025-26 (61 goals) and 2024-25 (64 goals; the biggest is Pjaca's
+  60th-minute goal for Dinamo Zagreb, Milan's top-8 chance 72% to 35%). For the 2025-26 one: Goal minutes and scorers come from Wikipedia (each match cites UEFA's
   official full-time summary, pinned to revision 1390420923). Every match was checked against football-data.org's
   half-time and full-time scores, and the build refuses to write anything that does not reconcile. The night's
   biggest quakes: Alisson 90+4 for Sporting (Real Madrid's top-8 chance 100% to 0%, magnitude 8.7), João Pedro 82'
@@ -126,6 +129,7 @@ at 1440x900 and 390x844, all passing, both on the dev server and on the producti
 | | Desktop | Phone |
 |---|---|---|
 | Replay, final minutes | ![](docs/screenshots/desktop-replay-late.png) | ![](docs/screenshots/phone-replay-late.png) |
+| Replay 2024-25, minute 60 | ![](docs/screenshots/desktop-replay-2024-25.png) | |
 | Live Matchday (real data, mocked feed) | ![](docs/screenshots/desktop-live.png) | ![](docs/screenshots/phone-live.png) |
 | Table | ![](docs/screenshots/desktop-home.png) | ![](docs/screenshots/phone-home.png) |
 | Team | ![](docs/screenshots/desktop-team.png) | ![](docs/screenshots/phone-team.png) |
@@ -142,5 +146,6 @@ at 1440x900 and 390x844, all passing, both on the dev server and on the producti
 4. **Re-fit the goal model** on 2026-27 as the season goes (it under-predicts goals this year), and fit domestic
    leagues separately for the Premier League.
 5. **Premier League Matchday view and a replay** (for example the final day of 2025-26), using the same Chaos layout.
-6. **More replays:** the 2024-25 Matchday 8 can be built the same way (`make replay-data` with another title).
+6. **More replays:** any matchday can be added as one `ReplaySpec` in `api/pitchquake/replay_build.py`, then
+   `make replay-data` (the 2024-25 final matchday was added this way).
 7. Update Impeccable (v4.13.2 is out) with `npx impeccable update`.

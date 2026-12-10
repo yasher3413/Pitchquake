@@ -1,0 +1,258 @@
+{
+ "source": "football-data.org /competitions/CL/standings?season=2024",
+ "order": [
+  {
+   "id": 64,
+   "name": "Liverpool",
+   "points": 21,
+   "gd": 12,
+   "gf": 17
+  },
+  {
+   "id": 81,
+   "name": "Barça",
+   "points": 19,
+   "gd": 15,
+   "gf": 28
+  },
+  {
+   "id": 57,
+   "name": "Arsenal",
+   "points": 19,
+   "gd": 13,
+   "gf": 16
+  },
+  {
+   "id": 108,
+   "name": "Inter",
+   "points": 19,
+   "gd": 10,
+   "gf": 11
+  },
+  {
+   "id": 78,
+   "name": "Atleti",
+   "points": 18,
+   "gd": 8,
+   "gf": 20
+  },
+  {
+   "id": 3,
+   "name": "Leverkusen",
+   "points": 16,
+   "gd": 8,
+   "gf": 15
+  },
+  {
+   "id": 521,
+   "name": "Lille",
+   "points": 16,
+   "gd": 7,
+   "gf": 17
+  },
+  {
+   "id": 58,
+   "name": "Aston Villa",
+   "points": 16,
+   "gd": 7,
+   "gf": 13
+  },
+  {
+   "id": 102,
+   "name": "Atalanta",
+   "points": 15,
+   "gd": 14,
+   "gf": 20
+  },
+  {
+   "id": 4,
+   "name": "Dortmund",
+   "points": 15,
+   "gd": 10,
+   "gf": 22
+  },
+  {
+   "id": 86,
+   "name": "Real Madrid",
+   "points": 15,
+   "gd": 8,
+   "gf": 20
+  },
+  {
+   "id": 5,
+   "name": "Bayern",
+   "points": 15,
+   "gd": 8,
+   "gf": 20
+  },
+  {
+   "id": 98,
+   "name": "Milan",
+   "points": 15,
+   "gd": 3,
+   "gf": 14
+  },
+  {
+   "id": 674,
+   "name": "PSV",
+   "points": 14,
+   "gd": 4,
+   "gf": 16
+  },
+  {
+   "id": 524,
+   "name": "PSG",
+   "points": 13,
+   "gd": 5,
+   "gf": 14
+  },
+  {
+   "id": 1903,
+   "name": "SL Benfica",
+   "points": 13,
+   "gd": 4,
+   "gf": 16
+  },
+  {
+   "id": 548,
+   "name": "Monaco",
+   "points": 13,
+   "gd": 0,
+   "gf": 13
+  },
+  {
+   "id": 512,
+   "name": "Brest",
+   "points": 13,
+   "gd": -1,
+   "gf": 10
+  },
+  {
+   "id": 675,
+   "name": "Feyenoord",
+   "points": 13,
+   "gd": -3,
+   "gf": 18
+  },
+  {
+   "id": 109,
+   "name": "Juventus",
+   "points": 12,
+   "gd": 2,
+   "gf": 9
+  },
+  {
+   "id": 732,
+   "name": "Celtic",
+   "points": 12,
+   "gd": -1,
+   "gf": 13
+  },
+  {
+   "id": 65,
+   "name": "Man City",
+   "points": 11,
+   "gd": 4,
+   "gf": 18
+  },
+  {
+   "id": 498,
+   "name": "Sporting CP",
+   "points": 11,
+   "gd": 1,
+   "gf": 13
+  },
+  {
+   "id": 851,
+   "name": "Club Brugge",
+   "points": 11,
+   "gd": -4,
+   "gf": 7
+  },
+  {
+   "id": 755,
+   "name": "Dinamo Zagreb",
+   "points": 11,
+   "gd": -7,
+   "gf": 12
+  },
+  {
+   "id": 10,
+   "name": "Stuttgart",
+   "points": 10,
+   "gd": -4,
+   "gf": 13
+  },
+  {
+   "id": 1887,
+   "name": "Shaktar",
+   "points": 7,
+   "gd": -8,
+   "gf": 8
+  },
+  {
+   "id": 103,
+   "name": "Bologna",
+   "points": 6,
+   "gd": -5,
+   "gf": 4
+  },
+  {
+   "id": 7283,
+   "name": "Crvena Zvedza",
+   "points": 6,
+   "gd": -9,
+   "gf": 13
+  },
+  {
+   "id": 2021,
+   "name": "Sturm Graz",
+   "points": 6,
+   "gd": -9,
+   "gf": 5
+  },
+  {
+   "id": 907,
+   "name": "Sparta Praha",
+   "points": 4,
+   "gd": -14,
+   "gf": 7
+  },
+  {
+   "id": 721,
+   "name": "RB Leipzig",
+   "points": 3,
+   "gd": -7,
+   "gf": 8
+  },
+  {
+   "id": 298,
+   "name": "Girona",
+   "points": 3,
+   "gd": -8,
+   "gf": 5
+  },
+  {
+   "id": 1877,
+   "name": "RB Salzburg",
+   "points": 3,
+   "gd": -22,
+   "gf": 5
+  },
+  {
+   "id": 7509,
+   "name": "Sl. Bratislava",
+   "points": 0,
+   "gd": -20,
+   "gf": 7
+  },
+  {
+   "id": 1871,
+   "name": "Young Boys",
+   "points": 0,
+   "gd": -21,
+   "gf": 3
+  }
+ ],
+ "correction": "football-data.org lists Bayern 11th and Real Madrid 12th. UEFA's final table has Real Madrid 11th: level on points, goal difference, goals, away goals and wins, Real Madrid had more away wins (2 to 1), criterion (e) of Article 18.01. Order here follows UEFA (as on the Wikipedia league phase table, which cites it)."
+}

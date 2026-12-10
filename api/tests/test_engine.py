@@ -11,14 +11,33 @@ HERE = Path(__file__).resolve().parent
 PARAMS = ModelParams()
 
 
-def _final_state():
-    raw = replay.load_source("ucl-2025-26-md8")
+def _final_state(replay_id: str = "ucl-2025-26-md8"):
+    raw = replay.load_source(replay_id)
     st = replay.initial_state(raw, replay.ratings_for(raw))
     finals = {m["id"]: m["final"] for m in raw["matches"]}
     for f in st.fixtures:
         if f.id in finals:
             f.status, (f.hg, f.ag) = "FINISHED", finals[f.id]
     return st
+
+
+def test_final_table_matches_official_2024_25_standings():
+    """The first league phase too: all 36 positions, from all 144 results."""
+    official = json.loads((HERE / "fixtures_official_2024_25_final.json").read_text())
+    rows = engine.current_table(_final_state("ucl-2024-25-md8"))
+    assert [r.team for r in rows] == [o["id"] for o in official["order"]]
+    # The data provider's own table swaps 11th and 12th; UEFA's does not.
+    # Real Madrid and Bayern are level on every criterion up to (d), and
+    # Real Madrid win (e), away wins, 2 to 1.
+    rma, bay = rows[10], rows[11]
+    assert (rma.points, rma.gf - rma.ga, rma.gf, rma.away_gf, rma.won) == (
+        bay.points,
+        bay.gf - bay.ga,
+        bay.gf,
+        bay.away_gf,
+        bay.won,
+    )
+    assert (rma.away_won, bay.away_won) == (2, 1)
 
 
 def test_final_table_matches_official_2025_26_standings():

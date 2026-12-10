@@ -5,11 +5,11 @@ PY := cd api && $(UV) run
 # The simulator never takes more than half the machine (see sim/README).
 export PQ_SIM_THREADS ?= 4
 
-.PHONY: help setup native test test-rust test-py test-web lint style dev api web build \
+.PHONY: help setup native test test-rust test-py test-web lint style dev api web build e2e \
 	ratings replay-data bench docker-build docker-up docker-down screenshots
 
 help: ## List targets
-	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
 
 setup: ## Install Python and web dependencies and build the simulator extension
 	@test -f .env || cp .env.example .env
@@ -68,6 +68,9 @@ docker-build: ## Build the production image
 
 docker-up: ## Run the production image on :8080
 	docker run --rm -p 8080:8080 --env-file .env pitchquake
+
+e2e: ## Playwright QA at phone and desktop sizes (needs `make dev` running)
+	cd web && pnpm exec playwright test
 
 screenshots: ## Playwright screenshots at phone and desktop sizes
 	cd web && pnpm exec playwright test e2e/screens.spec.ts

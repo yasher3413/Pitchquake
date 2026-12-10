@@ -94,14 +94,25 @@ async def cmd_coefficients() -> None:
 
 
 async def cmd_bench() -> None:
-    from pitchquake.engine import Engine
+    """Time odds runs on two real states: the 2025-26 league phase before
+    Matchday 7 (two matchdays, 36 fixtures left) and at kickoff of Matchday 8."""
+    from pitchquake import engine, replay, simwrap
+    from pitchquake.model import ModelParams
 
-    eng = Engine.for_league("ucl")
-    await eng.load_season()
-    for sims in (10_000, 50_000, 100_000):
-        t0 = time.perf_counter()
-        eng.odds(sims=sims)
-        print(f"  {sims:>7} sims: {time.perf_counter() - t0:.3f}s")
+    s = get_settings()
+    params = ModelParams.load(s.pq_data_dir / "ratings" / "model.json")
+    raw = replay.load_source("ucl-2025-26-md8")
+    md8 = replay.initial_state(raw, replay.ratings_for(raw))
+    md7 = md8.copy()
+    for f in md7.fixtures:
+        if f.matchday >= 7:
+            f.status, f.hg, f.ag, f.t = "SCHEDULED", 0, 0, 0.0
+    print(f"simulator: {simwrap.backend_name()}, threads capped at PQ_SIM_THREADS")
+    for label, st in (("2 matchdays left", md7), ("final matchday", md8)):
+        for sims in (10_000, 50_000, 100_000):
+            t0 = time.perf_counter()
+            engine.run_odds(st, params, sims, 1, conditional=True)
+            print(f"  {label:<17} {sims:>7} sims: {time.perf_counter() - t0:.3f}s")
 
 
 def main() -> None:

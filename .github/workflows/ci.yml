@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PQ_LIVE: "0"
+      PQ_SIM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No em dashes
+        run: python3 scripts/check_no_em_dash.py
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sim
+      - name: Rust tests and lint
+        working-directory: sim
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace -- -D warnings
+          cargo test --workspace
+
+      - uses: astral-sh/setup-uv@v5
+      - name: Python tests and lint
+        working-directory: api
+        run: |
+          uv sync
+          uv run maturin develop --release -m ../sim/py/Cargo.toml
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run pytest -q
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Web tests, lint, and build
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          pnpm build

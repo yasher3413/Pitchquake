@@ -112,7 +112,6 @@ is green on a clean Linux machine.
   built app on :8080) was verified natively with the full e2e suite.
 - **Premier League is an early build:** table and team pages only (no Matchday Chaos, no replay), and it uses the
   Champions League goal model.
-- **Context7 was not used:** its MCP server needs a browser sign-in. Run `/mcp` to sign in if you want it.
 
 ## Plugins and skills used
 
@@ -123,7 +122,7 @@ is green on a clean Linux machine.
 | 21st.dev Magic | Searched scrubber and standings references; fetched the [Timeline Playback Scrubber](https://21st.dev/@paceui/components/tanstack-charts-timeline-playback-scrubber) and adapted its interaction model (controlled frame, play loop, draggable playhead, keyboard) into the seismograph scrubber in our own tokens, without its chart dependency. Also considered the [vizcn Leaderboard Table](https://21st.dev/@eugeneshilow/components/leaderboard-table) for inline odds bars |
 | Playwright (MCP + @playwright/test) | Every page at 1440x900 and 390x844, replay controls, keyboard scrubbing, share cards, error pages, live view; 4 rounds of fix and re-check |
 | Web search + web-fetch agent | UEFA 2026/27 Article 18 and 17.04, UEFA's interim-table explainer, Premier League tiebreak rules |
-| Context7 | Not available (needs OAuth sign-in); library APIs checked against compiler and type errors instead |
+| Context7 | Signed in after the build. Checked the riskiest version-specific APIs against current docs: PyO3's `py.detach` (the 0.26+ replacement for `allow_threads`, closures must be `Send`) and React Router's route-object `lazy` returning `{ Component }`. Both match the code |
 | superpowers | Its brainstorming and question steps were skipped because you asked for no questions; worked from your brief |
 
 ## Screenshots (Playwright QA pass, `docs/screenshots/`)

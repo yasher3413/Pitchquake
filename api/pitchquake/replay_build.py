@@ -202,7 +202,7 @@ def assemble(
     return {
         "id": spec.id,
         "league": "ucl",
-        "season": "2025-26",
+        "season": f"{spec.season}-{(spec.season + 1) % 100:02d}",
         "title": spec.title,
         "subtitle": spec.subtitle,
         "kickoff_utc": min(m["utc"] for m in matches),

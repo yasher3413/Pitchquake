@@ -30,7 +30,7 @@ from pitchquake.teams import meta as team_meta
 log = logging.getLogger(__name__)
 
 TICK = 5.0
-BUNDLE_VERSION = 5
+BUNDLE_VERSION = 6
 
 
 def replay_dir() -> Path:

@@ -19,15 +19,15 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FONT = Path(__file__).resolve().parent / "fonts" / "Archivo.ttf"
 
-NIGHT = (14, 23, 20)
-STRIPE = (17, 28, 24)
+NIGHT = (15, 21, 18)
+STRIPE = (21, 33, 27)
 CHALK = (233, 239, 234)
-LINE = (42, 58, 51)
-INK = (233, 239, 234)
-SOFT = (143, 163, 154)
-AMBER = (242, 193, 78)
-UP = (91, 214, 154)
-DOWN = (255, 92, 82)
+LINE = (41, 52, 46)
+INK = (237, 240, 234)
+SOFT = (160, 172, 165)
+AMBER = (227, 181, 82)
+UP = (127, 178, 255)
+DOWN = (255, 116, 102)
 
 SIZES = {"og": (1200, 630), "square": (1080, 1350), "story": (1080, 1920)}
 MINUS = "−"

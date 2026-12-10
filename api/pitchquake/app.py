@@ -194,6 +194,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     o: {k: round(v, 4) for k, v in fo.given[o][tm.id].items()} for o in fo.given
                 }
             fixtures.append(fj)
+        # Other matches this matchday: this team's odds after each result, so a
+        # fan can see who to root for.
+        md = views.current_matchday(state)
+        elsewhere = []
+        for f in state.fixtures:
+            if f.matchday != md or tm.id in (f.home, f.away) or f.status == "FINISHED":
+                continue
+            fo = live.odds.fixtures.get(f.id) if live.odds else None
+            if not fo:
+                continue
+            fj = views.fixture_json(state, f, st.params, live.odds)
+            fj["given"] = {
+                o: {k: round(v, 4) for k, v in fo.given[o][tm.id].items()} for o in fo.given
+            }
+            elsewhere.append(fj)
         tid = str(tm.id)
         history = [
             {"label": h["label"], "matchday": h["matchday"], "odds": h["odds"].get(tid)}
@@ -209,6 +224,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if live.odds
             else [],
             "fixtures": fixtures,
+            "elsewhere": elsewhere,
             "history": history,
             "quakes": quakes[-20:],
             "teams": [views.team_json(t) for t in state.teams],

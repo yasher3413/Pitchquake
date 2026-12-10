@@ -85,7 +85,7 @@ export function ReplayPage() {
           {magnitude(biggest.magnitude)}).
         </p>
       </div>
-      <div className="text-right" aria-live="off">
+      <div className="hidden text-right lg:block" aria-live="off">
         <div className="display text-[56px] leading-none text-amber md:text-[72px]">{ended ? "FT" : clockLabel(p.t, b.half_time)}</div>
         <div className="text-[12px] text-ink-soft">
           {sofar.length} of {b.quakes.length} goals
@@ -96,12 +96,9 @@ export function ReplayPage() {
 
   const transport = (
     <div className="flex flex-col gap-2">
-      <div className="hidden lg:block">
+      <div>
         <Seismo quakes={b.quakes} teams={teams} t={p.t} duration={b.duration} halfTime={b.half_time} onSeek={p.setT} />
         <SeismoAxis duration={b.duration} halfTime={b.half_time} />
-      </div>
-      <div className="lg:hidden">
-        <Seismo quakes={b.quakes} teams={teams} t={p.t} duration={b.duration} halfTime={b.half_time} onSeek={p.setT} height={44} />
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <button
@@ -135,10 +132,44 @@ export function ReplayPage() {
     </div>
   );
 
+  const dock = (
+    <div>
+      <Seismo quakes={b.quakes} teams={teams} t={p.t} duration={b.duration} halfTime={b.half_time} onSeek={p.setT} height={34} />
+      <div className="mt-1.5 flex items-center gap-2">
+        <span className="display w-[3.4rem] text-[26px] text-amber" aria-live="off">
+          {ended ? "FT" : clockLabel(p.t, b.half_time)}
+        </span>
+        <button
+          onClick={p.toggle}
+          className="rounded-[var(--radius)] bg-amber px-3.5 py-2 text-[14px] font-semibold text-night"
+          aria-label={p.playing ? "Pause replay" : "Play replay"}
+        >
+          {p.playing ? "Pause" : "Play"}
+        </button>
+        <button onClick={p.nextGoal} className="rounded-[var(--radius)] border border-chalk-bright px-3 py-2 text-[14px]">
+          Next goal
+        </button>
+        <select
+          aria-label="Replay speed"
+          value={p.speed}
+          onChange={(e) => p.setSpeed(Number(e.target.value) as Speed)}
+          className="ml-auto rounded-[var(--radius)] border border-chalk-bright bg-night px-2 py-2 text-[14px] text-ink"
+        >
+          {SPEEDS.map((sp) => (
+            <option key={sp} value={sp}>
+              {sp}x
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  );
+
   return (
     <ChaosLayout
       header={header}
       transport={transport}
+      dock={dock}
       matches={matches}
       rows={rows}
       teams={teams}

@@ -12,6 +12,7 @@ type Tab = "matches" | "table" | "quakes";
 export function ChaosLayout({
   header,
   transport,
+  dock,
   matches,
   rows,
   teams,
@@ -22,7 +23,10 @@ export function ChaosLayout({
   emptyFeed,
 }: {
   header: ReactNode;
+  /** Controls above the panels on wide screens. */
   transport?: ReactNode;
+  /** Controls fixed to the bottom of the screen on phones. */
+  dock?: ReactNode;
   matches: MatchView[];
   rows: TableRow[];
   teams: Map<number, Team>;
@@ -106,9 +110,16 @@ export function ChaosLayout({
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-28 pt-5 md:px-6 lg:pb-10">
+    <div className={`mx-auto max-w-7xl px-4 pt-5 md:px-6 lg:pb-10 ${dock ? "pb-36" : "pb-10"}`}>
       {header}
-      {transport && <div className="sticky bottom-0 z-30 -mx-4 mt-4 border-t border-chalk bg-night/95 px-4 py-2 backdrop-blur md:-mx-6 md:px-6 lg:static lg:mx-0 lg:border lg:rounded-[var(--radius)] lg:bg-turf lg:px-4">{transport}</div>}
+      {transport && (
+        <div className="mt-4 hidden rounded-[var(--radius)] border border-chalk bg-turf px-4 py-3 lg:block">{transport}</div>
+      )}
+      {dock && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-chalk bg-night/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur lg:hidden">
+          {dock}
+        </div>
+      )}
 
       {/* Phones: one panel at a time. */}
       <div role="tablist" aria-label="Matchday panels" className="mt-4 grid grid-cols-3 gap-1 rounded-[var(--radius)] bg-turf p-1 lg:hidden">

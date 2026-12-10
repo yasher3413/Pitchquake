@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { useFlip } from "../lib/useFlip";
 import { Tri } from "./Tri";
 import type { TableRow, Team, Tier } from "../api/types";
 import { direction, pct, pp } from "../lib/format";
@@ -35,7 +35,7 @@ export function LeagueTable({
   deltaKey?: string | null;
   caption?: string;
 }) {
-  const reduce = useReducedMotion();
+  const register = useFlip(rows.map((r) => r.team));
   const cuts = new Set(tiers.slice(0, -1).map((t) => t.to));
   const tierKeys = tiers.map((t) => t.key);
   const cols = compact
@@ -85,7 +85,7 @@ export function LeagueTable({
           )}
         </div>
       </div>
-      <motion.ol role="rowgroup" layout={false} className="relative">
+      <ol role="rowgroup" className="relative">
         {rows.map((r, i) => {
           const team = teams.get(r.team);
           const pos = i + 1;
@@ -94,11 +94,10 @@ export function LeagueTable({
           const gd = r.gd ?? r.gf - r.ga;
           const survive = r.odds ? tierKeys.slice(0, -1).reduce((s, k) => s + (r.odds?.[k] ?? 0), 0) : null;
           return (
-            <motion.li
+            <li
               key={r.team}
+              ref={register(r.team)}
               role="row"
-              layout={reduce ? false : "position"}
-              transition={{ type: "spring", stiffness: 260, damping: 32 }}
               className={`relative grid ${cols} items-center gap-x-2 px-2 ${compact ? "py-[3px]" : "py-[7px]"} text-[13px] ${
                 pos % 2 === 0 ? "bg-white/[0.015]" : ""
               } ${isHot ? "bg-amber/[0.07]" : ""} ${cuts.has(pos - 1) && pos > 1 ? "chalk-line" : ""}`}
@@ -152,10 +151,10 @@ export function LeagueTable({
                   </span>
                 ))
               )}
-            </motion.li>
+            </li>
           );
         })}
-      </motion.ol>
+      </ol>
       <ul className="sr-only">
         {tiers.map((t) => (
           <li key={t.key}>

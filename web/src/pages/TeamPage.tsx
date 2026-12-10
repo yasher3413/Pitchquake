@@ -227,7 +227,7 @@ function HistoryChart({
   }
   const W = 560;
   const H = 230;
-  const padL = 38;
+  const padL = 48;
   const padB = 28;
   const padR = 14;
   const x = (i: number) => padL + (i / (pts.length - 1)) * (W - padL - padR);
@@ -302,7 +302,14 @@ function PositionChart({ positions, tiers }: { positions: number[]; tiers: Tier[
           );
         })}
         {[...new Set(labels)].map((pos) => (
-          <text key={pos} x={4 + (pos - 0.5) * bw} y={H - 4} textAnchor="middle" fontSize="15" fill="var(--ink-soft)">
+          <text
+            key={pos}
+            x={pos === positions.length ? W - 2 : pos === 1 ? 2 : 4 + (pos - 0.5) * bw}
+            y={H - 4}
+            textAnchor={pos === positions.length ? "end" : pos === 1 ? "start" : "middle"}
+            fontSize="15"
+            fill="var(--ink-soft)"
+          >
             {ordinal(pos)}
           </text>
         ))}

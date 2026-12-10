@@ -34,6 +34,8 @@ On a fresh machine: `cp .env.example .env` (add the key), `make setup`, `make de
 Tests: `make test` runs 33 Rust, 39 Python, and 5 web unit tests, all passing. `make e2e` runs 33 Playwright checks (including an axe WCAG 2.1 AA scan of every page, no serious violations)
 at 1440x900 and 390x844, all passing, both on the dev server and on the production build served by the API on :8080.
 `make lint` is clean (rustfmt, clippy, ruff, eslint, tsc, and the em dash check).
+GitHub Actions CI (`.github/workflows/ci.yml`) runs all of the above except the browser e2e on every push, and
+is green on a clean Linux machine.
 
 ## Things worth knowing
 

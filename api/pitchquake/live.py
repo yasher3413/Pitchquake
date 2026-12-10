@@ -14,7 +14,7 @@ import asyncio
 import json
 import logging
 import time
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -91,6 +91,7 @@ def state_from_matches(
                 hg=hg,
                 ag=ag,
                 t=t,
+                updated=m.get("lastUpdated") or "",
             )
         )
     fixtures.sort(key=lambda f: (f.utc, f.id))
@@ -155,6 +156,8 @@ class LiveService:
     season_history: list[dict[str, Any]] = field(default_factory=list)
     status: SourceStatus = field(default_factory=SourceStatus)
     _history_key: str = ""
+    # The newest version of every match seen so far, by the feed's lastUpdated.
+    _known: dict[int, Fixture] = field(default_factory=dict)
     _ratings_at: float = 0.0
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
@@ -198,9 +201,20 @@ class LiveService:
                     setattr(self, attr, json.loads(p.read_text()))
                 except ValueError:
                     log.warning("ignoring unreadable %s", p)
+        p = self._dir / "fixtures.json"
+        if p.exists():
+            try:
+                self._known = {f["id"]: Fixture(**f) for f in json.loads(p.read_text())}
+            except (ValueError, TypeError):
+                log.warning("ignoring unreadable %s", p)
 
     def _persist(self) -> None:
-        for name, value in (("quakes.json", self.quakes), ("timeline.json", self.timeline[-2000:])):
+        known = [asdict(f) for f in self._known.values()]
+        for name, value in (
+            ("quakes.json", self.quakes),
+            ("timeline.json", self.timeline[-2000:]),
+            ("fixtures.json", known),
+        ):
             p = self._dir / name
             tmp = p.with_suffix(".tmp")
             tmp.write_text(json.dumps(value, separators=(",", ":")))
@@ -276,9 +290,25 @@ class LiveService:
             return
         await self.apply(new, now)
 
+    def _newest(self, new: State) -> State:
+        """Keep, for every match, the newest version the feed has ever served.
+
+        football-data.org sometimes answers from a node that lags behind: a
+        match reported finished can come back as not yet played. A copy whose
+        lastUpdated is older than one already seen is ignored."""
+        for f in new.fixtures:
+            k = self._known.get(f.id)
+            if k and k.updated and f.updated and k.updated > f.updated:
+                log.info("ignoring an older copy of match %s (%s < %s)", f.id, f.updated, k.updated)
+                f.status, f.hg, f.ag, f.t, f.updated = k.status, k.hg, k.ag, k.t, k.updated
+            else:
+                self._known[f.id] = replace(f)
+        return new
+
     async def apply(self, new: State, now: datetime) -> None:
         """Take a new state: emit quakes for new goals, then refresh odds."""
         async with self._lock:
+            new = self._newest(new)
             prev = self.state
             sims, seed = self.settings.pq_sims, self.settings.pq_seed
             if prev is not None and {t.id for t in prev.teams} == {t.id for t in new.teams}:
@@ -317,9 +347,13 @@ class LiveService:
             if nf and nf.status != "SCHEDULED" and f.status != "FINISHED":
                 f.status = "LIVE"
                 f.t = nf.t if nf.status == "LIVE" else max(f.t, 93.0)
+        seen = {(q["fixture"], tuple(q["score"])) for q in self.quakes}
         for g in goals:
             t = cur.fixture(g.fixture).t
             q, cur, _, _ = engine.make_quake(cur, g.fixture, g.team, t, self.params, sims, seed)
+            if (g.fixture, tuple(q.score)) in seen:
+                # Already recorded (the feed served this goal before, then lagged).
+                continue
             rec = quake_json(q)
             rec.update(
                 created_at=now.isoformat(),

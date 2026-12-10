@@ -116,3 +116,52 @@ async def test_ratings_refresh_never_runs_during_a_match(tmp_settings):
     assert await svc.maybe_refresh_ratings() is False
     svc.fd = None
     assert await svc.maybe_refresh_ratings() is False
+
+
+async def test_a_lagging_feed_copy_never_undoes_a_result(tmp_settings):
+    """football-data.org can serve an older copy of a match after a newer one
+    (seen on 10 December 2026: results, then 'TIMED' again). The newer copy
+    wins, across restarts, and the goals are not recorded twice when the feed
+    serves the result again."""
+    from pitchquake import replay
+
+    tmp_settings.pq_sims = 2000
+    svc = LiveService.create("ucl")
+    svc.settings = tmp_settings
+    raw = replay.load_source("ucl-2025-26-md8")
+    base = replay.initial_state(raw, replay.ratings_for(raw))
+    target = next(f for f in base.fixtures if f.status == "LIVE")
+
+    def poll(status, hg, ag, updated):
+        s = base.copy()
+        for f in s.fixtures:
+            if f.status == "LIVE":
+                f.status, f.hg, f.ag, f.t = "SCHEDULED", 0, 0, 0.0
+                f.updated = "2026-01-28T01:00:00Z"
+        f = s.fixture(target.id)
+        f.status, f.hg, f.ag, f.updated = status, hg, ag, updated
+        return s
+
+    now = datetime(2026, 1, 28, 23, 0, tzinfo=UTC)
+    await svc.apply(poll("SCHEDULED", 0, 0, "2026-01-28T01:00:00Z"), now)
+    await svc.apply(poll("FINISHED", 2, 1, "2026-01-28T22:00:00Z"), now)
+    assert len(svc.quakes) == 3
+    # A lagging node: the match is back to unplayed, with an older stamp.
+    await svc.apply(poll("SCHEDULED", 0, 0, "2026-01-28T01:00:00Z"), now)
+    f = svc.state.fixture(target.id)
+    assert (f.status, f.hg, f.ag) == ("FINISHED", 2, 1)
+
+    # After a restart the newest copy is still known.
+    again = LiveService.create("ucl")
+    again.settings = tmp_settings
+    await again.apply(poll("SCHEDULED", 0, 0, "2026-01-28T01:00:00Z"), now)
+    assert again.state.fixture(target.id).status == "FINISHED"
+    assert len(again.quakes) == 3
+
+    # A restart that first sees the stale copy, then the result, adds no duplicates.
+    third = LiveService.create("ucl")
+    third.settings = tmp_settings
+    third._known = {}
+    await third.apply(poll("SCHEDULED", 0, 0, "2026-01-28T01:00:00Z"), now)
+    await third.apply(poll("FINISHED", 2, 1, "2026-01-28T22:00:00Z"), now)
+    assert len(third.quakes) == 3

@@ -45,6 +45,9 @@ class Fixture:
     hg: int = 0
     ag: int = 0
     t: float = 0.0  # timeline minute while live (see clock)
+    # The feed's lastUpdated stamp (ISO 8601), so an older copy of a match
+    # served by a lagging feed node never overwrites a newer one.
+    updated: str = ""
 
 
 @dataclass

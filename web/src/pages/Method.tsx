@@ -18,11 +18,11 @@ const RULES = [
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24 border-t border-chalk pt-8">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24 border-t border-line pt-8">
       <h2 id={`${id}-h`} className="display text-[30px]">
         {title}
       </h2>
-      <div className="mt-3 max-w-[68ch] space-y-3 text-[15px] leading-relaxed text-ink/90">{children}</div>
+      <div className="mt-3 max-w-[68ch] space-y-3 text-[16px] leading-relaxed">{children}</div>
     </section>
   );
 }
@@ -38,7 +38,7 @@ export function Method() {
       </p>
 
       <div className="mt-10 space-y-10">
-        <Section id="odds" title="The odds">
+        <Section id="odds" title="How the chances are worked out">
           <p>
             After every goal, and every few minutes of play, Pitchquake plays out the rest of the league phase 50,000
             times. Each simulated match draws goals for both sides from Poisson distributions whose averages come from
@@ -101,10 +101,10 @@ export function Method() {
             come from UEFA's published list via the league phase pot tables. Applied to all 144 results of 2025-26,
             these rules reproduce the official final table in every position.
           </p>
-          <p className="text-[13px]">
+          <p className="text-[14px]">
             Source:{" "}
             <a
-              className="underline"
+              className="link"
               href="https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-18-Equality-of-points-league-phase-Online"
             >
               UEFA Champions League Regulations 2026/27, Article 18
@@ -131,7 +131,7 @@ export function Method() {
         </Section>
       </div>
       <p className="mt-12">
-        <Link to="/replay" className="text-amber underline">
+        <Link to="/replay" className="link">
           See it on a real final matchday
         </Link>
       </p>

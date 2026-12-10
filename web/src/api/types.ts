@@ -112,6 +112,8 @@ export interface TeamDetail {
   row: TableRow;
   positions: number[];
   fixtures: Fixture[];
+  /** Other matches this matchday, with this team's odds after each result. */
+  elsewhere?: Fixture[];
   history: { label: string; matchday: number; odds: TierOdds | null }[];
   quakes: Quake[];
   teams: Team[];
@@ -130,6 +132,7 @@ export interface ReplayFrame {
 
 export interface ReplayMatch {
   id: number;
+  utc?: string;
   home: number;
   away: number;
   final: [number, number];
@@ -177,4 +180,9 @@ export interface QuakeResponse {
     replay?: string;
   };
   teams: Team[];
+}
+
+/** /api/{league}/matches/{id}: a fixture with every team's odds after each result. */
+export interface MatchDetail extends Omit<Fixture, "given"> {
+  given: Partial<Record<Outcome, Record<string, TierOdds>>>;
 }

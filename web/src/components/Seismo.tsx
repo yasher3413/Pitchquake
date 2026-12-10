@@ -76,22 +76,22 @@ export function Seismo({
       onPointerCancel={() => (dragging.current = false)}
     >
       {/* Baseline trace, brighter where the clock has passed. */}
-      <line x1={0} x2={W} y1={base} y2={base} stroke="var(--chalk)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+      <line x1={0} x2={W} y1={base} y2={base} stroke="var(--line-strong)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
       <line x1={0} x2={x(t)} y1={base} y2={base} stroke="var(--ink-soft)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
       {/* Half time. */}
-      <rect x={x(45)} width={Math.max(1, x(halfTime) - x(45))} y={4} height={base - 4} fill="var(--chalk)" opacity={0.35} />
+      <rect x={x(45)} width={Math.max(1, x(halfTime) - x(45))} y={4} height={base - 4} fill="var(--line)" opacity={0.6} />
       {minuteTicks.map((m) => {
         const tt = m <= 45 ? m : halfTime + (m - 45);
         return (
           <g key={m}>
-            <line x1={x(tt)} x2={x(tt)} y1={base} y2={base + 4} stroke="var(--chalk-bright)" vectorEffect="non-scaling-stroke" />
+            <line x1={x(tt)} x2={x(tt)} y1={base} y2={base + 4} stroke="var(--line-strong)" vectorEffect="non-scaling-stroke" />
           </g>
         );
       })}
       {quakes.map((q) => {
         const played = q.t <= t;
         const hgt = Math.max(3, (q.magnitude / 10) * (base - 6));
-        const color = q.magnitude >= 5 ? "var(--amber)" : "var(--ink)";
+        const color = q.magnitude >= 5 ? "var(--gold)" : "var(--ink-soft)";
         return (
           <g key={q.id}>
             <title>
@@ -112,7 +112,7 @@ export function Seismo({
         );
       })}
       {/* Playhead. */}
-      <line x1={x(t)} x2={x(t)} y1={0} y2={base + 6} stroke="var(--amber)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+      <line x1={x(t)} x2={x(t)} y1={0} y2={base + 6} stroke="var(--accent)" strokeWidth={2.5} vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

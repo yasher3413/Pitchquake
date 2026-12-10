@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type {
+  MatchDetail,
   Overview,
   Quake,
   QuakeResponse,
@@ -91,6 +92,15 @@ export function useQuake(id: string) {
     queryKey: ["quake", id],
     queryFn: ({ signal }) => getJson<QuakeResponse>(`/api/quakes/${encodeURIComponent(id)}`, signal),
     staleTime: Infinity,
+    retry,
+  });
+}
+
+export function useMatch(id: string, league = "ucl", live = false) {
+  return useQuery({
+    queryKey: ["match", league, id],
+    queryFn: ({ signal }) => getJson<MatchDetail>(`/api/${league}/matches/${encodeURIComponent(id)}`, signal),
+    refetchInterval: live ? 15_000 : false,
     retry,
   });
 }

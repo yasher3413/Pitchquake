@@ -2,11 +2,11 @@ import { useEffect, useMemo } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router";
 import { useReplay, useReplays } from "../api/client";
 import type { Quake, Team } from "../api/types";
-import { ChaosLayout } from "../chaos/ChaosLayout";
-import type { MatchView } from "../components/MatchTile";
+import { ChaosLayout, type MatchView } from "../chaos/ChaosLayout";
 import { ErrorState, Loading } from "../components/PageState";
 import { Seismo, SeismoAxis } from "../components/Seismo";
 import { clockLabel, magnitude, shortDate } from "../lib/format";
+import { useMyTeam } from "../lib/prefs";
 import { usePageTitle } from "../lib/usePageTitle";
 import { SPEEDS, usePlayer, type Speed } from "../replay/usePlayer";
 
@@ -35,6 +35,7 @@ function ReplayView({ id }: { id: string }) {
   const others = useReplays().data?.filter((r) => r.id !== id) ?? [];
   const b = q.data;
   const p = usePlayer(b, startAt);
+  const [myCode] = useMyTeam("ucl");
   usePageTitle(b ? `${b.title} replay` : "Replay");
 
   // Space toggles play, N jumps to the next goal (when not typing or on a control).
@@ -71,33 +72,36 @@ function ReplayView({ id }: { id: string }) {
     away: m.away,
     score: frame.scores[String(m.id)] ?? [0, 0],
     status: ended ? "FINISHED" : p.t <= 0 ? "SCHEDULED" : "LIVE",
-    clock: frame.kind === "kickoff" && p.t <= 0 ? "Kickoff" : clockLabel(p.t, b.half_time),
+    clock: clockLabel(p.t, b.half_time),
     probs: frame.match_odds[String(m.id)] ?? null,
-    kickoff: "21:00",
+    utc: m.utc ?? b.kickoff_utc,
   }));
+  const mine = b.teams.find((t) => t.code === myCode)?.id ?? null;
   const biggest = [...b.quakes].sort((a, c) => c.magnitude - a.magnitude)[0];
 
   const header = (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-      <div className="min-w-0">
-        <h1 className="display text-[38px] md:text-[52px]">{b.title}</h1>
-        <p className="mt-2 inline-flex items-center gap-2 text-[14px] text-amber">
-          <span className="rounded-[3px] border border-amber/60 px-1.5 py-px text-[12px] font-semibold">Replay</span>
-          Recorded {shortDate(b.kickoff_utc)}, not live
+      <div className="min-w-0 max-w-3xl">
+        <p className="inline-flex items-center gap-2 text-[14px] text-ink-soft">
+          <span className="rounded-full border border-gold px-2 py-px text-[12px] font-semibold text-gold">Replay</span>
+          Played {shortDate(b.kickoff_utc)}. Not live.
         </p>
-        <p className="mt-1 max-w-2xl text-ink-soft">
-          {b.subtitle}. Every goal re-simulates the whole league phase {b.sims.toLocaleString()} times.
-          The biggest quake was {biggest.scorer}'s {biggest.label} for {teams.get(biggest.team)?.name} (magnitude{" "}
-          {magnitude(biggest.magnitude)}).
+        <h1 className="display mt-1.5 text-[32px] md:text-[44px]">
+          The {b.season} final matchday, goal by goal
+        </h1>
+        <p className="mt-2 text-[16px] text-ink-soft">
+          {b.matches.length} matches kicked off at once with 36 clubs' places on the line. Press Play to watch the night
+          at speed, or jump from goal to goal. The biggest quake was {biggest.scorer}'s {biggest.label} for{" "}
+          {teams.get(biggest.team)?.name} (magnitude {magnitude(biggest.magnitude)}).
         </p>
         {others.length > 0 && (
-          <p className="mt-2 text-[13px] text-ink-soft">
+          <p className="mt-2 text-[14px] text-ink-soft">
             Also replayed:{" "}
             {others.map((r, i) => (
               <span key={r.id}>
                 {i > 0 && ", "}
-                <Link className="text-ink underline hover:text-amber" to={`/replay/${r.id}`}>
-                  {r.title}
+                <Link className="link" to={`/replay/${r.id}`}>
+                  the {r.season} final matchday
                 </Link>
               </span>
             ))}
@@ -105,8 +109,8 @@ function ReplayView({ id }: { id: string }) {
         )}
       </div>
       <div className="hidden text-right lg:block" aria-live="off">
-        <div className="display text-[56px] leading-none text-amber md:text-[72px]">{ended ? "FT" : clockLabel(p.t, b.half_time)}</div>
-        <div className="text-[12px] text-ink-soft">
+        <div className="score text-[72px] leading-none">{ended ? "FT" : clockLabel(p.t, b.half_time)}</div>
+        <div className="text-[13px] text-ink-soft">
           {sofar.length} of {b.quakes.length} goals
         </div>
       </div>
@@ -122,23 +126,23 @@ function ReplayView({ id }: { id: string }) {
       <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={p.toggle}
-          className="min-w-[6.5rem] rounded-[var(--radius)] bg-amber px-4 py-2 text-[14px] font-semibold text-night hover:brightness-110"
+          className="btn btn-primary min-w-[6.5rem]"
           aria-label={p.playing ? "Pause replay" : "Play replay"}
         >
           {p.playing ? "Pause" : p.t >= b.duration ? "Play again" : p.t > 0 ? "Resume" : "Play"}
         </button>
-        <button onClick={p.prevGoal} className="rounded-[var(--radius)] border border-chalk-bright px-3 py-2 text-[14px] hover:border-ink-soft">
+        <button onClick={p.prevGoal} className="btn btn-quiet">
           Previous goal
         </button>
-        <button onClick={p.nextGoal} className="rounded-[var(--radius)] border border-chalk-bright px-3 py-2 text-[14px] hover:border-ink-soft">
+        <button onClick={p.nextGoal} className="btn btn-quiet">
           Next goal
         </button>
-        <label className="ml-auto inline-flex items-center gap-2 text-[13px] text-ink-soft">
+        <label className="ml-auto inline-flex items-center gap-2 text-[14px] text-ink-soft">
           Speed
           <select
             value={p.speed}
             onChange={(e) => p.setSpeed(Number(e.target.value) as Speed)}
-            className="rounded-[var(--radius)] border border-chalk-bright bg-night px-2 py-1.5 text-[14px] text-ink"
+            className="rounded-md border border-line-strong bg-surface px-2 py-1.5 text-[15px] text-ink"
           >
             {SPEEDS.map((s) => (
               <option key={s} value={s}>
@@ -155,24 +159,24 @@ function ReplayView({ id }: { id: string }) {
     <div>
       <Seismo quakes={b.quakes} teams={teams} t={p.t} duration={b.duration} halfTime={b.half_time} onSeek={p.setT} height={34} />
       <div className="mt-1.5 flex items-center gap-2">
-        <span className="display w-[3.4rem] text-[26px] text-amber" aria-live="off">
+        <span className="score w-[3.6rem] text-[28px]" aria-live="off">
           {ended ? "FT" : clockLabel(p.t, b.half_time)}
         </span>
         <button
           onClick={p.toggle}
-          className="rounded-[var(--radius)] bg-amber px-3.5 py-2 text-[14px] font-semibold text-night"
+          className="btn btn-primary"
           aria-label={p.playing ? "Pause replay" : "Play replay"}
         >
           {p.playing ? "Pause" : "Play"}
         </button>
-        <button onClick={p.nextGoal} className="rounded-[var(--radius)] border border-chalk-bright px-3 py-2 text-[14px]">
+        <button onClick={p.nextGoal} className="btn btn-quiet">
           Next goal
         </button>
         <select
           aria-label="Replay speed"
           value={p.speed}
           onChange={(e) => p.setSpeed(Number(e.target.value) as Speed)}
-          className="ml-auto rounded-[var(--radius)] border border-chalk-bright bg-night px-2 py-2 text-[14px] text-ink"
+          className="ml-auto rounded-md border border-line-strong bg-surface px-2 py-2 text-[15px] text-ink"
         >
           {SPEEDS.map((sp) => (
             <option key={sp} value={sp}>
@@ -190,6 +194,8 @@ function ReplayView({ id }: { id: string }) {
       transport={transport}
       dock={dock}
       matches={matches}
+      matchHref={(mid) => `/replay/${b.id}/match/${mid}?t=${Math.round(p.t * 10) / 10}`}
+      mine={mine}
       rows={rows}
       teams={teams}
       tiers={b.tiers}
@@ -197,10 +203,10 @@ function ReplayView({ id }: { id: string }) {
       latest={latest}
       fixtures={fixtures}
       emptyFeed={
-        <p className="text-[14px] text-ink-soft">
-          Press Play (or Next goal) and every goal lands here with the odds it moved across all 36 teams.{" "}
-          <Link to="/how-it-works" className="underline">
-            How the odds work
+        <p className="note">
+          Press Play or Next goal. Every goal lands here with the clubs whose chances it moved.{" "}
+          <Link to="/how-it-works" className="link">
+            How the chances are worked out
           </Link>
           .
         </p>

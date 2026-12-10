@@ -34,16 +34,16 @@ export function ShareBar({ id, text }: { id: string; text: string }) {
     }
   };
 
-  const btn = "rounded-[var(--radius)] border border-chalk-bright px-3 py-2 text-[14px] hover:border-ink-soft";
+  const btn = "btn btn-quiet";
   return (
     <div>
       <div className="flex flex-wrap gap-2">
         {canShare && (
-          <button onClick={share} className="rounded-[var(--radius)] bg-amber px-4 py-2 text-[14px] font-semibold text-night hover:brightness-110">
+          <button onClick={share} className="btn btn-primary">
             Share
           </button>
         )}
-        <button onClick={copy} className={canShare ? btn : "rounded-[var(--radius)] bg-amber px-4 py-2 text-[14px] font-semibold text-night hover:brightness-110"}>
+        <button onClick={copy} className={canShare ? btn : "btn btn-primary"}>
           {copied ? "Link copied" : "Copy link"}
         </button>
         <a
@@ -55,20 +55,20 @@ export function ShareBar({ id, text }: { id: string; text: string }) {
           Post on X
         </a>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink-soft">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-ink-soft">
         <span>Download the card:</span>
-        <a className="underline hover:text-ink" href={card("og")} download={`pitchquake-${id}-wide.png`}>
+        <a className="link" href={card("og")} download={`pitchquake-${id}-wide.png`}>
           Wide (X, links)
         </a>
-        <a className="underline hover:text-ink" href={card("square")} download={`pitchquake-${id}-post.png`}>
+        <a className="link" href={card("square")} download={`pitchquake-${id}-post.png`}>
           Post (Instagram)
         </a>
-        <a className="underline hover:text-ink" href={card("story")} download={`pitchquake-${id}-story.png`}>
+        <a className="link" href={card("story")} download={`pitchquake-${id}-story.png`}>
           Story
         </a>
       </div>
       {note && (
-        <p role="status" className="mt-2 break-all text-[13px] text-ink-soft">
+        <p role="status" className="mt-2 break-all text-[14px] text-ink-soft">
           {note}
         </p>
       )}

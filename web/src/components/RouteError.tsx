@@ -8,10 +8,10 @@ export function RouteError() {
       <h1 className="display text-[40px]">This page hit an error</h1>
       <p className="mt-2 text-ink-soft">{err?.message ?? "Something unexpected happened."}</p>
       <div className="mt-6 flex gap-3">
-        <button onClick={() => window.location.reload()} className="rounded-[6px] bg-[#f2c14e] px-4 py-2 text-[14px] font-semibold text-[#0e1714]">
+        <button onClick={() => window.location.reload()} className="btn btn-primary">
           Reload
         </button>
-        <Link to="/" className="rounded-[6px] border border-[#3d5148] px-4 py-2 text-[14px]">
+        <Link to="/" className="btn btn-quiet">
           Back to the table
         </Link>
       </div>

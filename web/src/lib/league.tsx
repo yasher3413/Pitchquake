@@ -35,3 +35,40 @@ export function headlineCols(tiers: Tier[], columns: Tier[] | undefined): Tier[]
     { ...last, key: "c1", short: `Top ${last.to}`, from: 1, label: `${tiers[0].label} or ${last.label}` },
   ];
 }
+
+/** A column heading in plain words: "Top 8", "9 to 24", "Out". */
+export function colTitle(c: Tier, tiers: Tier[]): string {
+  const last = tiers[tiers.length - 1];
+  if (c.from === 1 && c.to === 1) return c.short;
+  if (c.from === 1) return `Top ${c.to}`;
+  if (last && c.from === last.from && c.to === last.to) return c.short;
+  return c.from === c.to ? `${c.from}${ordinalSuffix(c.from)}` : `${c.from} to ${c.to}`;
+}
+
+function ordinalSuffix(n: number): string {
+  const v = n % 100;
+  if (v >= 11 && v <= 13) return "th";
+  return ["th", "st", "nd", "rd"][n % 10] ?? "th";
+}
+
+export function ordinal(n: number): string {
+  return `${n}${ordinalSuffix(n)}`;
+}
+
+/** The outcome that is most in doubt for a team: the cumulative column
+ * ("top 8", "top 24") whose chance is closest to a coin flip. This is the
+ * number a fan of that team cares about this week. */
+export function focusCol(odds: TierOdds | null | undefined, tiers: Tier[]): Tier {
+  const cols: Tier[] = tiers.slice(0, -1).map((t) => ({ ...t, from: 1, key: `top${t.to}` }));
+  if (!odds || cols.length === 0) return cols[0] ?? tiers[0];
+  let best = cols[0];
+  let gap = Infinity;
+  for (const c of cols) {
+    const g = Math.abs((colProb(odds, tiers, c) ?? 0) - 0.5);
+    if (g < gap) {
+      best = c;
+      gap = g;
+    }
+  }
+  return best;
+}

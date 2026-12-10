@@ -3,8 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0E1714" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1c5a3d" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12301f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply a saved theme before first paint, so there is no flash.
+      try {
+        var t = localStorage.getItem("pq.theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <title>Pitchquake: every goal, every team's odds</title>
     <meta name="description" content="A live map of how every Champions League goal moves all 36 teams' odds of reaching the round of 16, the play-off, or going out." />
     <meta property="og:title" content="Pitchquake" />

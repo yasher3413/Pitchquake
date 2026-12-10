@@ -30,22 +30,34 @@ export function magnitude(m: number): string {
   return m < 0.05 ? "<0.1" : m.toFixed(1);
 }
 
-/** "Tue 27 Jan, 21:00" in the viewer's time zone. */
+/** Dates the way European fans write them, in the viewer's time zone. */
+const LOCALE = "en-GB";
+
+/** "Tue 27 Jan, 21:00". */
 export function kickoff(utc: string): string {
   const d = new Date(utc);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleString(undefined, {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  const day = d.toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" });
+  return `${day}, ${timeOf(utc)}`;
 }
 
+/** "21:00". */
+export function timeOf(utc: string): string {
+  const d = new Date(utc);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+}
+
+/** "Tuesday 27 January". */
+export function dayOf(utc: string): string {
+  const d = new Date(utc);
+  return d.toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" });
+}
+
+/** "28 January 2026". */
 export function shortDate(utc: string): string {
   const d = new Date(utc);
-  return d.toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+  return d.toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" });
 }
 
 /** Timeline minute t (see api clock.py) as a match clock. */

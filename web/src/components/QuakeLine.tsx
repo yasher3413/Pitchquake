@@ -2,10 +2,10 @@ import { Link } from "react-router";
 import { Tri } from "./Tri";
 import type { Quake, Team, Tier } from "../api/types";
 import { direction, keyChange, magnitude, pct, pp } from "../lib/format";
-import { TeamChip } from "./TeamChip";
+import { colTitle } from "../lib/league";
+import { Chip } from "./TeamChip";
 
-/** One goal in a feed: its magnitude, who scored, and the biggest swings
- * across the whole league. */
+/** One goal in a feed: who scored, its magnitude, and the clubs it moved most. */
 export function QuakeLine({
   q,
   teams,
@@ -33,50 +33,60 @@ export function QuakeLine({
   return (
     <Link
       to={`/quake/${q.id}`}
-      className={`grid grid-cols-[3.1rem_1fr] gap-3 rounded-[var(--radius)] px-2 py-2.5 hover:bg-turf-2 ${fresh ? "flare" : ""}`}
+      className={`grid grid-cols-[3.4rem_1fr] gap-3 rounded-[var(--radius)] px-2 py-3 hover:bg-surface-2 ${fresh ? "flare" : ""}`}
     >
-      <div className="text-right">
+      <div className="text-center">
         <div
-          className={`display text-[32px] leading-none ${
-            q.magnitude < 1 ? "font-semibold text-ink-soft" : big ? "text-amber" : "text-ink"
-          }`}
+          className={`score text-[30px] ${q.magnitude < 1 ? "text-ink-soft" : big ? "text-gold" : "text-ink"}`}
           aria-label={`Magnitude ${magnitude(q.magnitude)}`}
         >
           {magnitude(q.magnitude)}
         </div>
+        <div className="text-[11px] text-ink-soft" aria-hidden>
+          magnitude
+        </div>
       </div>
       <div className="min-w-0">
-        <div className="flex items-baseline gap-2 text-[14px]">
-          <span className="display text-[17px] text-amber">{q.label}</span>
-          <span className="truncate font-semibold">
-            {q.scorer ?? "Goal"}
-            {q.own_goal ? " (own goal)" : q.penalty ? " (pen.)" : ""}
-          </span>
-          {scorer && <span className="shrink-0 text-[12px] text-ink-soft">for {scorer.name}</span>}
+        <div className="text-[15px] leading-snug">
+          {q.scorer ? (
+            <>
+              <span className="font-bold">{q.label}</span>{" "}
+              <span className="font-semibold">
+                {q.scorer}
+                {q.own_goal ? " (own goal)" : q.penalty ? " (penalty)" : ""}
+              </span>
+              {scorer && <span className="text-ink-soft"> for {scorer.name}</span>}
+            </>
+          ) : (
+            <>
+              <span className="font-semibold">Goal for {scorer?.name ?? "a club"}</span>{" "}
+              <span className="text-ink-soft">about {q.label}</span>
+            </>
+          )}
         </div>
         {home && away && (
-          <div className="text-[12px] text-ink-soft">
-            {home.name} {q.score[0]}
-            {"–"}
-            {q.score[1]} {away.name}
+          <div className="text-[13px] text-ink-soft">
+            {home.name} {q.score[0]}–{q.score[1]} {away.name}
           </div>
         )}
-        <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] tabular-nums">
+        <ul className="mt-1.5 space-y-0.5 text-[13px]">
           {moved.map(({ d, k }) => {
             const t = tiers.find((x) => x.key === k.key)!;
+            const team = teams.get(d.team);
             return (
-              <li key={d.team} className="inline-flex items-center gap-1">
-                <TeamChip team={teams.get(d.team)} link={false} size={8} className="[&_.display]:text-[14px]" />
-                <span className={`inline-flex items-center gap-0.5 ${k.good ? "up" : "down"}`}>
+              <li key={d.team} className="flex items-center gap-1.5">
+                {team && <Chip color={team.color} size={9} />}
+                <span className="truncate">{team?.name}</span>
+                <span className={`inline-flex shrink-0 items-center gap-0.5 font-semibold ${k.good ? "good" : "bad"}`}>
                   <Tri up={k.change > 0} size={7} /> {pp(k.change)}
                 </span>
-                <span className="text-ink-soft">
-                  {t.short} {pct(d.after[k.key])}
+                <span className="shrink-0 text-ink-soft">
+                  {colTitle(t, tiers).toLowerCase()} now {pct(d.after[k.key])}
                 </span>
               </li>
             );
           })}
-          {moved.length === 0 && <li className="text-ink-soft">No team's odds moved by 0.1 points</li>}
+          {moved.length === 0 && <li className="text-ink-soft">No club's chances moved by 0.1 points.</li>}
         </ul>
       </div>
     </Link>

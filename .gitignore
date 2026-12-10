@@ -1,0 +1,41 @@
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Assistant and tool state
+CLAUDE.local.md
+.claude/
+.playwright-mcp/
+.impeccable/
+.superpowers/
+
+# Caches and runtime data
+.cache/
+api/.cache/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+*.so
+
+# Rust
+target/
+
+# Web
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+.vite/
+
+# OS
+.DS_Store

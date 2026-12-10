@@ -12,11 +12,14 @@ export function FixtureCard({
   teams,
   tiers,
   stakesOpen = false,
+  timeOnly = false,
 }: {
   f: Fixture;
   teams: Map<number, Team>;
   tiers: Tier[];
   stakesOpen?: boolean;
+  /** Under a day heading, show only the kickoff time. */
+  timeOnly?: boolean;
 }) {
   const [open, setOpen] = useState(stakesOpen);
   const h = teams.get(f.home);
@@ -29,7 +32,9 @@ export function FixtureCard({
         ? "Full time"
         : f.status === "PENDING"
           ? "Result pending"
-          : kickoff(f.utc);
+          : timeOnly
+            ? new Date(f.utc).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
+            : kickoff(f.utc);
   return (
     <div className="py-2.5">
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">

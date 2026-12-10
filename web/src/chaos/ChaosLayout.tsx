@@ -129,9 +129,9 @@ export function ChaosLayout({
             role="tab"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`rounded-[4px] py-2 text-[14px] capitalize ${tab === k ? "bg-turf-2 font-semibold text-ink" : "text-ink-soft"}`}
+            className={`rounded-[4px] py-2 text-[14px] ${tab === k ? "bg-turf-2 font-semibold text-ink" : "text-ink-soft"}`}
           >
-            {k === "quakes" ? `Quakes${quakes.length ? ` (${quakes.length})` : ""}` : k}
+            {k === "quakes" ? `Quakes${quakes.length ? ` (${quakes.length})` : ""}` : k === "matches" ? "Matches" : "Table"}
           </button>
         ))}
       </div>

@@ -84,7 +84,7 @@ export function Matchday() {
             <h2 className="display text-[24px]">{day}</h2>
             <div className="mt-1 divide-y divide-chalk">
               {fs.map((f) => (
-                <FixtureCard key={f.id} f={f} teams={teams} tiers={d.tiers} stakesOpen />
+                <FixtureCard key={f.id} f={f} teams={teams} tiers={d.tiers} stakesOpen timeOnly />
               ))}
             </div>
           </section>
